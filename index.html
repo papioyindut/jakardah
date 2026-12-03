@@ -112,7 +112,7 @@ const warna = j => `var(${WARNA[j] || "--alam"})`;
 const KUADRAN = { tanah1: "Pusat Kota", tanah2: "Permukiman", tanah3: "Sawah & Ternak",
                   tanah4: "Lingkar Kerukunan", tanah5: "Tengah Kota", tanah6: "Hutan Timur",
                   tanah7: "Hutan Barat Daya", tanah8: "Hutan Selatan", tanah9: "Hutan Tenggara",
-                  tanah10: "Danau" };
+                  tanah10: "Danau", tanah11: "Hutan Utara", tanah12: "Hutan Timur Laut" };
 const namaPetak = p => p.replace(/^tanah/, "Kuadran ");
 
 fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
