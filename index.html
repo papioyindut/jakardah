@@ -42,6 +42,12 @@
   .tip { position: absolute; z-index: 10; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none;
          background: #23211c; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 13px; white-space: nowrap; }
   .tip[hidden] { display: none; }
+  .kas { position: absolute; z-index: 6; transform: translate(16px, -50%); pointer-events: none;
+         background: #1d2a6b; color: #fff; border: 2px solid #ffd23f; border-radius: 8px; padding: 3px 8px;
+         box-shadow: 0 2px 6px rgba(0,0,0,.35); white-space: nowrap; font: 800 13px/1.2 system-ui, -apple-system, sans-serif; }
+  .kas small { display: block; font-size: 9px; font-weight: 700; letter-spacing: .06em; color: #ffd23f; }
+  .kas::before { content: ""; position: absolute; left: -9px; top: 50%; transform: translateY(-50%);
+                 border: 5px solid transparent; border-right-color: #ffd23f; }
   .kuadran { position: absolute; transform: translate(5px, calc(-100% - 5px)); pointer-events: none;
              max-width: calc(33.3% - 14px); background: rgba(255,255,255,.82); color: #23211c;
              border-radius: 5px; padding: 2px 6px; box-shadow: 0 1px 2px rgba(0,0,0,.25);
@@ -157,6 +163,16 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   });
   rumah.forEach(b => tambahPin(b, "r"));
   fas.forEach((b, i) => tambahPin(b, "f", i + 1));
+  // Kas Daerah (PY/kas_daerah.py) next to Pak Parjo's house: numbers only, no currency.
+  const parjo = fas.find(b => b.jenis === "walikota");
+  if (parjo) fetch("kasdaerah.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(k => {
+    if (!k) return;
+    const el = document.createElement("div"); el.className = "kas";
+    el.style.left = parjo.x * 100 + "%"; el.style.top = parjo.y * 100 + "%";
+    el.innerHTML = "<small>KAS DAERAH</small><span></span>";
+    el.children[1].textContent = k.kas_daerah.toLocaleString("id-ID");
+    peta.appendChild(el);
+  }).catch(() => {});
   peta.addEventListener("click", () => { tip.hidden = true;
     document.querySelectorAll(".aktif").forEach(e => e.classList.remove("aktif")); });
 

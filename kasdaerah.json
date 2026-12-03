@@ -1,0 +1,18 @@
+{
+ "tanggal": "2026-12-03T14:15+07:00",
+ "jumlah": {
+  "like": 394,
+  "komentar": 135,
+  "repost": 57,
+  "follower": 178,
+  "view": 12715
+ },
+ "total_pendapatan": 2511500000,
+ "bangunan": {
+  "fasilitas": 12,
+  "rumah": 52,
+  "apartemen": 0
+ },
+ "total_biaya": 2280000000,
+ "kas_daerah": 231500000
+}
