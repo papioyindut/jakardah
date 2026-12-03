@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denah Kota Jakardah</title>
+<meta name="description" content="Denah terbaru kota virtual Jakardah: semua bangunan dan rumah warga yang sudah dibangun.">
+<style>
+  :root {
+    --bg: #f4f1ea; --kartu: #fffdf8; --teks: #23211c; --redup: #6d685e; --garis: #e2ddd1;
+    --sekolah: #d9822b; --toko: #d63c3c; --polisi: #2f5fb3; --tani: #6b8e23; --walikota: #8e44ad;
+    --energi: #1a9bb0; --ibadah: #b8860b; --alam: #3c8d5a; --rumah: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a17; --kartu: #24221e; --teks: #ece8df; --redup: #a39e92; --garis: #38352e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--teks);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 16px 8px; max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  .sub { color: var(--redup); margin: 4px 0 0; }
+  .catatan { margin: 12px 0 0; padding: 10px 12px; background: var(--kartu); border: 1px solid var(--garis);
+             border-radius: 10px; font-size: 14px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; display: grid; gap: 16px; }
+  @media (min-width: 900px) { main { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
+
+  .peta-bungkus { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; overflow: hidden; }
+  .alat { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--garis); align-items: center; }
+  .alat button { font: inherit; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--garis);
+                 background: var(--bg); color: var(--teks); cursor: pointer; }
+  .alat .info { margin-left: auto; color: var(--redup); font-size: 13px; }
+  .gulir { overflow: auto; max-height: 80vh; touch-action: pan-x pan-y; }
+  .peta { position: relative; width: 100%; transition: width .2s; }
+  .peta img { display: block; width: 100%; height: auto; }
+
+  .pin { position: absolute; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 50%;
+         box-shadow: 0 1px 3px rgba(0,0,0,.45); cursor: pointer; padding: 0; }
+  .pin.f { width: 24px; height: 24px; color: #fff; font: 700 12px/20px system-ui, sans-serif; text-align: center; }
+  .pin.r { width: 11px; height: 11px; background: var(--rumah); border-color: #333; }
+  .pin.aktif { outline: 3px solid #ffd400; outline-offset: 2px; z-index: 5; }
+  .tip { position: absolute; z-index: 10; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none;
+         background: #23211c; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 13px; white-space: nowrap; }
+  .tip[hidden] { display: none; }
+
+  aside { display: grid; gap: 16px; }
+  section { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 14px 16px; }
+  h2 { margin: 0 0 8px; font-size: 17px; }
+  ol, ul { margin: 0; padding: 0; list-style: none; }
+  li { padding: 5px 6px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  li:hover, li.aktif { background: var(--bg); }
+  .no { flex: none; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 12px/22px system-ui;
+        text-align: center; }
+  .titik { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #333; background: #fff; }
+  .petak { font-size: 12px; color: var(--redup); margin-left: auto; }
+  input[type=search] { width: 100%; font: inherit; padding: 8px 10px; border-radius: 8px;
+                       border: 1px solid var(--garis); background: var(--bg); color: var(--teks); margin-bottom: 8px; }
+  .grup { font-size: 13px; font-weight: 600; color: var(--redup); margin: 10px 0 2px; }
+  .kosong { color: var(--redup); font-size: 14px; }
+  footer { text-align: center; color: var(--redup); font-size: 13px; padding: 0 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Denah Kota Jakardah</h1>
+  <p class="sub">Kota virtual Pak Parjo &middot; <span id="update">memuat…</span></p>
+  <p class="catatan">Mau usul bangunan baru? Cek dulu daftar di bawah. Bangunan yang sudah ada tidak dibangun dua kali.
+    Ketuk nomor atau titik di peta untuk melihat namanya.</p>
+</header>
+
+<main>
+  <div class="peta-bungkus">
+    <div class="alat">
+      <button id="kecil" aria-label="Perkecil">−</button>
+      <button id="besar" aria-label="Perbesar">+</button>
+      <span class="info" id="hitung"></span>
+    </div>
+    <div class="gulir">
+      <div class="peta" id="peta">
+        <img src="denah.png" alt="Denah kota Jakardah dilihat dari atas" id="gambar">
+        <div class="tip" id="tip" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <section>
+      <h2>Fasilitas yang sudah dibangun</h2>
+      <ol id="daftar-fasilitas"></ol>
+    </section>
+    <section>
+      <h2>Rumah warga</h2>
+      <input type="search" id="cari" placeholder="Cari nama warga…" aria-label="Cari nama warga">
+      <div id="daftar-rumah"></div>
+    </section>
+  </aside>
+</main>
+<footer>Diperbarui otomatis setiap ada bangunan baru di Jakardah.</footer>
+
+<script>
+const WARNA = { sekolah: "--sekolah", toko: "--toko", polisi: "--polisi", tani: "--tani", walikota: "--walikota",
+                energi: "--energi", ibadah: "--ibadah", alam: "--alam" };
+const warna = j => `var(${WARNA[j] || "--alam"})`;
+const namaPetak = p => p.replace(/^tanah/, "Tanah ");
+
+fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
+  const peta = document.getElementById("peta"), tip = document.getElementById("tip");
+  document.getElementById("gambar").src = "denah.png?v=" + encodeURIComponent(d.diperbarui || Date.now());
+  if (d.diperbarui) {
+    const t = new Date(d.diperbarui);
+    document.getElementById("update").textContent = "update " +
+      t.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  } else document.getElementById("update").textContent = "denah terbaru";
+
+  const fas = d.bangunan.filter(b => b.jenis !== "rumah");
+  const rumah = d.bangunan.filter(b => b.jenis === "rumah").sort((a, b) => a.nama.localeCompare(b.nama, "id"));
+  document.getElementById("hitung").textContent = `${fas.length} fasilitas · ${rumah.length} rumah`;
+
+  const pinDari = new Map(), liDari = new Map();
+  function pilih(b) {
+    document.querySelectorAll(".aktif").forEach(e => e.classList.remove("aktif"));
+    pinDari.get(b).classList.add("aktif"); liDari.get(b)?.classList.add("aktif");
+    tip.textContent = b.nama; tip.style.left = b.x * 100 + "%"; tip.style.top = b.y * 100 + "%"; tip.hidden = false;
+  }
+  function pilihDariDaftar(b) {
+    pilih(b);
+    pinDari.get(b).scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+  }
+
+  const tambahPin = (b, kelas, isi) => {
+    const p = document.createElement("button");
+    p.className = "pin " + kelas; p.style.left = b.x * 100 + "%"; p.style.top = b.y * 100 + "%";
+    p.setAttribute("aria-label", b.nama); p.title = b.nama;
+    if (isi) { p.textContent = isi; p.style.background = warna(b.jenis); }
+    p.addEventListener("click", e => { e.stopPropagation(); pilih(b); });
+    peta.appendChild(p); pinDari.set(b, p);
+  };
+  rumah.forEach(b => tambahPin(b, "r"));
+  fas.forEach((b, i) => tambahPin(b, "f", i + 1));
+  peta.addEventListener("click", () => { tip.hidden = true;
+    document.querySelectorAll(".aktif").forEach(e => e.classList.remove("aktif")); });
+
+  const olF = document.getElementById("daftar-fasilitas");
+  fas.forEach((b, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="no" style="background:${warna(b.jenis)}">${i + 1}</span><span></span>` +
+                   `<span class="petak">${namaPetak(b.petak)}</span>`;
+    li.children[1].textContent = b.nama;
+    li.addEventListener("click", () => pilihDariDaftar(b));
+    olF.appendChild(li); liDari.set(b, li);
+  });
+
+  const wadah = document.getElementById("daftar-rumah");
+  function gambarRumah(q) {
+    wadah.innerHTML = "";
+    const cocok = rumah.filter(b => b.nama.toLowerCase().includes(q.toLowerCase()));
+    if (!cocok.length) { wadah.innerHTML = '<p class="kosong">Belum ada rumah dengan nama itu.</p>'; return; }
+    const perPetak = {};
+    cocok.forEach(b => (perPetak[b.petak] ||= []).push(b));
+    Object.keys(perPetak).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5))).forEach(pt => {
+      const h = document.createElement("div"); h.className = "grup";
+      h.textContent = `${namaPetak(pt)} (${perPetak[pt].length})`; wadah.appendChild(h);
+      const ul = document.createElement("ul");
+      perPetak[pt].forEach(b => {
+        const li = document.createElement("li");
+        li.innerHTML = '<span class="titik"></span><span></span>';
+        li.children[1].textContent = b.nama.replace(/^Rumah /, "");
+        li.addEventListener("click", () => pilihDariDaftar(b));
+        ul.appendChild(li); liDari.set(b, li);
+      });
+      wadah.appendChild(ul);
+    });
+  }
+  gambarRumah("");
+  document.getElementById("cari").addEventListener("input", e => gambarRumah(e.target.value));
+
+  let skala = 100;
+  const atur = s => { skala = Math.min(400, Math.max(100, s)); peta.style.width = skala + "%"; };
+  document.getElementById("besar").onclick = () => atur(skala + 50);
+  document.getElementById("kecil").onclick = () => atur(skala - 50);
+});
+</script>
+</body>
+</html>
