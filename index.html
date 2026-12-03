@@ -42,6 +42,10 @@
   .tip { position: absolute; z-index: 10; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none;
          background: #23211c; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 13px; white-space: nowrap; }
   .tip[hidden] { display: none; }
+  .harga { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--garis);
+           display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+  .harga li { display: block; margin: 0; padding: 0; border: 0; cursor: default; }
+  .harga b { font-weight: 800; }
   .kas { position: absolute; z-index: 6; transform: translate(16px, -50%); pointer-events: none;
          background: #1d2a6b; color: #fff; border: 2px solid #ffd23f; border-radius: 8px; padding: 3px 8px;
          box-shadow: 0 2px 6px rgba(0,0,0,.35); white-space: nowrap; font: 800 13px/1.2 system-ui, -apple-system, sans-serif; }
@@ -77,8 +81,13 @@
 <header>
   <h1>Denah Kota Jakardah</h1>
   <p class="sub">Kota virtual Pak Parjo &middot; <span id="update">memuat…</span></p>
-  <p class="catatan">Mau usul bangunan baru? Cek dulu daftar di bawah. Bangunan yang sudah ada tidak dibangun dua kali.
+  <div class="catatan"><p style="margin:0">Mau usul bangunan baru? Cek dulu daftar di bawah. Bangunan yang sudah ada tidak dibangun dua kali.
     Ketuk nomor atau titik di peta untuk melihat namanya.</p>
+    <ul class="harga" id="harga">
+      <li>Harga rumah per warga: <b data-harga="rumah">15.000.000</b></li>
+      <li>Harga per fasilitas: <b data-harga="fasilitas">125.000.000</b></li>
+      <li>Harga per unit apartemen: <b data-harga="apartemen">5.000.000</b></li>
+    </ul></div>
 </header>
 
 <main>
@@ -167,6 +176,8 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   const parjo = fas.find(b => b.jenis === "walikota");
   if (parjo) fetch("kasdaerah.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(k => {
     if (!k) return;
+    for (const [jenis, nilai] of Object.entries(k.harga_bangun || {}))   // prices follow PY/kas_daerah.py
+      document.querySelectorAll(`[data-harga="${jenis}"]`).forEach(e => e.textContent = nilai.toLocaleString("id-ID"));
     const el = document.createElement("div"); el.className = "kas";
     el.style.left = parjo.x * 100 + "%"; el.style.top = parjo.y * 100 + "%";
     el.innerHTML = "<small>KAS DAERAH</small><span></span>";
