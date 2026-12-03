@@ -9,7 +9,7 @@
   :root {
     --bg: #f4f1ea; --kartu: #fffdf8; --teks: #23211c; --redup: #6d685e; --garis: #e2ddd1;
     --sekolah: #d9822b; --toko: #d63c3c; --polisi: #2f5fb3; --tani: #6b8e23; --walikota: #8e44ad;
-    --energi: #1a9bb0; --ibadah: #b8860b; --alam: #3c8d5a; --rumah: #ffffff;
+    --energi: #1a9bb0; --ibadah: #b8860b; --alam: #3c8d5a; --olahraga: #e05a9c; --rumah: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1b1a17; --kartu: #24221e; --teks: #ece8df; --redup: #a39e92; --garis: #38352e; }
@@ -121,13 +121,13 @@
 
 <script>
 const WARNA = { sekolah: "--sekolah", toko: "--toko", polisi: "--polisi", tani: "--tani", walikota: "--walikota",
-                energi: "--energi", ibadah: "--ibadah", alam: "--alam" };
+                energi: "--energi", ibadah: "--ibadah", alam: "--alam", olahraga: "--olahraga" };
 const warna = j => `var(${WARNA[j] || "--alam"})`;
 // Nama kuadran: Kuadran N = petak tanahN.
 const KUADRAN = { tanah1: "Pusat Kota", tanah2: "Permukiman", tanah3: "Sawah & Ternak",
                   tanah4: "Lingkar Kerukunan", tanah5: "Tengah Kota", tanah6: "Hutan Timur",
                   tanah7: "Hutan Barat Daya", tanah8: "Hutan Selatan", tanah9: "Hutan Tenggara",
-                  tanah10: "Danau", tanah11: "Hutan Utara", tanah12: "Hutan Timur Laut" };
+                  tanah10: "Danau", tanah11: "Kawasan Olahraga", tanah12: "Permukiman Timur Laut" };
 const namaPetak = p => p.replace(/^tanah/, "Kuadran ");
 
 fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {

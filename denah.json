@@ -533,10 +533,185 @@
    "petak": "tanah10",
    "x": 0.1755,
    "y": 0.1139
+  },
+  {
+   "nama": "Rumah dhamara111010",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.5644,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah mhmmdazswar_",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.6089,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah 3benk_1",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.5867,
+   "y": 0.055
+  },
+  {
+   "nama": "Rumah 4li_foryouuuuuuuu",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.6311,
+   "y": 0.055
+  },
+  {
+   "nama": "Rumah zan.adly",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.6089,
+   "y": 0.0841
+  },
+  {
+   "nama": "Rumah nufflal",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.5755,
+   "y": 0.155
+  },
+  {
+   "nama": "Rumah whoscarisa_",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.62,
+   "y": 0.1675
+  },
+  {
+   "nama": "Rumah ravvvboii_",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.5311,
+   "y": 0.1716
+  },
+  {
+   "nama": "Rumah ariel_fennando",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.4922,
+   "y": 0.1883
+  },
+  {
+   "nama": "Rumah otter.49127601",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.57,
+   "y": 0.1883
+  },
+  {
+   "nama": "Rumah ellzahri",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.6144,
+   "y": 0.2008
+  },
+  {
+   "nama": "Rumah m.alfin.auliyansyah",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.5311,
+   "y": 0.205
+  },
+  {
+   "nama": "Lapangan Futsal Jakardah",
+   "jenis": "olahraga",
+   "petak": "tanah11",
+   "x": 0.4054,
+   "y": 0.0778
+  },
+  {
+   "nama": "Rumah yuanferdiansyh19",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.6922,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah _niaaaaluvv",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.7367,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah xgrassenaa",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.7811,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah bieesykes",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.8255,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah z.aenly",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.7144,
+   "y": 0.055
+  },
+  {
+   "nama": "Rumah bum_ilang",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.7589,
+   "y": 0.055
+  },
+  {
+   "nama": "Rumah faris_niic",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.6922,
+   "y": 0.0841
+  },
+  {
+   "nama": "Rumah seandzfy",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.7367,
+   "y": 0.0841
+  },
+  {
+   "nama": "Rumah rednl_iksan",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.8867,
+   "y": 0.0966
+  },
+  {
+   "nama": "Rumah lsalfairus",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.8644,
+   "y": 0.1258
+  },
+  {
+   "nama": "Rumah melepinnn",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.92,
+   "y": 0.1216
+  },
+  {
+   "nama": "Rumah mungkin__bagas",
+   "jenis": "rumah",
+   "petak": "tanah12",
+   "x": 0.9644,
+   "y": 0.1216
   }
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-03T11:36+07:00",
- "versi": "df4ade7b9f"
+ "diperbarui": "2026-12-03T21:35+07:00",
+ "versi": "70cec9241c"
 }
