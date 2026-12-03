@@ -117,7 +117,7 @@ const namaPetak = p => p.replace(/^tanah/, "Kuadran ");
 
 fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   const peta = document.getElementById("peta"), tip = document.getElementById("tip");
-  document.getElementById("gambar").src = "denah.png?v=" + encodeURIComponent(d.diperbarui || Date.now());
+  document.getElementById("gambar").src = "denah.png?v=" + encodeURIComponent(d.versi || d.diperbarui || Date.now());
   if (d.diperbarui) {
     const t = new Date(d.diperbarui);
     document.getElementById("update").textContent = "update " +
