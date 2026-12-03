@@ -42,6 +42,13 @@
   .tip { position: absolute; z-index: 10; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none;
          background: #23211c; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 13px; white-space: nowrap; }
   .tip[hidden] { display: none; }
+  .kuadran { position: absolute; transform: translate(5px, calc(-100% - 5px)); pointer-events: none;
+             max-width: calc(33.3% - 14px); background: rgba(255,255,255,.82); color: #23211c;
+             border-radius: 5px; padding: 2px 6px; box-shadow: 0 1px 2px rgba(0,0,0,.25);
+             font: 600 10px/1.25 system-ui, -apple-system, sans-serif; }
+  .kuadran b { display: block; font-weight: 800; font-size: 9px; letter-spacing: .04em; text-transform: uppercase;
+               color: #5b574d; }
+  .kuadran span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   aside { display: grid; gap: 16px; }
   section { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 14px 16px; }
@@ -101,7 +108,12 @@
 const WARNA = { sekolah: "--sekolah", toko: "--toko", polisi: "--polisi", tani: "--tani", walikota: "--walikota",
                 energi: "--energi", ibadah: "--ibadah", alam: "--alam" };
 const warna = j => `var(${WARNA[j] || "--alam"})`;
-const namaPetak = p => p.replace(/^tanah/, "Tanah ");
+// Nama kuadran: Kuadran N = petak tanahN.
+const KUADRAN = { tanah1: "Pusat Kota", tanah2: "Permukiman", tanah3: "Sawah & Ternak",
+                  tanah4: "Lingkar Kerukunan", tanah5: "Tengah Kota", tanah6: "Hutan Timur",
+                  tanah7: "Hutan Barat Daya", tanah8: "Hutan Selatan", tanah9: "Hutan Tenggara",
+                  tanah10: "Danau" };
+const namaPetak = p => p.replace(/^tanah/, "Kuadran ");
 
 fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   const peta = document.getElementById("peta"), tip = document.getElementById("tip");
@@ -136,6 +148,13 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
     p.addEventListener("click", e => { e.stopPropagation(); pilih(b); });
     peta.appendChild(p); pinDari.set(b, p);
   };
+  (d.petak || []).forEach(pt => {
+    const l = document.createElement("div"); l.className = "kuadran";
+    l.style.left = (pt.x - pt.w / 2) * 100 + "%"; l.style.top = (pt.y + pt.h / 2) * 100 + "%";
+    l.innerHTML = "<b></b><span></span>";
+    l.children[0].textContent = namaPetak(pt.nama); l.children[1].textContent = KUADRAN[pt.nama] || "";
+    peta.appendChild(l);
+  });
   rumah.forEach(b => tambahPin(b, "r"));
   fas.forEach((b, i) => tambahPin(b, "f", i + 1));
   peta.addEventListener("click", () => { tip.hidden = true;
