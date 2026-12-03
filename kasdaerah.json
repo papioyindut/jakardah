@@ -1,23 +1,23 @@
 {
- "tanggal": "2026-12-03T14:19+07:00",
- "jumlah": {
-  "like": 394,
-  "komentar": 135,
-  "repost": 57,
-  "follower": 178,
-  "view": 12715
- },
- "total_pendapatan": 2511500000,
- "bangunan": {
-  "fasilitas": 12,
-  "rumah": 52,
-  "apartemen": 0
- },
+ "tanggal": "2026-12-03T15:09+07:00",
+ "kas_daerah": 331400000,
  "harga_bangun": {
   "fasilitas": 125000000,
   "rumah": 15000000,
   "apartemen": 5000000
  },
- "total_biaya": 2280000000,
- "kas_daerah": 231500000
+ "nilai_per_item": {
+  "like": 500000,
+  "komentar": 500000,
+  "repost": 1500000,
+  "follower": 5000000,
+  "view": 100000
+ },
+ "snapshot_ig": {
+  "like": 414,
+  "komentar": 147,
+  "repost": 63,
+  "follower": 184,
+  "view": 13164
+ }
 }
