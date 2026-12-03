@@ -113,8 +113,9 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   } else document.getElementById("update").textContent = "denah terbaru";
 
   const fas = d.bangunan.filter(b => b.jenis !== "rumah");
+  // Rumah Pak Parjo (Wali Kota) hanya tampil sebagai fasilitas; Parjo tidak dihitung sebagai warga.
   const rumah = d.bangunan.filter(b => b.jenis === "rumah").sort((a, b) => a.nama.localeCompare(b.nama, "id"));
-  document.getElementById("hitung").textContent = `${fas.length} fasilitas · ${rumah.length} rumah`;
+  document.getElementById("hitung").textContent = `${fas.length} fasilitas · ${rumah.length} rumah warga`;
 
   const pinDari = new Map(), liDari = new Map();
   function pilih(b) {
