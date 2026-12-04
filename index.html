@@ -74,6 +74,10 @@
                        border: 1px solid var(--garis); background: var(--bg); color: var(--teks); margin-bottom: 8px; }
   .grup { font-size: 13px; font-weight: 600; color: var(--redup); margin: 10px 0 2px; }
   .kosong { color: var(--redup); font-size: 14px; }
+  .rencana { max-width: 1100px; margin: 0 auto; padding: 0 16px 30px; }
+  .rencana section img { display: block; width: 100%; height: auto; border-radius: 8px; margin-top: 8px; }
+  .rencana .kota { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; }
+  .rencana .kota span { background: var(--bg); border: 1px solid var(--garis); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
   footer { text-align: center; color: var(--redup); font-size: 13px; padding: 0 16px 30px; }
 </style>
 </head>
@@ -82,7 +86,7 @@
   <h1>Denah Kota Jakardah</h1>
   <p class="sub">Kota virtual Pak Parjo &middot; <span id="update">memuat…</span></p>
   <div class="catatan"><p style="margin:0">Mau usul bangunan baru? Cek dulu daftar di bawah. Bangunan yang sudah ada tidak dibangun dua kali.
-    Ketuk nomor atau titik di peta untuk melihat namanya.</p>
+    Ketuk nomor atau titik di peta untuk melihat namanya. <a href="#rencana">Lihat rencana perluasan kota &darr;</a></p>
     <ul class="harga" id="harga">
       <li>Harga rumah per warga: <b data-harga="rumah">15.000.000</b></li>
       <li>Harga per fasilitas: <b data-harga="fasilitas">125.000.000</b></li>
@@ -117,6 +121,16 @@
     </section>
   </aside>
 </main>
+<div class="rencana" id="rencana">
+  <section>
+    <h2>Rencana perluasan Jakardah</h2>
+    <p class="sub" style="margin:0">Jakardah akan tumbuh mengikuti bentuk Jakarta. Kota-kota baru di sekitar Jakardah Pusat
+      masih lahan alami: rumput, pohon, danau, dan sungai. Belum ada jalan dan bangunan, semuanya dibangun dari nol lewat usulan di komentar.
+      Tiap kota punya nomor kuadran sendiri.</p>
+    <div class="kota" id="rencana-kota"></div>
+    <img src="rencana.jpg" alt="Peta rencana perluasan Jakardah dengan kota dan nomor kuadran" loading="lazy">
+  </section>
+</div>
 <footer>Diperbarui otomatis setiap ada bangunan baru di Jakardah.</footer>
 
 <script>
@@ -226,6 +240,14 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   document.getElementById("besar").onclick = () => atur(skala + 50);
   document.getElementById("kecil").onclick = () => atur(skala - 50);
 });
+fetch("rencana.json?v=" + Date.now()).then(r => r.json()).then(d => {
+  const el = document.getElementById("rencana-kota");
+  d.kota.forEach(k => {
+    const s = document.createElement("span");
+    s.textContent = `${k.nama}: ${k.jumlah_kuadran} kuadran`;
+    el.appendChild(s);
+  });
+}).catch(() => {});
 </script>
 </body>
 </html>
