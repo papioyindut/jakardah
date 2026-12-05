@@ -49,6 +49,9 @@
   .pin.aktif { outline: 3px solid var(--emas); outline-offset: 2px; z-index: 6; }
   .pin.r.aktif { background: var(--emas); }
   .pin.cocok { background: var(--emas); }
+  .pin.d { width: 34px; height: 34px; border: 0; background: none; padding: 0; z-index: 4; }
+  .pin.d img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+  .isi .drama-item img { width: 26px; height: 26px; flex-shrink: 0; display: inline-block; border-radius: 0; }
   .kuadran { position: absolute; transform: translate(5px, calc(-100% - 5px)) scale(var(--inv, 1)); transform-origin: 0 100%; pointer-events: none;
              background: rgba(255,255,255,.85); color: #23211c; border-radius: 5px; padding: 2px 7px; box-shadow: 0 1px 2px rgba(0,0,0,.25);
              font: 600 11px/1.25 system-ui, -apple-system, sans-serif; white-space: nowrap; z-index: 1; }
@@ -68,6 +71,11 @@
   .lapisan { position: absolute; left: 10px; top: 10px; z-index: 10; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 70px); }
   .lapisan label { background: var(--kartu); border: 1px solid var(--garis); border-radius: 999px; padding: 3px 10px; font-size: 13px;
                    box-shadow: 0 1px 4px rgba(0,0,0,.15); cursor: pointer; display: flex; gap: 5px; align-items: center; }
+  @media (max-width: 520px) {
+    .lapisan { gap: 4px; flex-wrap: nowrap; }
+    .lapisan label { font-size: 11px; padding: 2px 7px; gap: 3px; }
+    .lapisan input { width: 12px; height: 12px; margin: 0; }
+  }
   .petunjuk { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 9; background: rgba(35,33,28,.8); color: #fff;
               font-size: 12px; padding: 3px 10px; border-radius: 999px; pointer-events: none; transition: opacity .6s; white-space: nowrap; }
 
@@ -149,6 +157,7 @@
       <label><input type="checkbox" id="l-rumah" checked> Rumah</label>
       <label><input type="checkbox" id="l-fas" checked> Fasilitas</label>
       <label><input type="checkbox" id="l-kuadran" checked> Kuadran</label>
+      <label><input type="checkbox" id="l-drama" checked> Drama</label>
     </div>
     <div class="kontrol">
       <button id="besar" aria-label="Perbesar">+</button>
@@ -174,6 +183,7 @@
       <button role="tab" aria-selected="false" data-tab="fasilitas">Fasilitas</button>
       <button role="tab" aria-selected="false" data-tab="kota">Kota</button>
       <button role="tab" aria-selected="false" data-tab="rencana">Rencana</button>
+      <button role="tab" aria-selected="false" data-tab="drama">Drama</button>
     </div>
     <div class="isi">
       <div data-isi="warga">
@@ -212,6 +222,11 @@
           Tiap kota punya nomor kuadran sendiri.</p>
         <div class="kota-baru" id="rencana-kota"></div>
         <img src="rencana.jpg" alt="Peta rencana perluasan Jakardah dengan kota dan nomor kuadran" loading="lazy">
+      </div>
+      <div data-isi="drama" hidden>
+        <h2>Drama Jakardah</h2>
+        <p class="kosong" style="margin-top:0" id="drama-ket">Kejadian di Jakardah karena fasilitas usulan warga belum dibangun.</p>
+        <ul id="daftar-drama"></ul>
       </div>
     </div>
   </aside>
@@ -321,7 +336,23 @@ function jarakM(a, b) {   // meters, from normalized coordinates (3 tiles wide, 
   return Math.hypot((a.x - b.x) * kolom * TILE_M, (a.y - b.y) * baris * TILE_M);
 }
 
+function isiKartuDrama(b) {
+  const d = b.drama;
+  $("k-jenis").textContent = "Drama · " + d.tanggal; $("k-jenis").style.color = "var(--emas)";
+  $("k-nama").textContent = d.judul;
+  const dl = $("k-detail"); dl.innerHTML = "";
+  const baris = (judul, isi) => { const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = judul; typeof isi === "string" ? dd.textContent = isi : dd.appendChild(isi); dl.append(dt, dd); };
+  baris("Penyebab", `${d.fasilitas} belum ada (${d.status})`);
+  if (d.pengusul?.length) baris("Pengusul", d.pengusul.map(p => "@" + p.username).join(", "));
+  baris("Kejadian", `${d.lokasi_awal.nama} · ${d.lokasi_awal.kuadran}`);
+  if (d.lokasi_akhir) baris("Selesai di", `${d.lokasi_akhir.nama} · ${d.lokasi_akhir.kuadran}`);
+  if (d.video) { const a = document.createElement("a"); a.href = d.video; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Tonton reel"; baris("Video", a); }
+  $("kartu").hidden = false;
+}
+
 function isiKartu(b) {
+  if (b.drama) return isiKartuDrama(b);
   $("k-jenis").textContent = JENIS[b.jenis] || b.jenis; $("k-jenis").style.color = warna(b.jenis);
   $("k-nama").textContent = b.nama;
   const dl = $("k-detail"); dl.innerHTML = "";
@@ -483,6 +514,29 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
     el.style.left = parjo.x * 100 + "%"; el.style.top = parjo.y * 100 + "%";
     el.innerHTML = "<small>KAS DAERAH</small><span></span>"; el.children[1].textContent = kas;
     dunia.appendChild(el);
+  }).catch(() => {});
+
+  // Drama layer (drama.json): icon at the place of each drama; click = card.
+  fetch("drama.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(dj => {
+    if (!dj) return;
+    if (dj.keterangan) $("drama-ket").textContent = dj.keterangan;
+    const ul = $("daftar-drama");
+    dj.drama.forEach(d => {
+      const b = { nama: d.judul, jenis: "drama", petak: d.lokasi_awal.petak, x: d.lokasi_awal.x, y: d.lokasi_awal.y, drama: d };
+      const p = document.createElement("button");
+      p.className = "pin d"; p.style.left = b.x * 100 + "%"; p.style.top = b.y * 100 + "%";
+      p.setAttribute("aria-label", d.judul); p.title = d.judul;
+      const im = document.createElement("img"); im.src = `ikon_drama/${d.jenis_ikon}.svg`; im.alt = ""; p.appendChild(im);
+      p.addEventListener("click", e => { e.stopPropagation(); if (geser > 6) return; pilih(b, false); });
+      dunia.appendChild(p); pinDari.set(b, p);
+      const li = document.createElement("li"); li.className = "item drama-item";
+      li.innerHTML = '<img alt=""><span></span><span class="petak"></span>';
+      li.children[0].src = im.src; li.children[1].textContent = d.judul; li.children[2].textContent = d.tanggal;
+      li.addEventListener("click", () => pilihDariDaftar(b));
+      ul.appendChild(li); liDari.set(b, li);
+      bySlug.set(slug(d.judul), b);
+    });
+    lapis("l-drama", ".pin.d");
   }).catch(() => {});
 
   // Deep link: #rumah-nama opens that house.

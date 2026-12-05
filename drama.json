@@ -1,0 +1,19 @@
+{
+ "judul": "Drama Jakardah",
+ "keterangan": "Kejadian di Jakardah karena fasilitas usulan warga belum dibangun. Ikon menandai lokasi kejadian.",
+ "drama": [
+  {
+   "slug": "jakardah_drama1",
+   "judul": "Jakardah Gak Punya Bandara, Pesawat Nyemplung!",
+   "tanggal": "2026-12-05",
+   "jenis_ikon": "pesawat",
+   "fasilitas": "Bandara",
+   "status": "belum dibangun",
+   "pengusul": [{"username": "mhmmdazswar_", "kutipan": "bandara nya di tungguin saya mau kejepang soalnya gada bandara"}],
+   "pemeran": ["rheva_345", "naufallll49", "abcdefgerhab"],
+   "lokasi_awal": {"nama": "Danau Besar", "petak": "tanah10", "kuadran": "Kuadran 10", "x": 0.1806, "y": 0.127},
+   "lokasi_akhir": {"nama": "Rumah Pak Parjo (Wali Kota)", "petak": "tanah1", "kuadran": "Kuadran 1", "x": 0.13, "y": 0.4037},
+   "video": null
+  }
+ ]
+}
