@@ -196,9 +196,10 @@
         </div>
         <h2>Harga bangun</h2>
         <ul class="harga">
-          <li>Rumah per warga <b data-harga="rumah">15.000.000</b></li>
           <li>Per fasilitas <b data-harga="fasilitas">125.000.000</b></li>
-          <li>Per unit apartemen <b data-harga="apartemen">5.000.000</b></li>
+          <li>Rumah, per warga (1 warga per rumah) <b data-harga="rumah">15.000.000</b></li>
+          <li>Rumah susun, per warga (1 gedung 15 warga) <b data-harga="rusun">7.500.000</b></li>
+          <li>Apartemen, per warga (1 gedung 30 warga) <b data-harga="apartemen">10.000.000</b></li>
         </ul>
         <h2>Kuadran</h2>
         <ul id="daftar-kuadran"></ul>
@@ -219,9 +220,11 @@
 
 <script>
 const WARNA = { sekolah: "--sekolah", toko: "--toko", polisi: "--polisi", tani: "--tani", walikota: "--walikota",
-                energi: "--energi", ibadah: "--ibadah", alam: "--alam", olahraga: "--olahraga", rumah: "--redup" };
+                energi: "--energi", ibadah: "--ibadah", alam: "--alam", olahraga: "--olahraga", rumah: "--redup",
+                rusun: "--redup", apartemen: "--redup" };
 const JENIS = { sekolah: "Sekolah", toko: "Toko", polisi: "Keamanan", tani: "Pertanian", walikota: "Wali Kota",
-                energi: "Energi", ibadah: "Kerukunan", alam: "Alam", olahraga: "Olahraga", rumah: "Rumah warga" };
+                energi: "Energi", ibadah: "Kerukunan", alam: "Alam", olahraga: "Olahraga", rumah: "Rumah warga",
+                rusun: "Rumah Susun", apartemen: "Apartemen" };
 const warna = j => `var(${WARNA[j] || "--alam"})`;
 // Nama kuadran: Kuadran N = petak tanahN. Ganti di sini kalau tema kuadran berubah.
 const KUADRAN = { tanah1: "Pusat Kota", tanah2: "Permukiman", tanah3: "Sawah & Ternak",

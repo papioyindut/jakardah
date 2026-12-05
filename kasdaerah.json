@@ -4,7 +4,13 @@
  "harga_bangun": {
   "fasilitas": 125000000,
   "rumah": 15000000,
-  "apartemen": 5000000
+  "rusun": 7500000,
+  "apartemen": 10000000
+ },
+ "kapasitas": {
+  "rumah": 1,
+  "rusun": 15,
+  "apartemen": 30
  },
  "nilai_per_item": {
   "like": 500000,
