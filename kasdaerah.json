@@ -1,6 +1,6 @@
 {
- "tanggal": "2026-12-05T10:00+07:00",
- "kas_daerah": 214400000,
+ "tanggal": "2026-12-06T13:58+07:00",
+ "kas_daerah": 69300000,
  "harga_bangun": {
   "fasilitas": 125000000,
   "rumah": 15000000,
@@ -20,10 +20,10 @@
   "view": 100000
  },
  "snapshot_ig": {
-  "like": 656,
-  "komentar": 217,
-  "repost": 96,
-  "follower": 263,
-  "view": 23089
+  "like": 767,
+  "komentar": 252,
+  "repost": 112,
+  "follower": 279,
+  "view": 28618
  }
 }

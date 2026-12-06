@@ -11,6 +11,7 @@
     --bg: #f4f1ea; --kartu: #fffdf8; --teks: #23211c; --redup: #6d685e; --garis: #e2ddd1; --aksen: #1d2a6b; --emas: #ffd23f;
     --sekolah: #d9822b; --toko: #d63c3c; --polisi: #2f5fb3; --tani: #6b8e23; --walikota: #8e44ad;
     --energi: #1a9bb0; --ibadah: #b8860b; --alam: #3c8d5a; --olahraga: #e05a9c; --rumah: #ffffff;
+    --bandara: #3b82c4; --hunian: #c0602a;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1b1a17; --kartu: #24221e; --teks: #ece8df; --redup: #a39e92; --garis: #38352e; }
@@ -236,15 +237,15 @@
 <script>
 const WARNA = { sekolah: "--sekolah", toko: "--toko", polisi: "--polisi", tani: "--tani", walikota: "--walikota",
                 energi: "--energi", ibadah: "--ibadah", alam: "--alam", olahraga: "--olahraga", rumah: "--redup",
-                rusun: "--redup", apartemen: "--redup" };
+                rusun: "--hunian", apartemen: "--hunian", unit: "--hunian", bandara: "--bandara" };
 const JENIS = { sekolah: "Sekolah", toko: "Toko", polisi: "Keamanan", tani: "Pertanian", walikota: "Wali Kota",
                 energi: "Energi", ibadah: "Kerukunan", alam: "Alam", olahraga: "Olahraga", rumah: "Rumah warga",
-                rusun: "Rumah Susun", apartemen: "Apartemen" };
+                rusun: "Rumah Susun", apartemen: "Apartemen", unit: "Unit hunian warga", bandara: "Bandara" };
 const warna = j => `var(${WARNA[j] || "--alam"})`;
 // Nama kuadran: Kuadran N = petak tanahN. Ganti di sini kalau tema kuadran berubah.
 const KUADRAN = { tanah1: "Pusat Kota", tanah2: "Permukiman", tanah3: "Sawah & Ternak",
                   tanah4: "Lingkar Kerukunan", tanah5: "Tengah Kota", tanah6: "Permukiman Timur",
-                  tanah7: "Hutan Barat Daya", tanah8: "Permukiman Selatan", tanah9: "Permukiman Tenggara",
+                  tanah7: "Bandara & Hunian", tanah8: "Permukiman Selatan", tanah9: "Permukiman Tenggara",
                   tanah10: "Danau & Lapangan Bola", tanah11: "Kawasan Olahraga", tanah12: "Permukiman Timur Laut" };
 const namaPetak = p => p.replace(/^tanah/, "Kuadran ");
 const noPetak = p => parseInt(p.replace(/\D/g, "")) || 0;
@@ -361,7 +362,14 @@ function isiKartu(b) {
   baris("Lokasi", `${namaPetak(b.petak)}${KUADRAN[b.petak] ? " · " + KUADRAN[b.petak] : ""}`);
   const tautan = (x, teks) => { const t = document.createElement("button"); t.className = "tautan"; t.textContent = teks;
     t.onclick = () => pilih(x, true); return t; };
-  if (b.jenis === "rumah") {
+  if (b.jenis === "unit") {
+    baris("Tinggal di", tautan(b.gedung, `${b.gedung.nama} unit ${b.no}`));
+  } else if (b.penghuni) {
+    baris("Terisi", `${b.unit} dari ${b.kapasitas} unit`);
+    const w = document.createElement("div"); w.className = "tetangga";
+    b.penghuni.forEach(p => { const u = rumah.find(r => r.jenis === "unit" && r.gedung === b && r.nama === p); if (u) w.append(tautan(u, p)); });
+    baris("Penghuni", w);
+  } else if (b.jenis === "rumah") {
     const dekat = fas.map(f => [f, jarakM(b, f)]).sort((p, q) => p[1] - q[1])[0];
     if (dekat) { const w = document.createElement("span"); w.append(tautan(dekat[0], dekat[0].nama), ` ± ${Math.round(dekat[1])} m`); baris("Terdekat", w); }
     const tg = rumah.filter(r => r !== b).map(r => [r, jarakM(b, r)]).sort((p, q) => p[1] - q[1]).slice(0, 3);
@@ -413,7 +421,12 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
 
   // Rumah Pak Parjo (Wali Kota) hanya tampil sebagai fasilitas; Parjo tidak dihitung sebagai warga.
   fas = d.bangunan.filter(b => b.jenis !== "rumah");
-  rumah = d.bangunan.filter(b => b.jenis === "rumah").sort((a, b) => a.nama.localeCompare(b.nama, "id"));
+  // Residents of rumah susun / apartemen: one "unit" entry per resident (searchable, no pin of its own).
+  const unit = [];
+  fas.filter(b => b.penghuni).forEach(g => g.penghuni.forEach((p, i) =>
+    unit.push({ nama: p, jenis: "unit", petak: g.petak, x: g.x, y: g.y, gedung: g, no: i + 1 })));
+  rumah = [...d.bangunan.filter(b => b.jenis === "rumah"), ...unit].sort((a, b) =>
+    a.nama.replace(/^Rumah /, "").localeCompare(b.nama.replace(/^Rumah /, ""), "id"));
   semua = [...fas, ...rumah];
   semua.forEach(b => bySlug.set(slug(b.nama), b));
   $("n-warga").textContent = $("s-warga").textContent = rumah.length;
@@ -438,7 +451,7 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
     p.addEventListener("click", e => { e.stopPropagation(); if (geser > 6) return; pilih(b, false); });
     dunia.appendChild(p); pinDari.set(b, p);
   };
-  rumah.forEach(b => tambahPin(b, "r"));
+  rumah.filter(b => b.jenis !== "unit").forEach(b => tambahPin(b, "r"));
   fas.forEach((b, i) => tambahPin(b, "f", i + 1));
 
   // Layer toggles
@@ -476,7 +489,7 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
     q = q.trim().toLowerCase();
     const cocok = rumah.filter(b => b.nama.toLowerCase().includes(q));
     document.querySelectorAll(".pin.cocok").forEach(p => p.classList.remove("cocok"));
-    if (q) cocok.forEach(b => pinDari.get(b).classList.add("cocok"));
+    if (q) cocok.forEach(b => (pinDari.get(b) || pinDari.get(b.gedung))?.classList.add("cocok"));
     if (!cocok.length) {
       wadah.innerHTML = '<p class="kosong">Belum ada rumah dengan nama itu. Sudah follow @virtualworld.id? Warga baru dibuatkan rumah di video berikutnya.</p>';
       return;
@@ -491,7 +504,7 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
       perPetak[pt].forEach(b => {
         const li = document.createElement("li"); li.className = "item" + (b === aktif ? " aktif" : "");
         li.innerHTML = '<span class="titik"></span><span></span>';
-        li.children[1].textContent = b.nama.replace(/^Rumah /, "");
+        li.children[1].textContent = b.jenis === "unit" ? `${b.nama} · ${b.gedung.nama}` : b.nama.replace(/^Rumah /, "");
         li.addEventListener("click", () => pilihDariDaftar(b));
         ul.appendChild(li); liDari.set(b, li);
       });
