@@ -11,7 +11,7 @@
     --bg: #f4f1ea; --kartu: #fffdf8; --teks: #23211c; --redup: #6d685e; --garis: #e2ddd1; --aksen: #1d2a6b; --emas: #ffd23f;
     --sekolah: #d9822b; --toko: #d63c3c; --polisi: #2f5fb3; --tani: #6b8e23; --walikota: #8e44ad;
     --energi: #1a9bb0; --ibadah: #b8860b; --alam: #3c8d5a; --olahraga: #e05a9c; --rumah: #ffffff;
-    --bandara: #3b82c4; --hunian: #c0602a;
+    --bandara: #3b82c4; --stasiun: #d64545; --hunian: #c0602a;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1b1a17; --kartu: #24221e; --teks: #ece8df; --redup: #a39e92; --garis: #38352e; }
@@ -237,15 +237,15 @@
 <script>
 const WARNA = { sekolah: "--sekolah", toko: "--toko", polisi: "--polisi", tani: "--tani", walikota: "--walikota",
                 energi: "--energi", ibadah: "--ibadah", alam: "--alam", olahraga: "--olahraga", rumah: "--redup",
-                rusun: "--hunian", apartemen: "--hunian", unit: "--hunian", bandara: "--bandara" };
+                rusun: "--hunian", apartemen: "--hunian", unit: "--hunian", bandara: "--bandara", stasiun: "--stasiun" };
 const JENIS = { sekolah: "Sekolah", toko: "Toko", polisi: "Keamanan", tani: "Pertanian", walikota: "Wali Kota",
                 energi: "Energi", ibadah: "Kerukunan", alam: "Alam", olahraga: "Olahraga", rumah: "Rumah warga",
-                rusun: "Rumah Susun", apartemen: "Apartemen", unit: "Unit hunian warga", bandara: "Bandara" };
+                rusun: "Rumah Susun", apartemen: "Apartemen", unit: "Unit hunian warga", bandara: "Bandara", stasiun: "Stasiun & Terminal" };
 const warna = j => `var(${WARNA[j] || "--alam"})`;
 // Nama kuadran: Kuadran N = petak tanahN. Ganti di sini kalau tema kuadran berubah.
 const KUADRAN = { tanah1: "Pusat Kota", tanah2: "Permukiman", tanah3: "Sawah & Ternak",
                   tanah4: "Lingkar Kerukunan", tanah5: "Tengah Kota", tanah6: "Permukiman Timur",
-                  tanah7: "Bandara & Hunian", tanah8: "Permukiman Selatan", tanah9: "Permukiman Tenggara",
+                  tanah7: "Bandara & Hunian", tanah8: "Stasiun & Permukiman Selatan", tanah9: "Permukiman Tenggara",
                   tanah10: "Danau & Lapangan Bola", tanah11: "Kawasan Olahraga", tanah12: "Permukiman Timur Laut" };
 const namaPetak = p => p.replace(/^tanah/, "Kuadran ");
 const noPetak = p => parseInt(p.replace(/\D/g, "")) || 0;

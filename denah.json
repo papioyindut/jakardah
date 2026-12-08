@@ -953,6 +953,65 @@
    "y": 0.8716
   },
   {
+   "nama": "Stasiun & Terminal Jakardah",
+   "jenis": "stasiun",
+   "petak": "tanah8",
+   "x": 0.5,
+   "y": 0.9537
+  },
+  {
+   "nama": "Rusun Melati E",
+   "jenis": "rusun",
+   "petak": "tanah8",
+   "x": 0.3725,
+   "y": 0.9061,
+   "unit": 15,
+   "kapasitas": 15,
+   "penghuni": [
+    "ditzsy23my",
+    "septiayu113",
+    "byannnnn_a",
+    "sari95785",
+    "gunawanyusril",
+    "alula_yt",
+    "aki____les",
+    "hi.fun._",
+    "strawberrychococookies0",
+    "engkaii_",
+    "_bkn_siapasiapa_210239",
+    "ariandi27_",
+    "twenty_20_02",
+    "gisel_kahhhh_",
+    "yoga01212"
+   ]
+  },
+  {
+   "nama": "Rusun Melati F",
+   "jenis": "rusun",
+   "petak": "tanah8",
+   "x": 0.3719,
+   "y": 0.9652,
+   "unit": 15,
+   "kapasitas": 15,
+   "penghuni": [
+    "sasaaxyzw_",
+    "arsilabella18",
+    "albase48",
+    "perincess_olid02",
+    "princess_aj_2016",
+    "jonhrunn",
+    "vinsensovanho",
+    "pl0r3ncya",
+    "ylah_kalogituu",
+    "abdulazissyms",
+    "mahiro4076",
+    "badrchyd_",
+    "intinyaqia",
+    "kenzz0031",
+    "siti_sri409"
+   ]
+  },
+  {
    "nama": "Rumah ikhsan.p.utomo",
    "jenis": "rumah",
    "petak": "tanah9",
@@ -1333,6 +1392,6 @@
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-06T14:10+07:00",
- "versi": "a6a8f5e39e"
+ "diperbarui": "2026-12-08T14:48+07:00",
+ "versi": "47f5556658"
 }
