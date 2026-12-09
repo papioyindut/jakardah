@@ -167,8 +167,8 @@
    "nama": "Rumah febrioilyaspratama",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2561,
-   "y": 0.3633
+   "x": 0.2569,
+   "y": 0.3625
   },
   {
    "nama": "Rumah rheva_345",
@@ -188,8 +188,8 @@
    "nama": "Rumah nzyhaah__",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.3061,
-   "y": 0.4529
+   "x": 0.3069,
+   "y": 0.4521
   },
   {
    "nama": "JakarMart (buka 24 jam)",
@@ -230,8 +230,8 @@
    "nama": "Rumah alan_hafidz",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.5867,
-   "y": 0.2925
+   "x": 0.5875,
+   "y": 0.2917
   },
   {
    "nama": "Rumah rafliseptiannn_",
@@ -244,8 +244,8 @@
    "nama": "Rumah adzkia_jasmine12",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.3978,
-   "y": 0.4675
+   "x": 0.3986,
+   "y": 0.4667
   },
   {
    "nama": "Rumah hfizatulrhma22",
@@ -265,8 +265,8 @@
    "nama": "Rumah ntahsiapaii",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.52,
-   "y": 0.33
+   "x": 0.5208,
+   "y": 0.3292
   },
   {
    "nama": "Rumah mariyogasaputra",
@@ -279,8 +279,8 @@
    "nama": "Rumah habibie_azmi5",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.6311,
-   "y": 0.33
+   "x": 0.6319,
+   "y": 0.3292
   },
   {
    "nama": "Rumah eno_itu",
@@ -328,15 +328,15 @@
    "nama": "Rumah daniloooo18_",
    "jenis": "rumah",
    "petak": "tanah3",
-   "x": 0.745,
-   "y": 0.4133
+   "x": 0.7458,
+   "y": 0.4125
   },
   {
    "nama": "Rumah yayaa_835",
    "jenis": "rumah",
    "petak": "tanah3",
-   "x": 0.6978,
-   "y": 0.4633
+   "x": 0.6986,
+   "y": 0.4625
   },
   {
    "nama": "Rumah onliy_zka12",
@@ -363,8 +363,8 @@
    "nama": "Rumah anggizerlina.dr",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.0311,
-   "y": 0.7175
+   "x": 0.0319,
+   "y": 0.7167
   },
   {
    "nama": "Rumah eehhhh_choky",
@@ -384,8 +384,8 @@
    "nama": "Rumah sasa_ajalah59",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.0255,
-   "y": 0.5737
+   "x": 0.0264,
+   "y": 0.5729
   },
   {
    "nama": "Rumah edulam__",
@@ -405,8 +405,8 @@
    "nama": "Rumah noefalabqorialriadi",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.2478,
-   "y": 0.7341
+   "x": 0.2486,
+   "y": 0.7333
   },
   {
    "nama": "Lingkar Kerukunan (rumah ibadah)",
@@ -855,6 +855,29 @@
    ]
   },
   {
+   "nama": "Apartemen Kenanga",
+   "jenis": "apartemen",
+   "petak": "tanah7",
+   "x": 0.2912,
+   "y": 0.9466,
+   "unit": 12,
+   "kapasitas": 30,
+   "penghuni": [
+    "fairah__ananda",
+    "louis78_56",
+    "haisyahhanum.hanania",
+    "chantikaputriagustina",
+    "randi_jaloe",
+    "syafiaarta",
+    "qorijeglek17",
+    "iniaraaa17",
+    "asmodeus2008",
+    "rezadwioktad",
+    "elisa_bethpaulina",
+    "cutqinara"
+   ]
+  },
+  {
    "nama": "Rumah whoiskyrna",
    "jenis": "rumah",
    "petak": "tanah8",
@@ -1183,8 +1206,8 @@
    "nama": "Rumah mhmmdazswar_",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.6089,
-   "y": 0.0258
+   "x": 0.6097,
+   "y": 0.025
   },
   {
    "nama": "Rumah 3benk_1",
@@ -1358,8 +1381,8 @@
    "nama": "Rumah satria_rizkiie",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.9589,
-   "y": 0.0258
+   "x": 0.9597,
+   "y": 0.025
   },
   {
    "nama": "Rumah kingcupu6",
@@ -1392,6 +1415,6 @@
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-08T14:48+07:00",
- "versi": "47f5556658"
+ "diperbarui": "2026-12-09T17:22+07:00",
+ "versi": "c8473ff21f"
 }
