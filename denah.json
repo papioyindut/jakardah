@@ -360,6 +360,34 @@
    "y": 0.4663
   },
   {
+   "nama": "Apartemen Dahlia",
+   "jenis": "apartemen",
+   "petak": "tanah3",
+   "x": 0.9523,
+   "y": 0.2891,
+   "unit": 17,
+   "kapasitas": 30,
+   "penghuni": [
+    "enal.072",
+    "gilangpandrika505",
+    "gilzzzwipeout0",
+    "hnyanyadlm",
+    "imlonelynowandstoicism",
+    "kang_ojek_puyeng",
+    "keanoandhra",
+    "krnaucl1_",
+    "luna.ajadah",
+    "m.uwais54",
+    "machiere",
+    "malaykha25",
+    "mcaezarrr._799",
+    "nasaweryndra",
+    "nesyhacallaristayakin",
+    "pandiii.05",
+    "pret.tygrillls"
+   ]
+  },
+  {
    "nama": "Rumah anggizerlina.dr",
    "jenis": "rumah",
    "petak": "tanah4",
@@ -860,7 +888,7 @@
    "petak": "tanah7",
    "x": 0.2912,
    "y": 0.9466,
-   "unit": 12,
+   "unit": 30,
    "kapasitas": 30,
    "penghuni": [
     "fairah__ananda",
@@ -874,7 +902,25 @@
     "asmodeus2008",
     "rezadwioktad",
     "elisa_bethpaulina",
-    "cutqinara"
+    "cutqinara",
+    "ziziii.ajaaa",
+    "muhammadfairusnizam",
+    "imeldaghany",
+    "rafayel1l",
+    "mr_gray_mikan",
+    "keanurevees_0708",
+    "haikalrinzata",
+    "ccupcakeeee_",
+    "lovely_die00",
+    "dalili_sly",
+    "kayieyi",
+    "epanggg13",
+    "hafiz34799",
+    "ptrirhyuuuu",
+    "raka.and",
+    "anggakaru_173",
+    "orrickclayment",
+    "wezleleety"
    ]
   },
   {
@@ -1411,10 +1457,58 @@
    "petak": "tanah12",
    "x": 0.9589,
    "y": 0.155
+  },
+  {
+   "nama": "Alun-alun & Monumen Jakardah",
+   "jenis": "alunalun",
+   "petak": "tanah12",
+   "x": 0.7484,
+   "y": 0.209
+  },
+  {
+   "nama": "Apartemen Anggrek",
+   "jenis": "apartemen",
+   "petak": "tanah12",
+   "x": 0.9384,
+   "y": 0.2224,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "lorrrrrr___",
+    "zzzzskw",
+    "kevaonair",
+    "jesugianto",
+    "babul63801",
+    "rogermehn",
+    "darlingnyasiapa_77",
+    "12_t4n",
+    "axelle661",
+    "firman47444",
+    "syifa_adrianti",
+    "ihsnalfrz93",
+    "danimita082",
+    "kecapp_daging",
+    "a22929547",
+    "ademaulana_dahlan",
+    "agnisalsabillaputri",
+    "akmalfauziee",
+    "annabeth.joyy",
+    "artbyme2345",
+    "berry_sunlight29",
+    "bidadari_darijepang",
+    "callme_chax",
+    "cherill_11thn",
+    "claucill",
+    "dell_ajah1234",
+    "dikxzz900",
+    "elara_vionetta__official",
+    "elisabethnatali_",
+    "eliza_zahra_amelia"
+   ]
   }
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-09T17:22+07:00",
- "versi": "c8473ff21f"
+ "diperbarui": "2026-12-10T13:34+07:00",
+ "versi": "efa927ea9f"
 }
