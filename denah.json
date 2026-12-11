@@ -365,7 +365,7 @@
    "petak": "tanah3",
    "x": 0.9523,
    "y": 0.2891,
-   "unit": 17,
+   "unit": 23,
    "kapasitas": 30,
    "penghuni": [
     "enal.072",
@@ -384,7 +384,13 @@
     "nasaweryndra",
     "nesyhacallaristayakin",
     "pandiii.05",
-    "pret.tygrillls"
+    "pret.tygrillls",
+    "maximiliano14927",
+    "raka_psis",
+    "ran_dira18",
+    "ray_nungsya",
+    "resta.nitnad",
+    "rgarindrarizki"
    ]
   },
   {
@@ -1235,6 +1241,13 @@
    "y": 0.1139
   },
   {
+   "nama": "Hotel Lentera Telaga",
+   "jenis": "hotel",
+   "petak": "tanah10",
+   "x": 0.2896,
+   "y": 0.1521
+  },
+  {
    "nama": "Lapangan Bola Jakardah",
    "jenis": "olahraga",
    "petak": "tanah10",
@@ -1509,6 +1522,6 @@
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-10T13:34+07:00",
- "versi": "efa927ea9f"
+ "diperbarui": "2026-12-12T00:36+07:00",
+ "versi": "3304419c60"
 }
