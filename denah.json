@@ -365,7 +365,7 @@
    "petak": "tanah3",
    "x": 0.9523,
    "y": 0.2891,
-   "unit": 23,
+   "unit": 24,
    "kapasitas": 30,
    "penghuni": [
     "enal.072",
@@ -390,7 +390,8 @@
     "ran_dira18",
     "ray_nungsya",
     "resta.nitnad",
-    "rgarindrarizki"
+    "rgarindrarizki",
+    "frlin_hung"
    ]
   },
   {
@@ -1339,6 +1340,13 @@
    "y": 0.205
   },
   {
+   "nama": "XIX Cinema",
+   "jenis": "bioskop",
+   "petak": "tanah11",
+   "x": 0.4407,
+   "y": 0.209
+  },
+  {
    "nama": "Lapangan Futsal Jakardah",
    "jenis": "olahraga",
    "petak": "tanah11",
@@ -1522,6 +1530,6 @@
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-12T00:36+07:00",
- "versi": "39d26d0a38"
+ "diperbarui": "2026-12-12T15:46+07:00",
+ "versi": "4bc2545779"
 }
