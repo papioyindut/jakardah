@@ -1,0 +1,74 @@
+{
+ "tanah1": {
+  "x": -60.0,
+  "y": 0.0,
+  "z": -60.0,
+  "koleksi": "tanah1"
+ },
+ "tanah2": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": -60.0,
+  "koleksi": "tanah2"
+ },
+ "tanah3": {
+  "x": 60.0,
+  "y": 0.0,
+  "z": -60.0,
+  "koleksi": "tanah3"
+ },
+ "tanah4": {
+  "x": -60.0,
+  "y": 0.0,
+  "z": 0.0,
+  "koleksi": "tanah4"
+ },
+ "tanah5": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 0.0,
+  "koleksi": "tanah5"
+ },
+ "tanah6": {
+  "x": 60.0,
+  "y": 0.0,
+  "z": 0.0,
+  "koleksi": "tanah6"
+ },
+ "tanah7": {
+  "x": -60.0,
+  "y": 0.0,
+  "z": 60.0,
+  "koleksi": "tanah7"
+ },
+ "tanah8": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 60.0,
+  "koleksi": "tanah8"
+ },
+ "tanah9": {
+  "x": 60.0,
+  "y": 0.0,
+  "z": 60.0,
+  "koleksi": "tanah9"
+ },
+ "tanah10": {
+  "x": -60.0,
+  "y": 0.0,
+  "z": -120.0,
+  "koleksi": "tanah10"
+ },
+ "tanah11": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": -120.0,
+  "koleksi": "tanah11"
+ },
+ "tanah12": {
+  "x": 60.0,
+  "y": 0.0,
+  "z": -120.0,
+  "koleksi": "tanah12"
+ }
+}

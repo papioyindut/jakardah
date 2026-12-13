@@ -1,0 +1,55 @@
+// Data kota dari Supabase (REST, hanya-baca) dengan cache di HP pemain supaya hemat kuota.
+import { SUPABASE_URL, SUPABASE_KEY } from "./konfig.js";
+import { klien } from "./akun.js";
+
+const H = { apikey: SUPABASE_KEY };
+const CACHE = "jakardah_cache_v2";
+const UMUR_CACHE = 10 * 60 * 1000;    // 10 menit
+
+async function ambil(tabel, query) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${tabel}?${query}`, { headers: H });
+  if (!r.ok) throw new Error(`${tabel}: ${r.status}`);
+  return r.json();
+}
+
+// Tata rumah selalu diambil segar (tidak di-cache), lalu diperbarui langsung lewat Supabase Realtime.
+export async function muatRumah() {
+  try {
+    const rumah = await ambil("rumah_warga", "select=username,tata_rumah");
+    return Object.fromEntries(rumah.map(r => [r.username, r.tata_rumah]));
+  } catch { return {}; }
+}
+
+export async function dengarRumah(saatBerubah) {
+  const sb = await klien();
+  sb.channel("rumah_warga")
+    .on("postgres_changes", { event: "*", schema: "public", table: "rumah_warga" },
+        p => p.new?.username && saatBerubah(p.new.username, p.new.tata_rumah))
+    .subscribe();
+  return sb;
+}
+
+export async function muatDataKota(segar = false) {
+  if (!segar) try {
+    const c = JSON.parse(localStorage.getItem(CACHE) || "null");
+    if (c && Date.now() - c.waktu < UMUR_CACHE) return c.data;
+  } catch { /* cache rusak: ambil ulang */ }
+  try {
+    const [warga, kas, petak] = await Promise.all([
+      ambil("warga", "select=username,nama,peran,lokasi,hunian,objek,tanggal,video"),
+      ambil("kas", "select=saldo,diperbarui"),
+      ambil("petak", "select=nama,x,y,w,h"),
+    ]);
+    const data = {
+      warga: Object.fromEntries(warga.map(w => [w.username, w])),
+      kas: kas[0] || { saldo: 0 },
+      petak: Object.fromEntries(petak.map(p => [p.nama, p])),
+    };
+    localStorage.setItem(CACHE, JSON.stringify({ waktu: Date.now(), data }));
+    return data;
+  } catch (e) {
+    console.warn("Supabase tidak terjangkau, pakai cache lama:", e);
+    const c = JSON.parse(localStorage.getItem(CACHE) || "null");
+    return c ? c.data : { warga: {}, kas: { saldo: 0 }, petak: {} };
+  }
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d2a6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Jakardah · Kota Virtual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="dunia"></div>
+
+<!-- memuat -->
+<section id="muat">
+  <div class="logo">JAKARDAH</div>
+  <p>Pak Parjo sedang menyiapkan kota…</p>
+  <div class="jalan-muat"><div id="muat-isi"></div></div>
+</section>
+
+<!-- layar awal -->
+<section id="awal" hidden>
+  <div class="awal-kartu">
+    <div class="sub">KOTA VIRTUAL</div>
+    <div class="logo">JAKARDAH</div>
+    <p class="sapa">“Selamat datang, warga! Kotamu menunggu.” <span>— Pak Parjo, Wali Kota</span></p>
+    <button id="tombol-masuk" class="utama">Masuk sebagai Warga</button>
+    <button id="tombol-tamu" class="kedua">Jalan-jalan sebagai Tamu</button>
+    <button id="tombol-keluar" class="tautan" hidden>Bukan kamu? Keluar</button>
+    <p class="kecil">Belum jadi warga? Follow <b>@virtualworld.id</b> dan tulis di komentar.</p>
+  </div>
+</section>
+
+<!-- akun warga: masuk / daftar lewat komentar IG / lupa password -->
+<section id="panel-akun" class="layar-akun" hidden>
+  <div class="awal-kartu akun-kartu">
+    <button id="akun-tutup" class="tutup" aria-label="Tutup">✕</button>
+
+    <form id="akun-masuk" class="akun-bagian" autocomplete="on">
+      <div class="sub">WARGA JAKARDAH</div>
+      <h2>Masuk</h2>
+      <input id="masuk-user" name="username" placeholder="Username Instagram" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      <input id="masuk-sandi" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="utama" type="submit">Masuk</button>
+      <p class="kecil">Pertama kali main? <button type="button" id="ke-daftar" class="tautan">Daftar dengan komentar IG</button></p>
+      <p class="kecil"><button type="button" id="ke-lupa" class="tautan">Lupa password?</button></p>
+    </form>
+
+    <form id="akun-minta" class="akun-bagian" hidden>
+      <div class="sub">VERIFIKASI INSTAGRAM</div>
+      <h2 id="minta-judul">Daftar warga</h2>
+      <p class="kecil kiri">Hanya warga yang sudah punya rumah di Jakardah yang bisa daftar.</p>
+      <input id="minta-user" placeholder="Username Instagram" autocapitalize="off" spellcheck="false" required>
+      <button id="minta-kirim" class="utama" type="submit" data-tujuan="daftar">Minta kode</button>
+      <div id="calon" class="kotak-calon" hidden>
+        <div id="calon-isi"><b>Mau jadi warga?</b> <span id="calon-user"></span> belum punya rumah. Masuk daftar tunggu, lalu follow & komentar usulan di Instagram Pak Parjo.
+          <button id="calon-daftar" type="button" class="utama">🏠 Mau jadi warga!</button></div>
+        <p class="kecil kiri">Sudah warga tapi ganti username IG? DM <b>@virtualworld.id</b> dengan username lama & baru.</p>
+      </div>
+      <p class="kecil"><button type="button" class="tautan ke-masuk">Kembali ke Masuk</button></p>
+    </form>
+
+    <div id="akun-kode" class="akun-bagian" hidden>
+      <div class="sub">LANGKAH 2 DARI 3</div>
+      <h2>Komentar kode ini</h2>
+      <div id="kode-besar" class="kode-besar">JKD0000</div>
+      <button id="kode-salin" class="kedua kecil-tombol" type="button">📋 Salin kode</button>
+      <ol class="langkah">
+        <li>Buka reel <b>terbaru</b> <a href="https://www.instagram.com/virtualworld.id/" target="_blank" rel="noopener">@virtualworld.id</a></li>
+        <li>Tulis kode di atas sebagai komentar dari akun <b id="kode-user">@username</b></li>
+        <li>Kembali ke sini. Biasanya terverifikasi dalam beberapa menit.</li>
+      </ol>
+      <p id="kode-status" class="kecil status"></p>
+      <p class="kecil"><button type="button" class="tautan ke-masuk">Batal</button></p>
+    </div>
+
+    <form id="akun-sandi" class="akun-bagian" hidden>
+      <div class="sub">LANGKAH 3 DARI 3</div>
+      <h2>Buat password</h2>
+      <p class="kecil kiri">Terverifikasi ✅ <b id="sandi-user"></b>. Password ini dipakai untuk masuk berikutnya.</p>
+      <input id="sandi-1" type="password" placeholder="Password baru (min. 8 karakter)" autocomplete="new-password" minlength="8" required>
+      <input id="sandi-2" type="password" placeholder="Ulangi password" autocomplete="new-password" minlength="8" required>
+      <button class="utama" type="submit">Simpan & masuk</button>
+    </form>
+
+    <p id="akun-galat" class="galat"></p>
+  </div>
+</section>
+
+<!-- HUD -->
+<section id="hud" hidden>
+  <div class="hud-atas">
+    <div class="chip waktu"><b id="jam">--.--</b> WIB <span id="fase"></span></div>
+    <div class="chip kas" title="Kas Daerah Jakardah">💰 Kas Daerah <b id="kas">0 Receh</b></div>
+  </div>
+  <div class="chip saya"><span id="nama-saya">Tamu</span> · <span id="jumlah-warga">0</span> warga</div>
+  <div id="chip-saldo" class="chip saldo" title="Saldo Receh kamu" hidden>💳 <b id="saldo">0 Receh</b></div>
+
+  <div id="peta" title="Peta Jakardah">
+    <div id="peta-gambar"></div>
+    <div id="penanda-rumah" class="penanda rumah" hidden>🏠</div>
+    <div id="penanda-tujuan" class="penanda tujuan" hidden>📍</div>
+    <div id="peta-panah">▲</div>
+  </div>
+
+  <div id="zoom"><button id="zoom-masuk" aria-label="Perbesar">＋</button><button id="zoom-keluar" aria-label="Perkecil">－</button></div>
+
+  <div id="kartu" class="kartu" hidden>
+    <div class="k-nama"></div>
+    <div class="k-detail"></div>
+    <a class="k-ig" target="_blank" rel="noopener">Lihat Instagram</a>
+  </div>
+
+  <nav class="dok">
+    <button id="tombol-rumahku" hidden>🏠<span>Rumahku</span></button>
+    <button id="tombol-cari">🔎<span>Cari Warga</span></button>
+    <button id="tombol-tata" class="sorot" hidden>🎨 Tata Rumah</button>
+    <button id="tombol-wali" hidden>📣<span>Wali Kota</span></button>
+  </nav>
+
+  <div id="panel-cari" class="panel" hidden>
+    <input id="cari-input" placeholder="Ketik username IG…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="cari-hasil"></div>
+  </div>
+
+  <div id="panel-tata" class="panel tata" hidden>
+    <div class="tata-kepala"><b id="judul-tata">Tata Rumah</b>
+      <span><button id="tata-batal" class="kedua">Batal</button><button id="tata-simpan" class="utama">Simpan</button></span></div>
+    <div id="tata-warna"></div>
+    <div class="label-kecil">Barang (ketuk untuk menaruh, lalu ketuk tanah untuk memindah)</div>
+    <div id="tata-barang"></div>
+    <div id="tata-aksi" hidden><button id="tata-putar">↻ Putar</button><button id="tata-hapus">🗑 Hapus</button></div>
+  </div>
+
+  <div id="panel-wali" class="panel" hidden>
+    <div class="tata-kepala"><b>Meja Wali Kota</b><button id="wali-tutup" class="kedua">Tutup</button></div>
+    <form id="form-umumkan">
+      <div class="label-kecil">Pengumuman ke semua pemain</div>
+      <textarea id="umum-teks" maxlength="200" rows="2" placeholder="Tulis pengumuman (maks. 200 huruf)" required></textarea>
+      <button class="utama" type="submit">📣 Umumkan</button>
+    </form>
+    <form id="form-receh">
+      <div class="label-kecil">Beri Receh ke warga</div>
+      <input id="receh-user" placeholder="Username warga" autocapitalize="off" spellcheck="false" required>
+      <input id="receh-jumlah" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="Jumlah Receh" required>
+      <input id="receh-alasan" maxlength="120" placeholder="Alasan (mis. pemenang lomba rumah)">
+      <button class="utama" type="submit">💰 Kirim Receh</button>
+    </form>
+  </div>
+
+  <div id="joystick" hidden><div></div></div>
+  <div class="bantuan">WASD / panah: jalan · Shift: lari · geser layar: putar kamera · scroll: zoom</div>
+</section>
+
+<div id="pesan" hidden></div>
+<div id="pengumuman" class="pengumuman" hidden><b>📣 Pengumuman Wali Kota</b><span id="pengumuman-teks"></span><button id="pengumuman-tutup" aria-label="Tutup">✕</button></div>
+<noscript>Game Jakardah butuh JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
