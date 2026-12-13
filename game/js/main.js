@@ -4,6 +4,7 @@ import { muatKota, titikBebas } from "./kota.js";
 import { muatDataKota, muatRumah, dengarRumah } from "./data.js";
 import { Waktu } from "./waktu.js";
 import { muatWarnaWarga, buatAvatar, animasiJalan } from "./avatar.js";
+import { Teman } from "./teman.js";
 import { Kendali } from "./kendali.js";
 import { UI, receh } from "./ui.js";
 import * as akun from "./akun.js";
@@ -60,6 +61,12 @@ const ui = new UI({ data, kota });
 // username IG -> kunci objek 3D (Rumah_<objek>, warna avatar). Bisa beda: salah ketik lama atau ganti username IG.
 const objekDari = u => (data.warga[u]?.objek || u).toLowerCase();
 const rumahDari = u => kota.rumah[objekDari(u)] || kota.rumah[u];
+// pemain lain yang sedang online (avatar + nama), Pak Parjo tetap model Parjo
+const teman = new Teman(scene, u => (u === "virtualworld.id" ? u : objekDari(u)));
+teman.saatJumlah = n => {
+  $("#jumlah-online").textContent = n;
+  $("#chip-online").hidden = n < 1;
+};
 
 for (const [u, d] of Object.entries(rumahDesain)) terapkanRumah(rumahDari(u), d);
 dengarRumah((u, d) => {
@@ -238,6 +245,7 @@ async function mulai(username) {
   pemain.position.copy(titikBebas(kota.tabrakan, awal.x, awal.z + (tt ? 5 : 0)));
   scene.add(pemain);
   kendali.pasangPemain(pemain);
+  teman.mulai(saya, terlogin);
   $("#nama-saya").textContent = saya ? "@" + saya : "Tamu";
   $("#tombol-rumahku").hidden = !saya;
   ui.pesan(saya ? `Selamat datang di rumah, @${saya}!` : "Selamat datang di Jakardah! Jalan-jalan yuk.");
@@ -481,6 +489,7 @@ renderer.setAnimationLoop(() => {
     renderer.render(ruang.scene, ruang.kamera);
     return;
   }
+  let laju = 0;
   if (mode === "rumah") {              // kamera atas halaman rumah sendiri
     const p = posisiDunia(rumahDari(saya));
     // rumah di bagian atas layar, panel di bawah
@@ -488,7 +497,8 @@ renderer.setAnimationLoop(() => {
     camera.position.lerp(p.clone().add(new THREE.Vector3(lebar ? 5 : 0, 15, 13)), 0.08);
     camera.lookAt(p.x + (lebar ? 5 : 0), 0, p.z + (lebar ? 2.5 : 6));
     animasiJalan(pemain, dt, 0);
-  } else kendali.perbarui(dt);
+  } else laju = kendali.perbarui(dt);
+  teman.perbarui(dt, pemain, laju);
   waktu.ikuti(pemain.position);
   for (const av of pejalan) animasiJalan(av, dt, 1);
   // rumah terdekat -> kartu warga & tombol tata
