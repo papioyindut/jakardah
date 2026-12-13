@@ -260,6 +260,26 @@ async function mulai(username) {
   }
 }
 
+// ---------------------------------------------------------------- lagu latar "Pak Parjo Walikota"
+// pelan (15%), berulang; mulai setelah ketukan/klik/tombol pertama (aturan autoplay browser).
+// Pilihan matikan disimpan di perangkat.
+const lagu = new Audio("audio/pak_parjo_walikota.mp3");
+lagu.loop = true; lagu.volume = 0.15; lagu.preload = "auto";
+const KUNCI_MUSIK = "jakardah_musik";
+let musikNyala = localStorage.getItem(KUNCI_MUSIK) !== "mati";
+const tampilMusik = () => { $("#tombol-musik").textContent = musikNyala ? "🔊" : "🔇"; };
+const putarLagu = () => { if (musikNyala && lagu.paused) lagu.play().catch(() => {}); };
+for (const ev of ["pointerdown", "keydown", "touchstart"]) addEventListener(ev, putarLagu, { passive: true });
+document.addEventListener("visibilitychange", () => { if (document.hidden) lagu.pause(); else putarLagu(); });
+$("#tombol-musik").onclick = e => {
+  e.stopPropagation();
+  musikNyala = !musikNyala;
+  localStorage.setItem(KUNCI_MUSIK, musikNyala ? "nyala" : "mati");
+  if (musikNyala) lagu.play().catch(() => {}); else lagu.pause();
+  tampilMusik();
+};
+tampilMusik();
+
 // ---------------------------------------------------------------- tombol HUD
 function antarKe(node, pesan) {
   const p = posisiDunia(node);
@@ -434,7 +454,7 @@ renderer.domElement.addEventListener("pointerup", e => {
   perbaruiDraf();
 });
 
-if (LOKAL) window.__jk = { camera, scene, kota, kendali, get pemain() { return pemain; } };   // hanya untuk uji lokal
+if (LOKAL) window.__jk = { camera, scene, kota, kendali, lagu, get pemain() { return pemain; } };   // hanya untuk uji lokal
 
 // ---------------------------------------------------------------- tembus pandang
 // benda di antara kamera dan karakter (tajuk pohon, dinding) dibuat transparan sementara
