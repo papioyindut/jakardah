@@ -32,7 +32,11 @@ export async function dengarRumah(saatBerubah) {
 export async function muatDataKota(segar = false) {
   if (!segar) try {
     const c = JSON.parse(localStorage.getItem(CACHE) || "null");
-    if (c && Date.now() - c.waktu < UMUR_CACHE) return c.data;
+    if (c && Date.now() - c.waktu < UMUR_CACHE) {
+      // Cheap freshness check (one tiny row): a new video push changes kas.diperbarui, so the cache is dropped at once.
+      const k = await ambil("kas", "select=diperbarui").catch(() => null);
+      if (!k || k[0]?.diperbarui === c.data.kas?.diperbarui) return c.data;
+    }
   } catch { /* cache rusak: ambil ulang */ }
   try {
     const [warga, kas, petak] = await Promise.all([
