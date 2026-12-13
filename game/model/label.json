@@ -911,6 +911,84 @@
     1.0
    ],
    "emisi": false
+  },
+  {
+   "teks": "APARTEMEN SERUNI",
+   "pos": [
+    -4.976,
+    22.285,
+    20.25
+   ],
+   "kanan": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 5.653,
+   "tinggi": 0.434,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "APARTEMEN SERUNI",
+   "pos": [
+    -0.094,
+    2.517,
+    17.83
+   ],
+   "kanan": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 1.55,
+   "tinggi": 0.119,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": " 1. ederwess5679\n 2. panjiroikhanul\n 3. alifyuzhahabibie\n 4. imen_9_jan_13\n 5. scnsif_12\n 6. rifqiirfandi\n 7. romadhon1579\n 8. shakilaazaleaputriprasetyo\n 9. secadliahmad\n10. its.nebul_gembul\n11. yusriansyahhh1444\n12. arastiaquarium_2020\n13. secretnumbre.01\n14. rsdctr_\n15. zakariayahyaluthfi",
+   "pos": [
+    0.852,
+    1.775,
+    17.83
+   ],
+   "kanan": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.866,
+   "tinggi": 1.119,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
   }
  ],
  "tanah3": [
@@ -1149,7 +1227,7 @@
    "emisi": false
   },
   {
-   "teks": "16. pandiii.05\n17. pret.tygrillls\n18. maximiliano14927\n19. raka_psis\n20. ran_dira18\n21. ray_nungsya\n22. resta.nitnad\n23. rgarindrarizki\n24. frlin_hung",
+   "teks": "16. pandiii.05\n17. pret.tygrillls\n18. maximiliano14927\n19. raka_psis\n20. ran_dira18\n21. ray_nungsya\n22. resta.nitnad\n23. rgarindrarizki\n24. frlin_hung\n25. kay.ra2683\n26. selay_oley\n27. maylie.png\n28. cctiana_23\n29. marmgguk\n30. ur.saveyline",
    "pos": [
     16.982,
     1.775,
@@ -1166,7 +1244,111 @@
     0.0
    ],
    "lebar": 0.658,
-   "tinggi": 0.669,
+   "tinggi": 1.119,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "APARTEMEN MAWAR",
+   "pos": [
+    -21.0,
+    22.285,
+    -19.25
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 5.985,
+   "tinggi": 0.429,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "APARTEMEN MAWAR",
+   "pos": [
+    -25.9,
+    2.517,
+    -16.83
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 1.641,
+   "tinggi": 0.118,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": " 1. dafidsangadji\n 2. fabian_ndut\n 3. evarosanti87\n 4. mathan_anez\n 5. purnama.asep89\n 6. 14mhmdfajarr\n 7. hil.axenowba\n 8. ismi2927\n 9. jackmontahnabraham17\n10. jacquellyne.angeline\n11. 2ilhamrizkyy\n12. danichelseaarizky\n13. dakvortexid\n14. razorrr2000\n15. _matchaafake",
+   "pos": [
+    -26.885,
+    1.779,
+    -16.83
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.799,
+   "tinggi": 1.111,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "16. luciendemontrouge\n17. ndya_aksitaa\n18. fah.reza595\n19. pling_imut\n20. ulaaaaaa_6\n21. ialienszz_\n22. princesskhayanganimoet\n23. aldimaungnew\n24. markiiiiiwkwkwk\n25. alana104215\n26. rudi.kurniawan98\n27. andi415338\n28. ddea44a_\n29. rizky.fadillah26\n30. dadychilll700",
+   "pos": [
+    -25.426,
+    1.775,
+    -16.83
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.843,
+   "tinggi": 1.119,
    "warna": [
     1.0,
     1.0,
@@ -1929,6 +2111,214 @@
     1.0,
     1.0,
     1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nnuhaano_kiraa",
+   "pos": [
+    19.102,
+    1.139,
+    13.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 1.161,
+   "tinggi": 0.321,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nuser__301_m",
+   "pos": [
+    22.1,
+    1.139,
+    21.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 1.021,
+   "tinggi": 0.321,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "KAFE JAKARDAH",
+   "pos": [
+    22.0,
+    4.28,
+    -0.2
+   ],
+   "kanan": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 4.075,
+   "tinggi": 0.504,
+   "warna": [
+    1.0,
+    0.718,
+    0.218
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "MENU",
+   "pos": [
+    27.579,
+    1.696,
+    -1.06
+   ],
+   "kanan": [
+    -0.955,
+    0.0,
+    0.296
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.422,
+   "tinggi": 0.111,
+   "warna": [
+    0.893,
+    0.893,
+    0.832
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "KOPI SUSU",
+   "pos": [
+    27.579,
+    1.485,
+    -1.06
+   ],
+   "kanan": [
+    -0.955,
+    0.0,
+    0.296
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.519,
+   "tinggi": 0.077,
+   "warna": [
+    0.893,
+    0.893,
+    0.832
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "KOPI TUBRUK",
+   "pos": [
+    27.576,
+    1.275,
+    -1.059
+   ],
+   "kanan": [
+    -0.955,
+    0.0,
+    0.296
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.691,
+   "tinggi": 0.077,
+   "warna": [
+    0.893,
+    0.893,
+    0.832
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "TEH MANIS",
+   "pos": [
+    27.581,
+    1.065,
+    -1.06
+   ],
+   "kanan": [
+    -0.955,
+    0.0,
+    0.296
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.55,
+   "tinggi": 0.077,
+   "warna": [
+    0.893,
+    0.893,
+    0.832
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "ROTI BAKAR",
+   "pos": [
+    27.576,
+    0.855,
+    -1.059
+   ],
+   "kanan": [
+    -0.955,
+    0.0,
+    0.296
+   ],
+   "atas": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.62,
+   "tinggi": 0.077,
+   "warna": [
+    0.893,
+    0.893,
+    0.832
    ],
    "emisi": false
   }
@@ -3287,6 +3677,110 @@
     0.935
    ],
    "emisi": false
+  },
+  {
+   "teks": "APARTEMEN TERATAI",
+   "pos": [
+    -17.25,
+    22.287,
+    -22.976
+   ],
+   "kanan": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 6.021,
+   "tinggi": 0.425,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "APARTEMEN TERATAI",
+   "pos": [
+    -14.83,
+    2.517,
+    -18.094
+   ],
+   "kanan": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 1.651,
+   "tinggi": 0.117,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": " 1. ahnkeobnho\n 2. najwaasyilah16\n 3. _hyvn23\n 4. adnanagungm\n 5. matchaaaaaa_laaaaa\n 6. tn.galih\n 7. qaqaiiy\n 8. zilqi_cloud\n 9. warwick179_\n10. mee_fdy2\n11. livingdeadhuman\n12. kabarin_kalokangenaku\n13. yoyai2026\n14. najmanur.afifah\n15. mz.hanif97",
+   "pos": [
+    -14.83,
+    1.783,
+    -17.112
+   ],
+   "kanan": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.793,
+   "tinggi": 1.102,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "16. safeea.25\n17. gin.nyjinny\n18. guns.gunifer\n19. zayn_bocahh\n20. lovefeflicelsiabigel\n21. novandileosafat\n22. rudi_setiawan73\n23. _nrdsoul\n24. azkaadzani2024\n25. yes_i_fika\n26. eocrumbs\n27. 28stecuyz\n28. cicieimoedcikalemzthea\n29. zzasinaga_\n30. mirzakaisyah",
+   "pos": [
+    -14.83,
+    1.775,
+    -18.564
+   ],
+   "kanan": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "lebar": 0.822,
+   "tinggi": 1.119,
+   "warna": [
+    1.0,
+    1.0,
+    0.935
+   ],
+   "emisi": false
   }
  ],
  "tanah8": [
@@ -3647,6 +4141,32 @@
    ],
    "lebar": 1.07,
    "tinggi": 0.335,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nsayyid_salman_redondo",
+   "pos": [
+    -8.9,
+    1.138,
+    8.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 1.282,
+   "tinggi": 0.225,
    "warna": [
     1.0,
     1.0,
@@ -4591,6 +5111,32 @@
     1.0
    ],
    "emisi": false
+  },
+  {
+   "teks": "Rumah\nzaryk31",
+   "pos": [
+    -15.914,
+    1.132,
+    2.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.602,
+   "tinggi": 0.335,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
   }
  ],
  "tanah10": [
@@ -4643,6 +5189,136 @@
     1.0,
     1.0,
     0.935
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nlizawaluyo",
+   "pos": [
+    -26.897,
+    1.132,
+    -21.96
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.818,
+   "tinggi": 0.335,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nbiome_bawg123",
+   "pos": [
+    -17.898,
+    1.132,
+    -21.96
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 1.282,
+   "tinggi": 0.335,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nrikky_arjuna",
+   "pos": [
+    -26.898,
+    1.132,
+    20.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.967,
+   "tinggi": 0.335,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\ng4_dutzz123",
+   "pos": [
+    -21.901,
+    1.132,
+    27.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.992,
+   "tinggi": 0.335,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nnad_wa021",
+   "pos": [
+    20.091,
+    1.139,
+    27.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.865,
+   "tinggi": 0.321,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
    ],
    "emisi": false
   }
@@ -4979,6 +5655,58 @@
    ],
    "lebar": 1.124,
    "tinggi": 0.248,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nsi_cantik_ross",
+   "pos": [
+    -26.9,
+    1.139,
+    6.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 1.124,
+   "tinggi": 0.321,
+   "warna": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisi": false
+  },
+  {
+   "teks": "Rumah\nswtkljktyt",
+   "pos": [
+    -26.895,
+    1.132,
+    27.04
+   ],
+   "kanan": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "atas": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lebar": 0.76,
+   "tinggi": 0.335,
    "warna": [
     1.0,
     1.0,

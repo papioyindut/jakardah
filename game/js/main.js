@@ -454,7 +454,7 @@ renderer.domElement.addEventListener("pointerup", e => {
   perbaruiDraf();
 });
 
-if (LOKAL) window.__jk = { camera, scene, kota, kendali, lagu, get pemain() { return pemain; } };   // hanya untuk uji lokal
+if (LOKAL) window.__jk = { camera, scene, kota, kendali, lagu, teman, get pemain() { return pemain; } };   // hanya untuk uji lokal
 
 // ---------------------------------------------------------------- tembus pandang
 // benda di antara kamera dan karakter (tajuk pohon, dinding) dibuat transparan sementara

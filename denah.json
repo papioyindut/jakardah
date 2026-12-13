@@ -318,6 +318,32 @@
    "y": 0.43
   },
   {
+   "nama": "Apartemen Seruni",
+   "jenis": "apartemen",
+   "petak": "tanah2",
+   "x": 0.4727,
+   "y": 0.4609,
+   "unit": 15,
+   "kapasitas": 30,
+   "penghuni": [
+    "ederwess5679",
+    "panjiroikhanul",
+    "alifyuzhahabibie",
+    "imen_9_jan_13",
+    "scnsif_12",
+    "rifqiirfandi",
+    "romadhon1579",
+    "shakilaazaleaputriprasetyo",
+    "secadliahmad",
+    "its.nebul_gembul",
+    "yusriansyahhh1444",
+    "arastiaquarium_2020",
+    "secretnumbre.01",
+    "rsdctr_",
+    "zakariayahyaluthfi"
+   ]
+  },
+  {
    "nama": "Rumah raf_taken",
    "jenis": "rumah",
    "petak": "tanah3",
@@ -365,7 +391,7 @@
    "petak": "tanah3",
    "x": 0.9523,
    "y": 0.2891,
-   "unit": 24,
+   "unit": 30,
    "kapasitas": 30,
    "penghuni": [
     "enal.072",
@@ -391,7 +417,54 @@
     "ray_nungsya",
     "resta.nitnad",
     "rgarindrarizki",
-    "frlin_hung"
+    "frlin_hung",
+    "kay.ra2683",
+    "selay_oley",
+    "maylie.png",
+    "cctiana_23",
+    "marmgguk",
+    "ur.saveyline"
+   ]
+  },
+  {
+   "nama": "Apartemen Mawar",
+   "jenis": "apartemen",
+   "petak": "tanah3",
+   "x": 0.7162,
+   "y": 0.2933,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "dafidsangadji",
+    "fabian_ndut",
+    "evarosanti87",
+    "mathan_anez",
+    "purnama.asep89",
+    "14mhmdfajarr",
+    "hil.axenowba",
+    "ismi2927",
+    "jackmontahnabraham17",
+    "jacquellyne.angeline",
+    "2ilhamrizkyy",
+    "danichelseaarizky",
+    "dakvortexid",
+    "razorrr2000",
+    "_matchaafake",
+    "luciendemontrouge",
+    "ndya_aksitaa",
+    "fah.reza595",
+    "pling_imut",
+    "ulaaaaaa_6",
+    "ialienszz_",
+    "princesskhayanganimoet",
+    "aldimaungnew",
+    "markiiiiiwkwkwk",
+    "alana104215",
+    "rudi.kurniawan98",
+    "andi415338",
+    "ddea44a_",
+    "rizky.fadillah26",
+    "dadychilll700"
    ]
   },
   {
@@ -561,6 +634,27 @@
    "petak": "tanah5",
    "x": 0.4867,
    "y": 0.7341
+  },
+  {
+   "nama": "Rumah nuhaano_kiraa",
+   "jenis": "rumah",
+   "petak": "tanah5",
+   "x": 0.6144,
+   "y": 0.6716
+  },
+  {
+   "nama": "Rumah user__301_m",
+   "jenis": "rumah",
+   "petak": "tanah5",
+   "x": 0.6311,
+   "y": 0.705
+  },
+  {
+   "nama": "Kafe Jakardah",
+   "jenis": "kafe",
+   "petak": "tanah5",
+   "x": 0.6225,
+   "y": 0.6156
   },
   {
    "nama": "Rumah f3b_017",
@@ -931,6 +1025,47 @@
    ]
   },
   {
+   "nama": "Apartemen Teratai",
+   "jenis": "apartemen",
+   "petak": "tanah7",
+   "x": 0.0688,
+   "y": 0.7795,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "ahnkeobnho",
+    "najwaasyilah16",
+    "_hyvn23",
+    "adnanagungm",
+    "matchaaaaaa_laaaaa",
+    "tn.galih",
+    "qaqaiiy",
+    "zilqi_cloud",
+    "warwick179_",
+    "mee_fdy2",
+    "livingdeadhuman",
+    "kabarin_kalokangenaku",
+    "yoyai2026",
+    "najmanur.afifah",
+    "mz.hanif97",
+    "safeea.25",
+    "gin.nyjinny",
+    "guns.gunifer",
+    "zayn_bocahh",
+    "lovefeflicelsiabigel",
+    "novandileosafat",
+    "rudi_setiawan73",
+    "_nrdsoul",
+    "azkaadzani2024",
+    "yes_i_fika",
+    "eocrumbs",
+    "28stecuyz",
+    "cicieimoedcikalemzthea",
+    "zzasinaga_",
+    "mirzakaisyah"
+   ]
+  },
+  {
    "nama": "Rumah whoiskyrna",
    "jenis": "rumah",
    "petak": "tanah8",
@@ -1027,6 +1162,13 @@
    "petak": "tanah8",
    "x": 0.6033,
    "y": 0.8716
+  },
+  {
+   "nama": "Rumah sayyid_salman_redondo",
+   "jenis": "rumah",
+   "petak": "tanah8",
+   "x": 0.4589,
+   "y": 0.9008
   },
   {
    "nama": "Stasiun & Terminal Jakardah",
@@ -1235,6 +1377,13 @@
    "y": 0.9633
   },
   {
+   "nama": "Rumah zaryk31",
+   "jenis": "rumah",
+   "petak": "tanah9",
+   "x": 0.7533,
+   "y": 0.8758
+  },
+  {
    "nama": "Danau Besar",
    "jenis": "alam",
    "petak": "tanah10",
@@ -1247,6 +1396,41 @@
    "petak": "tanah10",
    "x": 0.2896,
    "y": 0.1521
+  },
+  {
+   "nama": "Rumah lizawaluyo",
+   "jenis": "rumah",
+   "petak": "tanah10",
+   "x": 0.0255,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah biome_bawg123",
+   "jenis": "rumah",
+   "petak": "tanah10",
+   "x": 0.0755,
+   "y": 0.0258
+  },
+  {
+   "nama": "Rumah rikky_arjuna",
+   "jenis": "rumah",
+   "petak": "tanah10",
+   "x": 0.0255,
+   "y": 0.2008
+  },
+  {
+   "nama": "Rumah g4_dutzz123",
+   "jenis": "rumah",
+   "petak": "tanah10",
+   "x": 0.0533,
+   "y": 0.23
+  },
+  {
+   "nama": "Rumah nad_wa021",
+   "jenis": "rumah",
+   "petak": "tanah10",
+   "x": 0.2867,
+   "y": 0.23
   },
   {
    "nama": "Lapangan Bola Jakardah",
@@ -1338,6 +1522,20 @@
    "petak": "tanah11",
    "x": 0.5311,
    "y": 0.205
+  },
+  {
+   "nama": "Rumah si_cantik_ross",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.3589,
+   "y": 0.1425
+  },
+  {
+   "nama": "Rumah swtkljktyt",
+   "jenis": "rumah",
+   "petak": "tanah11",
+   "x": 0.3589,
+   "y": 0.23
   },
   {
    "nama": "XIX Cinema",
@@ -1530,6 +1728,6 @@
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-12T15:46+07:00",
- "versi": "4bc2545779"
+ "diperbarui": "2026-12-13T16:20+07:00",
+ "versi": "3fa76d7e65"
 }
