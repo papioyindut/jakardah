@@ -131,7 +131,7 @@ export async function muatKota(scene, saatProgres) {
     root.updateMatrixWorld(true);
     for (const anak of root.children) {
       const nm = anak.name;
-      if (nm.startsWith("Rumah_")) rumah[nm.slice(6).toLowerCase()] = anak;
+      if (nm.startsWith("Rumah_") && !/_Jalan_Setapak$/i.test(nm)) rumah[nm.slice(6).toLowerCase()] = anak;   // jalan setapak bukan rumah
       else if (nm === "Rumah" && n === "tanah1") rumah[WALIKOTA] = anak;   // Rumah Pak Parjo (Wali Kota)
       else if (!DATAR_RE.test(nm) && !POHON_RE.test(nm)) {
         const kunci = nm.replace(/[._]\d+$/, "").split("_")[0];

@@ -26,7 +26,10 @@
   .atas { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--aksen); color: #fff; flex-wrap: wrap; }
   .atas h1 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
   .atas .sub { font-size: 12px; opacity: .8; }
-  .atas .angka { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .atas .angka { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .main-game { background: #FFD23F; color: #1d2a6b; font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+    text-decoration: none; box-shadow: 0 3px 0 #c9a21e; white-space: nowrap; }
+  .main-game:active { transform: translateY(2px); box-shadow: 0 1px 0 #c9a21e; }
   .chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 2px 10px; font-size: 13px; white-space: nowrap; }
   .chip b { font-weight: 800; }
   .chip.kas { background: #10184a; border-color: var(--emas); }
@@ -146,6 +149,7 @@
     <span class="chip"><b id="n-warga">–</b> rumah warga</span>
     <span class="chip"><b id="n-fas">–</b> fasilitas</span>
     <span class="chip kas">Kas Daerah <b id="n-kas">–</b></span>
+    <a class="main-game" href="game/">🎮 Main Game</a>
   </div>
 </header>
 
