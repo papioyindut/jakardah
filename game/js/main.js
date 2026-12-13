@@ -47,6 +47,15 @@ const [data, kota, , rumahDesain] = await Promise.all([
   muatRumah(),
 ]);
 waktu.nyala = kota.nyala;
+// GLTFLoader membuang . : / [ ] dari nama node ("Rumah_anggizerlina.dr" -> "anggizerlinadr"):
+// kembalikan kunci rumah ke username/objek aslinya supaya rumah, kartu warga, dan titik muncul cocok
+const tanpaTanda = s => s.replace(/[[\]./:]/g, "");
+for (const [u, w] of Object.entries(data.warga)) {
+  for (const asli of new Set([u, w?.objek].filter(Boolean).map(s => s.toLowerCase()))) {
+    const s = tanpaTanda(asli);
+    if (s !== asli && kota.rumah[s] && !kota.rumah[asli]) { kota.rumah[asli] = kota.rumah[s]; delete kota.rumah[s]; }
+  }
+}
 const ui = new UI({ data, kota });
 // username IG -> kunci objek 3D (Rumah_<objek>, warna avatar). Bisa beda: salah ketik lama atau ganti username IG.
 const objekDari = u => (data.warga[u]?.objek || u).toLowerCase();
