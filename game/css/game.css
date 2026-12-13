@@ -189,3 +189,7 @@ button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; 
   color: var(--navy); font-weight: 700; font-size: 14px; line-height: 1.4; text-align: left; }
 .kotak-calon .utama { margin-top: 10px; padding: 10px; font-size: 15px; }
 .kotak-calon .kecil { margin: 8px 0 0; }
+
+/* keterangan jam verifikasi komentar */
+.jam-verif { margin: 10px 0 4px; padding: 9px 12px; border-radius: 12px; background: #fff3c4; border: 2px solid var(--kuning);
+  color: var(--navy); font-size: 13px; font-weight: 700; line-height: 1.35; text-align: left; }

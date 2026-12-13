@@ -117,6 +117,12 @@ akun.saatKeluar(() => {
 // ---------------------------------------------------------------- panel akun: masuk / daftar / lupa password
 const TIKET = "jakardah_tiket";           // kode yang sedang menunggu komentar (tetap ada walau pindah ke app IG)
 let pantau = null;
+// bot verifikasi komentar hanya jalan pukul 12.00-21.00 WIB (keputusan user 2026-12-13)
+function jamVerifikasi() {
+  const jam = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+  return jam >= 12 && jam < 21;
+}
+
 function tampil(bagian) {
   for (const b of ["masuk", "minta", "kode", "sandi"]) $(`#akun-${b}`).hidden = b !== bagian;
   $("#akun-galat").textContent = "";
@@ -171,7 +177,9 @@ function tampilkanKode() {
   tampil("kode");
   $("#kode-besar").textContent = t.kode;
   $("#kode-user").textContent = "@" + t.username;
-  $("#kode-status").textContent = "Menunggu komentarmu… (dicek otomatis)";
+  $("#kode-status").textContent = jamVerifikasi()
+    ? "Menunggu komentarmu… (dicek otomatis)"
+    : "Sekarang di luar jam verifikasi. Komentarmu dicek mulai pukul 12.00 WIB.";
   const cek = async () => {
     try {
       const s = await akun.statusKode(t.tiket);
