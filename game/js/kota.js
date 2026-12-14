@@ -47,6 +47,9 @@ function buatLabel(l) {
 // Pak Parjo login dengan akun IG @virtualworld.id (Wali Kota)
 export const WALIKOTA = "virtualworld.id";
 
+// pasangPenghalang tanpa tabrakan (hanya menandai lampu malam)
+export const TANPA_TABRAKAN = { tambah() {} };
+
 export class Tabrakan {
   // darat(x, z): opsional, false = air/laut (dipasang saat kota baru dimuat; lihat perluasan.js)
   constructor() { this.sel = new Map(); this.kotak = []; this.darat = null; }
@@ -146,6 +149,75 @@ export function pasangPenghalang(root, tabrakan, nyala) {
     }
   });
 }
+
+// ---- penghalang rinci untuk bangunan besar (mall, waterpark)
+// Kotak pembatas satu mesh besar (mis. gedung mall berbentuk cincin) menutup seluruh plaza di depannya.
+// Di sini tiap segitiga digambar ke grid 0,75 m: dinding/tiang (segitiga tegak yang memotong tinggi badan)
+// dan atap/lantai atas (segitiga datar di atas kepala = di dalam gedung) jadi penghalang;
+// lantai, plaza, dek, dan tanah tetap bisa dilewati. Sel berurutan per baris digabung jadi satu kotak.
+const POHON_R = /pohon|hutan|kelapa/i, DATAR_R = /^(tanah|jalan|lalulintas|zebra|marka|trotoar|alas|lapangan|garis|rumput|lantai|plaza)/i;
+export function penghalangRinci(root, tabrakan, lubang = [], sel = 0.75, hanya = null) {
+  const grid = new Map();
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), p = new THREE.Vector3();
+  const ab = new THREE.Vector3(), ac = new THREE.Vector3(), mi = new THREE.Matrix4(), mw = new THREE.Matrix4();
+  const tandai = (x, z, y) => { const k = `${Math.floor(x / sel)},${Math.floor(z / sel)}`; if (!(grid.get(k) >= y)) grid.set(k, y); };
+  const kotak = new THREE.Box3();
+  root.traverse(o => {
+    if (!o.isMesh || (hanya && !hanya.has(o))) return;
+    let atas = o; while (atas.parent && atas.parent !== root) atas = atas.parent;
+    const nama = atas.name + " " + o.name;
+    if (POHON_R.test(nama)) {        // pohon: hanya batangnya
+      kotak.setFromObject(o); if (kotak.isEmpty()) return;
+      const cx = (kotak.min.x + kotak.max.x) / 2, cz = (kotak.min.z + kotak.max.z) / 2;
+      tabrakan.tambah(cx - 0.35, cz - 0.35, cx + 0.35, cz + 0.35, true, 0);
+      return;
+    }
+    if (DATAR_R.test(o.name) || DATAR_R.test(atas.name)) return;
+    const pos = o.geometry.attributes.position, idx = o.geometry.index;
+    const n = idx ? idx.count : pos.count;
+    const jumlah = o.isInstancedMesh ? o.count : 1;
+    for (let ins = 0; ins < jumlah; ins++) {
+      mw.copy(o.matrixWorld);
+      if (o.isInstancedMesh) { o.getMatrixAt(ins, mi); mw.multiply(mi); }
+      for (let t = 0; t + 2 < n; t += 3) {
+        const i0 = idx ? idx.getX(t) : t, i1 = idx ? idx.getX(t + 1) : t + 1, i2 = idx ? idx.getX(t + 2) : t + 2;
+        a.fromBufferAttribute(pos, i0).applyMatrix4(mw); b.fromBufferAttribute(pos, i1).applyMatrix4(mw); c.fromBufferAttribute(pos, i2).applyMatrix4(mw);
+        const minY = Math.min(a.y, b.y, c.y), maxY = Math.max(a.y, b.y, c.y);
+        ab.subVectors(b, a); ac.subVectors(c, a);
+        const nrm = ab.clone().cross(ac), L = nrm.length();
+        if (L < 1e-8) continue;
+        const tegak = Math.abs(nrm.y) / L < 0.6;
+        const kena = tegak ? (minY < 1.8 && maxY > 0.3) : ((minY + maxY) / 2 > 2.2 && minY < 60);
+        if (!kena) continue;
+        const panjang = Math.max(ab.length(), ac.length(), b.distanceTo(c));
+        const m = Math.max(1, Math.ceil(panjang / (sel * 0.6)));
+        for (let i = 0; i <= m; i++) for (let j = 0; i + j <= m; j++) {
+          p.copy(a).addScaledVector(ab, i / m).addScaledVector(ac, j / m);
+          tandai(p.x, p.z, maxY);
+        }
+      }
+    }
+  });
+  // gabung sel berurutan per baris z jadi satu kotak; sel di dalam "lubang" (gerbang, jembatan; koordinat Blender) dibuang
+  const baris = new Map();
+  for (const [k, y] of grid) {
+    const [x, z] = k.split(",").map(Number), bx = (x + 0.5) * sel, by = -(z + 0.5) * sel;
+    if (lubang.some(([x0, y0, x1, y1]) => bx >= x0 && bx <= x1 && by >= y0 && by <= y1)) continue;
+    (baris.get(z) || baris.set(z, []).get(z)).push([x, y]);
+  }
+  let jml = 0;
+  for (const [z, xs] of baris) {
+    xs.sort((u, v) => u[0] - v[0]);
+    for (let i = 0; i < xs.length;) {
+      let j = i, ting = xs[i][1];
+      while (j + 1 < xs.length && xs[j + 1][0] === xs[j][0] + 1) { j++; ting = Math.max(ting, xs[j][1]); }
+      tabrakan.tambah(xs[i][0] * sel, z * sel, (xs[j][0] + 1) * sel, (z + 1) * sel, false, ting);
+      jml++; i = j + 1;
+    }
+  }
+  return jml;
+}
+
 
 export async function muatKota(scene, saatProgres) {
   const [petak, label] = await Promise.all([

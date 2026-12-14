@@ -3,7 +3,7 @@
 // (dibuat PY/perluasan_kota.py dari Blender). Dibangun di sini dengan geometri gabungan dan InstancedMesh
 // supaya ringan di HP: dimuat SESUDAH kota Pusat siap, tidak menunda layar mulai.
 import * as THREE from "three";
-import { loader, pasangPenghalang } from "./kota.js";
+import { loader, pasangPenghalang, penghalangRinci, TANPA_TABRAKAN } from "./kota.js";
 
 const Y_TANAH = -0.03, Y_AIR = 0.0, Y_ASPAL = 0.03, Y_MARKA = 0.045, Y_TROTOAR = 0.09;
 const KE = (x, y) => [x, -y];          // Blender (x timur, y utara) -> three (x, z)
@@ -269,7 +269,7 @@ export async function muatPerluasan(scene, kota) {
 
   scene.add(akar);
 
-  // Jakardah Mall
+  // Jakardah Mall: halaman, taman, dan plaza bisa dijelajahi; gedungnya tidak bisa dimasuki
   try {
     const g = await loader.loadAsync(`model/${d.mall.file}`);
     const mall = g.scene;
@@ -277,9 +277,33 @@ export async function muatPerluasan(scene, kota) {
     mall.position.set(mx, 0, mz); mall.rotation.y = d.mall.rot; mall.scale.setScalar(d.mall.skala);
     mall.name = "Mall";
     mall.updateMatrixWorld(true);
-    pasangPenghalang(mall, kota.tabrakan, kota.nyala);
+    pasangPenghalang(mall, TANPA_TABRAKAN, kota.nyala);   // hanya tandai lampu malam
+    penghalangRinci(mall, kota.tabrakan);
     scene.add(mall);
     kota.akar.push(mall);
   } catch (e) { console.warn("Mall gagal dimuat", e); }
+
+  // Waterpark Jakardah (Day 16, Pesisir Utara K10): dek bisa dijelajahi, kolam dan wahana tidak
+  if (d.waterpark?.file) try {
+    const wp = (await loader.loadAsync(`model/${d.waterpark.file}`)).scene;   // koordinat dunia
+    wp.name = "Waterpark"; wp.updateMatrixWorld(true);
+    pasangPenghalang(wp, TANPA_TABRAKAN, kota.nyala);
+    penghalangRinci(wp, kota.tabrakan, d.waterpark.lubang || []);
+    scene.add(wp); kota.akar.push(wp);
+  } catch (e) { console.warn("Waterpark gagal dimuat", e); }
+
+  // rumah warga Jakardah Barat (Day 16): satu rumah per warga, kartu warga + "rumahku" seperti di Pusat
+  if (d.rumah_file) try {
+    const rb = (await loader.loadAsync(`model/${d.rumah_file}`)).scene;   // koordinat dunia
+    rb.name = "RumahBarat"; rb.updateMatrixWorld(true);
+    pasangPenghalang(rb, kota.tabrakan, kota.nyala);
+    const asli = new Map((d.rumah_warga || []).map(r => [String(r[3]).replace(/[[\]./:]/g, "").toLowerCase(), String(r[3]).toLowerCase()]));
+    for (const anak of rb.children) {
+      if (!anak.name.startsWith("Rumah_")) continue;
+      const k = anak.name.slice(6).toLowerCase();
+      kota.rumah[asli.get(k) || k] = anak;
+    }
+    scene.add(rb); kota.akar.push(rb);
+  } catch (e) { console.warn("Rumah Barat gagal dimuat", e); }
   return akar;
 }
