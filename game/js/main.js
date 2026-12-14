@@ -608,7 +608,7 @@ function tambahPerabot(kode) {
   const p = ruangData(dalam.aktif).p;
   if (p.length >= MAKS_PER_RUANG) { ui.pesan(`Maksimal ${MAKS_PER_RUANG} barang per ruang.`); return; }
   const n = p.length, jarak = dalam.aktif === "atas" ? 2 : 1;          // petak kosong berikutnya, tidak menumpuk
-  p.push([kode, ((n % 3) - 1) * jarak, (Math.floor(n / 3) % 3 - 1) * jarak, 0]);
+  p.push([kode, ...jepitRuang(dalam.aktif, ((n % 3) - 1) * jarak, (Math.floor(n / 3) % 3 - 1) * jarak), 0]);
   dalam.terpilih = [dalam.aktif, p.length - 1];
   isiPanelDalam(); bangunDalam();
   ui.pesan("Seret barang atau pakai tombol panah untuk mengatur posisinya.");
@@ -684,7 +684,7 @@ function titikDunia(x, z) {
 // taruh barang terpilih di titik h; di ruang gabungan barang boleh pindah antara bagian tamu dan dapur
 // batas posisi di ruang k; di ruang gabungan sisi yang menghadap pasangannya terbuka sampai garis tengah
 function jepitRuang(k, x, z) {
-  if (k === "atas") return [jepit(x, BATAS_ATAS), jepit(z, BATAS_ATAS)];
+  if (k === "atas") return hindariTangga(k, jepit(x, BATAS_ATAS), jepit(z, BATAS_ATAS));
   const lim = (v, lo, hi) => Math.round(THREE.MathUtils.clamp(v, lo, hi) * 4) / 4;
   let [x0, x1, z0, z1] = [-BATAS, BATAS, -BATAS, BATAS];
   if (digabung(k)) {
@@ -692,7 +692,18 @@ function jepitRuang(k, x, z) {
     const pa = pusatPetak(a), pb = pusatPetak(b), H = UKURAN / 2;
     if ((a ^ b) === 1) { if (pb.x > pa.x) x1 = H; else x0 = -H; } else { if (pb.z > pa.z) z1 = H; else z0 = -H; }
   }
-  return [lim(x, x0, x1), lim(z, z0, z1)];
+  return hindariTangga(k, lim(x, x0, x1), lim(z, z0, z1));
+}
+// area tangga (pojok belakang-kanan, rumah bertingkat) tidak boleh ditempati barang: dorong ke tepi terdekat
+const ZONA_TANGGA = { x: TANGGA.x - .45 - .75, z: TANGGA.z + .9 + .75 };    // tapak tangga + jarak aman setengah barang (meja 1 m)
+function hindariTangga(k, x, z) {
+  if (dalam.jumlah < 2) return [x, z];
+  const c = k === "atas" ? { x: 0, z: 0 } : pusatPetak(dalam.draf.s.indexOf(k));
+  const wx = c.x + x, wz = c.z + z;
+  if (wx <= ZONA_TANGGA.x || wz >= ZONA_TANGGA.z) return [x, z];
+  // keluar lewat sisi terdekat (kiri atau depan tangga), dibulatkan ke kisi 25 cm
+  const keKiri = wx - ZONA_TANGGA.x, keDepan = ZONA_TANGGA.z - wz;
+  return keKiri < keDepan ? [Math.floor((ZONA_TANGGA.x - c.x) * 4) / 4, z] : [x, Math.ceil((ZONA_TANGGA.z - c.z) * 4) / 4];
 }
 function letakkan(tp, h) {
   if (h.k === tp[0]) { const b = ruangData(tp[0]).p[tp[1]]; [b[1], b[2]] = jepitRuang(tp[0], h.x, h.z); return tp; }
