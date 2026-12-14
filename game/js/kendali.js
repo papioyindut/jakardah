@@ -97,6 +97,13 @@ export class Kendali {
       const langkah = KEC * lari * kuat * dt;
       const pos = { x: p.position.x + arah.x * langkah, z: p.position.z + arah.z * langkah };
       this.tabrakan.selesaikan(pos, R);
+      // tidak bisa masuk air/laut (kota baru): geser di sepanjang tepi, atau diam
+      const darat = this.tabrakan.darat;
+      if (darat && !darat(pos.x, pos.z)) {
+        if (darat(pos.x, p.position.z)) pos.z = p.position.z;
+        else if (darat(p.position.x, pos.z)) pos.x = p.position.x;
+        else { pos.x = p.position.x; pos.z = p.position.z; }
+      }
       p.position.x = pos.x; p.position.z = pos.z;
       // putar badan pelan ke arah jalan
       const ingin = Math.atan2(arah.x, arah.z);

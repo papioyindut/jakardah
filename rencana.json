@@ -1,7 +1,7 @@
 {
- "judul": "Rencana perluasan Jakardah (Follower IG >500)",
+ "judul": "Rencana perluasan Jakardah",
  "dibuat": "2026-12-04",
- "catatan": "Acuan lokasi video berikutnya. Kota baru masih lahan alami (rumput, pohon, danau, sungai), belum ada jalan dan bangunan.",
+ "catatan": "Kota baru masih lahan alami (rumput, pohon, danau, sungai) dengan jalan raya yang menghubungkan semua kuadran, marka jalan, tiang listrik, dan jembatan. Jakardah Mall sudah berdiri di Jakardah Barat kuadran 11, 12, 15, 16. Bisa dijelajahi di game.",
  "kota": [
   {
    "nama": "Pesisir Utara",
@@ -465,5 +465,15 @@
    ]
   }
  ],
- "syarat": "Kota baru dibuka setelah follower Instagram @virtualworld.id lebih dari 500."
+ "diperbarui": "2026-12-14",
+ "mall": {
+  "nama": "Jakardah Mall",
+  "kota": "Jakardah Barat",
+  "kuadran": [
+   11,
+   12,
+   15,
+   16
+  ]
+ }
 }

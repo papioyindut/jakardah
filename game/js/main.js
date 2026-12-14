@@ -1,6 +1,7 @@
 // Game Jakardah: perekat semua modul.
 import * as THREE from "three";
 import { muatKota, titikBebas, Tabrakan } from "./kota.js";
+import { muatPerluasan } from "./perluasan.js";
 import { muatDataKota, muatRumah, dengarRumah } from "./data.js";
 import { Waktu } from "./waktu.js";
 import { muatWarnaWarga, buatAvatar, animasiJalan } from "./avatar.js";
@@ -51,6 +52,8 @@ const [data, kota, , rumahDesain] = await Promise.all([
   muatRumah(),
 ]);
 waktu.nyala = kota.nyala;
+// kota baru (rencana perluasan + Jakardah Mall): dimuat di belakang layar sesudah Pusat siap
+setTimeout(() => muatPerluasan(scene, kota).catch(e => console.warn("Kota baru gagal dimuat", e)), 1500);
 // GLTFLoader membuang . : / [ ] dari nama node ("Rumah_anggizerlina.dr" -> "anggizerlinadr"):
 // kembalikan kunci rumah ke username/objek aslinya supaya rumah, kartu warga, dan titik muncul cocok
 const tanpaTanda = s => s.replace(/[[\]./:]/g, "");
