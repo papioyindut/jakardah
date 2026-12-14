@@ -126,6 +126,13 @@ export async function muatDalam(username) {
   if (error) gagal(error);
   return data?.data || null;
 }
+// barang toko milik warga yang login: { kode: jumlah } (RLS: hanya milik sendiri)
+export async function milikSaya() {
+  const sb = await klien();
+  const { data, error } = await sb.from("milik").select("kode,jumlah");
+  if (error) return {};
+  return Object.fromEntries((data || []).map(m => [m.kode, m.jumlah]));
+}
 export async function simpanDalam(username, isi) {
   const sb = await klien();
   const { data } = await sb.auth.getSession();

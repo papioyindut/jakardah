@@ -11,7 +11,7 @@ import * as akun from "./akun.js";
 import { terapkanRumah, buatRuangUnit, BARANG_RUMAH, BARANG_UNIT, WARNA, HALAMAN } from "./tatarumah.js";
 import { tombolBarang } from "./ikon.js";
 import { RUANG, PERABOT, UKURAN, BATAS, BATAS_ATAS, MAKS_PER_RUANG, TANGGA, rapikan, jepit, lantaiRumah, pusatPetak, petakDi,
-  buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan } from "./rumahdalam.js";
+  buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan, inventori } from "./rumahdalam.js";
 
 const $ = s => document.querySelector(s);
 const HP = matchMedia("(pointer: coarse)").matches;
@@ -470,6 +470,7 @@ function bangunDalam() {
   dalam.scene = buatRumahDalam(tata ? dalam.draf : dalam.d,
     { lantai: dalam.lantai, aktif: tata ? dalam.aktif : null, terpilih: tata ? dalam.terpilih : null });
   dalam.scene.add(pemain);
+  pemain.visible = !tata;                    // saat menata, avatar tidak menutupi barang
   kendali.tabrakan = isiTabrakan(dalam.scene, new Tabrakan());
   buangRumahDalam(lama);
   $("#label-lantai").textContent = dalam.jumlah > 1 ? `Rumahku · Lantai ${dalam.lantai}` : "Rumahku";
@@ -483,8 +484,9 @@ async function masukRumah() {
   try {
     isi = terlogin ? await akun.muatDalam(saya) : JSON.parse(localStorage.getItem(KUNCI_DALAM(saya)) || "null");
   } catch (e) { ui.pesan("Gagal membuka rumah: " + e.message); return; } finally { b.disabled = false; }
+  const milik = terlogin ? await akun.milikSaya() : {};          // barang toko yang sudah dibeli (stok tambahan)
   const jumlah = lantaiRumah(tt.node);
-  dalam = { d: rapikan(isi, jumlah), jumlah, lantai: 1, node: tt.node,
+  dalam = { d: rapikan(isi, jumlah), jumlah, lantai: 1, node: tt.node, milik,
     simpan: { jarak: kendali.jarak, pitch: kendali.pitch, tabrakan: kendali.tabrakan } };
   mode = "dalam";
   kendali.jarak = 7; kendali.pitch = 0.95;
@@ -502,7 +504,7 @@ async function masukRumah() {
 function keluarRumah() {
   if (!dalam || mode !== "dalam") return;
   buangRumahDalam(dalam.scene);
-  scene.add(pemain);
+  scene.add(pemain); pemain.visible = true;
   const p = posisiDunia(dalam.node);
   pemain.position.copy(titikBebas(dalam.simpan.tabrakan, p.x, p.z + 5));
   Object.assign(kendali, dalam.simpan);
@@ -558,16 +560,21 @@ function isiPanelDalam() {
     }
     w.appendChild(baris);
   }
-  // perabot gratis (yang cocok dengan ruang aktif lebih dulu) dan barang toko (terkunci)
+  // inventori: stok tiap barang (gratis 1 per rumah + yang dibeli), barang cocok ruang aktif lebih dulu.
+  // Barang toko yang belum dimiliki tampil terkunci.
+  const sisa = inventori(dalam.draf, dalam.milik);
   const daftar = Object.entries(PERABOT).sort(([, a], [, b]) => (b.ruang === dalam.aktif) - (a.ruang === dalam.aktif));
   const d = $("#dalam-barang"); d.innerHTML = "";
   const t = $("#dalam-toko"); t.innerHTML = "";
   for (const [kode, def] of daftar) {
-    const b = tombolBarang(kode, def.nama, def.buat, { kunciIkon: "dalam:" + kode, terkunci: !def.gratis });
-    if (def.gratis) {
-      b.onclick = () => tambahPerabot(kode);
+    const punya = def.gratis || (dalam.milik[kode] || 0) > 0;
+    if (punya) {
+      const b = tombolBarang(kode, def.nama, def.buat, { kunciIkon: "dalam:" + kode, jumlah: Math.max(0, sisa[kode]) });
+      b.onclick = () => sisa[kode] > 0 ? tambahPerabot(kode)
+        : ui.pesan(`${def.nama} sudah ditata. Simpan ke inventori dulu untuk memindahkannya ke ruang lain.`);
       d.appendChild(b);
     } else {
+      const b = tombolBarang(kode, def.nama, def.buat, { kunciIkon: "dalam:" + kode, terkunci: true });
       b.onclick = () => ui.pesan("Toko Interior belum dibuka. Nantikan di video berikutnya!");
       t.appendChild(b);
     }
@@ -586,13 +593,14 @@ function pilihRuang(k) {
 }
 
 function tambahPerabot(kode) {
+  if (inventori(dalam.draf, dalam.milik)[kode] < 1) return;
   const p = ruangData(dalam.aktif).p;
   if (p.length >= MAKS_PER_RUANG) { ui.pesan(`Maksimal ${MAKS_PER_RUANG} barang per ruang.`); return; }
   const n = p.length, jarak = dalam.aktif === "atas" ? 2 : 1;          // petak kosong berikutnya, tidak menumpuk
   p.push([kode, ((n % 3) - 1) * jarak, (Math.floor(n / 3) % 3 - 1) * jarak, 0]);
   dalam.terpilih = [dalam.aktif, p.length - 1];
   isiPanelDalam(); bangunDalam();
-  ui.pesan("Ketuk lantai untuk memindahkan barang.");
+  ui.pesan("Seret barang atau pakai tombol panah untuk mengatur posisinya.");
 }
 
 function tutupTataDalam(simpan) {
@@ -627,27 +635,59 @@ $("#dalam-putar").onclick = () => {
   if (!dalam.terpilih) return;
   const b = ruangData(dalam.terpilih[0]).p[dalam.terpilih[1]]; b[3] = (b[3] + 1) % 4; bangunDalam();
 };
+// geser barang terpilih 25 cm (arah layar: atas = menjauh dari kamera)
+function geserTerpilih(dx, dz) {
+  const tp = dalam?.terpilih; if (!tp) return;
+  const b = ruangData(tp[0]).p[tp[1]], bt = tp[0] === "atas" ? BATAS_ATAS : BATAS;
+  b[1] = jepit(b[1] + dx, bt); b[2] = jepit(b[2] + dz, bt); bangunDalam();
+}
+$("#dalam-kiri").onclick = () => geserTerpilih(-.25, 0);
+$("#dalam-kanan").onclick = () => geserTerpilih(.25, 0);
+$("#dalam-maju").onclick = () => geserTerpilih(0, -.25);
+$("#dalam-mundur").onclick = () => geserTerpilih(0, .25);
 $("#dalam-hapus").onclick = () => {
   if (!dalam.terpilih) return;
-  ruangData(dalam.terpilih[0]).p.splice(dalam.terpilih[1], 1);
+  ruangData(dalam.terpilih[0]).p.splice(dalam.terpilih[1], 1);          // kembali ke inventori
   dalam.terpilih = null; isiPanelDalam(); bangunDalam();
+  ui.pesan("Barang disimpan ke inventori 📦");
 };
 
-// ketuk lantai: pilih ruang / pilih barang / pindahkan barang terpilih
-renderer.domElement.addEventListener("pointerup", e => {
-  if (mode !== "dalamtata" || e.target !== renderer.domElement) return;
+// ketuk lantai: pilih ruang / pilih barang / pindahkan barang terpilih; seret barang terpilih untuk menggesernya
+function titikLantai(e) {
   const nd = new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(nd, camera);
   const q = ray.ray.intersectPlane(bidang, new THREE.Vector3());
-  if (!q) return;
-  let k, lokal;
-  if (dalam.lantai > 1) {
-    if (Math.abs(q.x) > UKURAN || Math.abs(q.z) > UKURAN) return;
-    k = "atas"; lokal = { x: q.x, z: q.z };
-  } else {
-    const i = petakDi(q.x, q.z); if (i < 0) return;
-    k = dalam.draf.s[i]; const c = pusatPetak(i); lokal = { x: q.x - c.x, z: q.z - c.z };
-  }
+  if (!q) return null;
+  if (dalam.lantai > 1) return Math.abs(q.x) > UKURAN || Math.abs(q.z) > UKURAN ? null : { k: "atas", x: q.x, z: q.z };
+  const i = petakDi(q.x, q.z); if (i < 0) return null;
+  const c = pusatPetak(i);
+  return { k: dalam.draf.s[i], x: q.x - c.x, z: q.z - c.z };
+}
+let seret = null;                // { mulai: titik awal, geser: sudah bergerak? }
+renderer.domElement.addEventListener("pointerdown", e => {
+  if (mode !== "dalamtata" || e.target !== renderer.domElement) return;
+  const h = titikLantai(e), tp = dalam.terpilih;
+  if (!h || !tp || h.k !== tp[0]) return;
+  const b = ruangData(tp[0]).p[tp[1]];
+  if (Math.hypot(b[1] - h.x, b[2] - h.z) < .8) seret = { x: e.clientX, y: e.clientY, geser: false };
+});
+renderer.domElement.addEventListener("pointermove", e => {
+  if (!seret || mode !== "dalamtata") return;
+  if (!seret.geser && Math.hypot(e.clientX - seret.x, e.clientY - seret.y) < 6) return;
+  seret.geser = true;
+  const h = titikLantai(e), tp = dalam.terpilih;
+  if (!h || h.k !== tp[0]) return;                                  // barang tetap di ruangnya
+  const b = ruangData(tp[0]).p[tp[1]], bt = tp[0] === "atas" ? BATAS_ATAS : BATAS;
+  b[1] = jepit(h.x, bt); b[2] = jepit(h.z, bt);
+  // gerakkan modelnya langsung (scene dibangun ulang saat jari diangkat)
+  dalam.scene.traverse(o => { const u = o.userData.barang; if (u && u[0] === tp[0] && u[1] === tp[1]) o.position.set(b[1], 0, b[2]); });
+});
+renderer.domElement.addEventListener("pointerup", e => {
+  if (mode !== "dalamtata" || e.target !== renderer.domElement) { seret = null; return; }
+  if (seret?.geser) { seret = null; bangunDalam(); return; }
+  seret = null;
+  const h = titikLantai(e); if (!h) return;
+  const k = h.k, lokal = h;
   if (dalam.tukar) { pilihRuang(k); return; }
   const p = ruangData(k).p, tp = dalam.terpilih;
   const j = p.findIndex((b, j) => !(tp && tp[0] === k && tp[1] === j) && Math.hypot(b[1] - lokal.x, b[2] - lokal.z) < .55);

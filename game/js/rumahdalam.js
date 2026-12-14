@@ -85,17 +85,20 @@ const WARNA_AWAL = {
   tamu: { w: "#f4e3c8", l: "#d9b48a" }, kamar: { w: "#a58ad8", l: "#d9b48a" },
   dapur: { w: "#f6d36b", l: "#ffffff" }, mandi: { w: "#7fb3e6", l: "#ffffff" },
 };
-const ISI_AWAL = {
-  tamu:  [["karpet", 0, .2, 0], ["sofa", 0, -1.05, 0], ["mejatamu", 0, .2, 0]],
-  kamar: [["kasur", -.6, -.4, 0], ["lemari", 1, -1.2, 0], ["meja", .9, .9, 2], ["kursi", .9, .4, 2], ["lampu", -1.3, 1.2, 0]],
-  dapur: [["kompor", -.7, -1.2, 0], ["kulkas", .9, -1.15, 0], ["mejamakan", 0, .5, 0], ["kursi", -.75, .5, 1], ["kursi", .75, .5, 3]],
-  mandi: [["bakmandi", -.85, -1, 0], ["kloset", .95, -1.15, 0], ["wastafel", 1.15, .7, 3], ["cermin", 1.38, .7, 3]],
-};
 
-// rumah baru: susunan & isi bawaan
+// rumah baru: 4 ruang kosong; semua perabot ada di inventori dulu (keputusan user 2026-12-14)
 export function desainAwal() {
   return { s: ["tamu", "kamar", "dapur", "mandi"],
-    r: Object.fromEntries(Object.keys(RUANG).map(k => [k, { ...WARNA_AWAL[k], p: ISI_AWAL[k].map(b => [...b]) }])) };
+    r: Object.fromEntries(Object.keys(RUANG).map(k => [k, { ...WARNA_AWAL[k], p: [] }])) };
+}
+
+// inventori: stok = 1 tiap perabot gratis per rumah + yang dibeli di toko (milik), dikurangi yang sudah ditata
+// (sama dengan validasi server cek_rumah_dalam)
+export function inventori(d, milik = {}) {
+  const sisa = {};
+  for (const [k, def] of Object.entries(PERABOT)) sisa[k] = (def.gratis ? 1 : 0) + (milik[k] || 0);
+  for (const r of [...Object.values(d.r), ...(d.t || [])]) for (const [k] of r.p) sisa[k] = (sisa[k] || 0) - 1;
+  return sisa;
 }
 
 // data dari server/perangkat dibersihkan dulu (data rusak tidak membuat game macet)

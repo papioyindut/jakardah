@@ -47,7 +47,7 @@ export function ikon(kunci, buat) {
 }
 
 // tombol barang: ikon di atas, nama di bawah
-export function tombolBarang(kunci, nama, buat, { kunciIkon = kunci, terkunci = false } = {}) {
+export function tombolBarang(kunci, nama, buat, { kunciIkon = kunci, terkunci = false, jumlah = null } = {}) {
   const b = document.createElement("button");
   b.className = "barang-ikon" + (terkunci ? " terkunci" : "");
   b.title = nama;
@@ -56,5 +56,9 @@ export function tombolBarang(kunci, nama, buat, { kunciIkon = kunci, terkunci = 
   const t = document.createElement("span");
   t.textContent = (terkunci ? "🔒 " : "") + nama;
   b.append(img, t);
+  if (jumlah !== null) {                 // stok inventori
+    const j = document.createElement("i"); j.className = "jumlah"; j.textContent = "×" + jumlah; b.appendChild(j);
+    b.classList.toggle("habis", jumlah < 1);
+  }
   return b;
 }

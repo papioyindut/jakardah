@@ -141,9 +141,14 @@
     <div id="dalam-ruang" class="baris-tab"></div>
     <button id="dalam-tukar" class="tombol-kecil">⇄ Tukar letak ruang</button>
     <div id="dalam-warna"></div>
-    <div class="label-kecil">Perabot (ketuk untuk menaruh, lalu ketuk lantai untuk memindah)</div>
+    <div id="dalam-aksi" hidden>
+      <div class="label-kecil">Barang terpilih: seret di lantai, atau geser dengan tombol</div>
+      <div class="baris-aksi"><button id="dalam-kiri" aria-label="Geser kiri">⬅️</button><button id="dalam-maju" aria-label="Geser ke belakang">⬆️</button>
+        <button id="dalam-mundur" aria-label="Geser ke depan">⬇️</button><button id="dalam-kanan" aria-label="Geser kanan">➡️</button>
+        <button id="dalam-putar">↻ Putar</button><button id="dalam-hapus">📦 Ke inventori</button></div>
+    </div>
+    <div class="label-kecil">📦 Inventori (ketuk barang untuk menaruhnya di ruang ini)</div>
     <div id="dalam-barang"></div>
-    <div id="dalam-aksi" hidden><button id="dalam-putar">↻ Putar</button><button id="dalam-hapus">🗑 Hapus</button></div>
     <div class="label-kecil">🛒 Toko Interior &amp; Toko Bangunan: segera dibuka</div>
     <div id="dalam-toko"></div>
   </div>

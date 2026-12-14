@@ -204,7 +204,9 @@ button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; 
 #dalam-barang button, #dalam-toko button, #dalam-aksi button { background: #fff; border-radius: 12px; padding: 8px 10px; font-weight: 800;
   font-size: 13px; color: var(--navy); box-shadow: 0 3px 0 #e8d5b5; }
 #dalam-toko button { opacity: .55; }
-#dalam-aksi { display: flex; gap: 8px; margin-top: 10px; }
+#dalam-aksi { margin: 4px 0 6px; padding: 6px 8px 8px; background: #fff4d6; border-radius: 14px; }
+#dalam-aksi .baris-aksi { display: flex; flex-wrap: wrap; gap: 6px; }
+#dalam-aksi .label-kecil { margin-top: 2px; }
 
 /* ---- tombol barang: ikon 3D + nama di bawahnya */
 #tata-barang, #dalam-barang, #dalam-toko { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
@@ -215,3 +217,9 @@ button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; 
 :is(#tata-barang, #dalam-barang, #dalam-toko) button.barang-ikon.terkunci { opacity: .55; }
 :is(#tata-barang, #dalam-barang, #dalam-toko) button.barang-ikon.terkunci img { filter: grayscale(.6); }
 :is(#tata-barang, #dalam-barang, #dalam-toko) button.barang-ikon:active { transform: translateY(2px); box-shadow: 0 1px 0 #e8d5b5; }
+
+:is(#tata-barang, #dalam-barang, #dalam-toko) button.barang-ikon { position: relative; }
+button.barang-ikon i.jumlah { position: absolute; top: 4px; right: 6px; font-style: normal; font-size: 11px; font-weight: 900;
+  background: var(--navy); color: #fff; border-radius: 999px; padding: 1px 6px; }
+:is(#dalam-barang) button.barang-ikon.habis { opacity: .45; }
+:is(#dalam-barang) button.barang-ikon.habis i.jumlah { background: #9aa0b4; }
