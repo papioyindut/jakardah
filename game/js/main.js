@@ -9,6 +9,7 @@ import { Kendali } from "./kendali.js";
 import { UI, receh } from "./ui.js";
 import * as akun from "./akun.js";
 import { terapkanRumah, buatRuangUnit, BARANG_RUMAH, BARANG_UNIT, WARNA, HALAMAN } from "./tatarumah.js";
+import { tombolBarang } from "./ikon.js";
 import { RUANG, PERABOT, UKURAN, BATAS, BATAS_ATAS, MAKS_PER_RUANG, TANGGA, rapikan, jepit, lantaiRumah, pusatPetak, petakDi,
   buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan } from "./rumahdalam.js";
 
@@ -378,8 +379,7 @@ function isiPanel(barang, bagianWarna, kunciDaftar) {
   }
   const d = $("#tata-barang"); d.innerHTML = "";
   for (const [k, def] of Object.entries(barang)) {
-    const b = document.createElement("button");
-    b.textContent = def.nama;
+    const b = tombolBarang(k, def.nama, def.buat, { kunciIkon: (mode === "rumah" ? "rumah:" : "unit:") + k });
     b.onclick = () => {
       if (draf[kunciDaftar].length >= 24) { ui.pesan("Maksimal 24 barang."); return; }
       const n = draf[kunciDaftar].length;          // barang baru di petak kosong berikutnya, tidak menumpuk
@@ -562,13 +562,11 @@ function isiPanelDalam() {
   const d = $("#dalam-barang"); d.innerHTML = "";
   const t = $("#dalam-toko"); t.innerHTML = "";
   for (const [kode, def] of daftar) {
-    const b = document.createElement("button");
+    const b = tombolBarang(kode, def.nama, def.buat, { kunciIkon: "dalam:" + kode, terkunci: !def.gratis });
     if (def.gratis) {
-      b.textContent = def.nama;
       b.onclick = () => tambahPerabot(kode);
       d.appendChild(b);
     } else {
-      b.textContent = "🔒 " + def.nama;
       b.onclick = () => ui.pesan("Toko Interior belum dibuka. Nantikan di video berikutnya!");
       t.appendChild(b);
     }
