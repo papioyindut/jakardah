@@ -2,8 +2,8 @@
 import { DENAH_PNG, UKURAN_PETAK, IG } from "./konfig.js";
 
 const $ = s => document.querySelector(s);
-// mata uang game Jakardah: "Receh" (virtual), contoh 50.000 Receh
-export const receh = n => Math.round(n).toLocaleString("id-ID") + " Receh";
+// mata uang game Jakardah: Receh (virtual), ditulis "Rc", contoh Rc 50.000
+export const receh = n => "Rc " + Math.round(n).toLocaleString("id-ID");
 const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const tgl = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return `${d} ${BULAN[m - 1]} ${y}`; };
 const IKON_FASE = { pagi: "🌤", siang: "☀️", sore: "🌇", malam: "🌙" };

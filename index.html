@@ -212,10 +212,10 @@
         </div>
         <h2>Harga bangun</h2>
         <ul class="harga">
-          <li>Per fasilitas <b data-harga="fasilitas">125.000.000 Receh</b></li>
-          <li>Rumah, per warga (1 warga per rumah) <b data-harga="rumah">15.000.000 Receh</b></li>
-          <li>Rumah susun, per warga (1 gedung 15 warga) <b data-harga="rusun">7.500.000 Receh</b></li>
-          <li>Apartemen, per warga (1 gedung 30 warga) <b data-harga="apartemen">10.000.000 Receh</b></li>
+          <li>Per fasilitas <b data-harga="fasilitas">Rc 125.000.000</b></li>
+          <li>Rumah, per warga (1 warga per rumah) <b data-harga="rumah">Rc 15.000.000</b></li>
+          <li>Rumah susun, per warga (1 gedung 15 warga) <b data-harga="rusun">Rc 7.500.000</b></li>
+          <li>Apartemen, per warga (1 gedung 30 warga) <b data-harga="apartemen">Rc 10.000.000</b></li>
         </ul>
         <h2>Kuadran</h2>
         <ul id="daftar-kuadran"></ul>
@@ -519,14 +519,14 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   gambarRumah("");
   $("cari").addEventListener("input", e => gambarRumah(e.target.value));
 
-  // Kas Daerah badge next to Pak Parjo's house (PY/kas_daerah.py). Currency: Receh (virtual), e.g. "9.700.000 Receh".
+  // Kas Daerah badge next to Pak Parjo's house (PY/kas_daerah.py). Currency: Receh (virtual), written "Rc", e.g. "Rc 9.700.000".
   const parjo = fas.find(b => b.jenis === "walikota");
   fetch("kasdaerah.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(k => {
     if (!k) return;
-    const kas = k.kas_daerah.toLocaleString("id-ID") + " Receh";
+    const kas = "Rc " + k.kas_daerah.toLocaleString("id-ID");
     $("n-kas").textContent = $("s-kas").textContent = kas;
     for (const [jenis, nilai] of Object.entries(k.harga_bangun || {}))
-      document.querySelectorAll(`[data-harga="${jenis}"]`).forEach(e => e.textContent = nilai.toLocaleString("id-ID") + " Receh");
+      document.querySelectorAll(`[data-harga="${jenis}"]`).forEach(e => e.textContent = "Rc " + nilai.toLocaleString("id-ID"));
     if (!parjo) return;
     const el = document.createElement("div"); el.className = "kasbadge";
     el.style.left = parjo.x * 100 + "%"; el.style.top = parjo.y * 100 + "%";
