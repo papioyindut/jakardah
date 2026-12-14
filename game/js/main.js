@@ -11,7 +11,7 @@ import * as akun from "./akun.js";
 import { terapkanRumah, buatRuangUnit, BARANG_RUMAH, BARANG_UNIT, WARNA, HALAMAN } from "./tatarumah.js";
 import { tombolBarang } from "./ikon.js";
 import { RUANG, PERABOT, UKURAN, BATAS, BATAS_ATAS, MAKS_PER_RUANG, TANGGA, rapikan, jepit, lantaiRumah, pusatPetak, petakDi,
-  buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan, inventori } from "./rumahdalam.js";
+  buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan, inventori, GABUNG, digabung } from "./rumahdalam.js";
 
 const $ = s => document.querySelector(s);
 const HP = matchMedia("(pointer: coarse)").matches;
@@ -463,6 +463,8 @@ renderer.domElement.addEventListener("pointerup", e => {
 let dalam = null;              // { d, draf, jumlah, lantai, node, scene, aktif, terpilih, tukar, simpan }
 const KUNCI_DALAM = u => "jakardah_dalam_" + u;
 const ruangData = k => (k === "atas" ? dalam.draf.t[dalam.lantai - 2] : dalam.draf.r[k]);
+const satuRuang = k => (k === "dapur" ? "tamu" : k);              // Ruang Tamu & Dapur = satu ruang (kunci "tamu")
+const namaRuang = k => (digabung(k) ? GABUNG : RUANG[k]);
 
 function bangunDalam() {
   const lama = dalam.scene;
@@ -526,7 +528,7 @@ function bukaTataDalam() {
   mode = "dalamtata";
   dalam.draf = structuredClone(dalam.d);
   const i = petakDi(pemain.position.x, pemain.position.z);
-  dalam.aktif = dalam.lantai > 1 ? "atas" : (i >= 0 ? dalam.draf.s[i] : "tamu");
+  dalam.aktif = dalam.lantai > 1 ? "atas" : satuRuang(i >= 0 ? dalam.draf.s[i] : "tamu");
   dalam.terpilih = null; dalam.tukar = false;
   kendali.aktif = false;
   $("#hud").classList.add("menata");
@@ -536,17 +538,18 @@ function bukaTataDalam() {
 
 function isiPanelDalam() {
   const atas = dalam.lantai > 1;
-  $("#judul-dalam").textContent = atas ? `Tata Lantai ${dalam.lantai}` : `Tata ${RUANG[dalam.aktif]}`;
+  $("#judul-dalam").textContent = atas ? `Tata Lantai ${dalam.lantai}` : `Tata ${namaRuang(dalam.aktif)}`;
   // tab ruang (urut letak petak) + tukar letak
   const tab = $("#dalam-ruang"); tab.innerHTML = ""; tab.hidden = atas; $("#dalam-tukar").hidden = atas;
   for (const k of dalam.draf.s) {
+    if (k === "dapur") continue;
     const b = document.createElement("button");
-    b.textContent = RUANG[k]; b.classList.toggle("aktif", k === dalam.aktif);
+    b.textContent = namaRuang(k); b.classList.toggle("aktif", k === dalam.aktif);
     b.onclick = () => pilihRuang(k);
     tab.appendChild(b);
   }
   $("#dalam-tukar").classList.toggle("aktif", !!dalam.tukar);
-  $("#dalam-tukar").textContent = dalam.tukar ? `Pilih ruang untuk ditukar dengan ${RUANG[dalam.aktif]}…` : "⇄ Tukar letak ruang";
+  $("#dalam-tukar").textContent = dalam.tukar ? `Pilih ruang untuk ditukar dengan ${namaRuang(dalam.aktif)}…` : "⇄ Tukar letak ruang";
   // warna dinding & lantai ruang aktif
   const w = $("#dalam-warna"); w.innerHTML = "";
   for (const [k, label] of [["w", "Dinding"], ["l", "Lantai"]]) {
@@ -563,7 +566,8 @@ function isiPanelDalam() {
   // inventori: stok tiap barang (gratis 1 per rumah + yang dibeli), barang cocok ruang aktif lebih dulu.
   // Barang toko yang belum dimiliki tampil terkunci.
   const sisa = inventori(dalam.draf, dalam.milik);
-  const daftar = Object.entries(PERABOT).sort(([, a], [, b]) => (b.ruang === dalam.aktif) - (a.ruang === dalam.aktif));
+  const cocok = def => satuRuang(def.ruang) === dalam.aktif;
+  const daftar = Object.entries(PERABOT).sort(([, a], [, b]) => cocok(b) - cocok(a));
   const d = $("#dalam-barang"); d.innerHTML = "";
   const t = $("#dalam-toko"); t.innerHTML = "";
   for (const [kode, def] of daftar) {
@@ -583,10 +587,17 @@ function isiPanelDalam() {
 }
 
 function pilihRuang(k) {
+  k = satuRuang(k);
   if (dalam.tukar && k !== dalam.aktif) {
-    const s = dalam.draf.s, a = s.indexOf(dalam.aktif), b = s.indexOf(k);
-    [s[a], s[b]] = [s[b], s[a]];
-    ui.pesan(`${RUANG[dalam.aktif]} ⇄ ${RUANG[k]}`);
+    const s = dalam.draf.s;
+    if (!digabung(k) && !digabung(dalam.aktif)) {           // kamar tidur <-> kamar mandi
+      const a = s.indexOf(dalam.aktif), b = s.indexOf(k);
+      [s[a], s[b]] = [s[b], s[a]];
+    } else {                                                // ruang gabungan pindah ke sisi seberang (cermin)
+      const m = (s.indexOf("tamu") ^ s.indexOf("dapur")) === 1 ? 2 : 1;
+      dalam.draf.s = s.map((_, i) => s[i ^ m]);
+    }
+    ui.pesan(`${namaRuang(dalam.aktif)} ⇄ ${namaRuang(k)}`);
   } else dalam.aktif = k;
   dalam.tukar = false; dalam.terpilih = null;
   isiPanelDalam(); bangunDalam();
@@ -638,8 +649,11 @@ $("#dalam-putar").onclick = () => {
 // geser barang terpilih 25 cm (arah layar: atas = menjauh dari kamera)
 function geserTerpilih(dx, dz) {
   const tp = dalam?.terpilih; if (!tp) return;
-  const b = ruangData(tp[0]).p[tp[1]], bt = tp[0] === "atas" ? BATAS_ATAS : BATAS;
-  b[1] = jepit(b[1] + dx, bt); b[2] = jepit(b[2] + dz, bt); bangunDalam();
+  const b = ruangData(tp[0]).p[tp[1]];
+  const c = tp[0] === "atas" ? { x: 0, z: 0 } : pusatPetak(dalam.draf.s.indexOf(tp[0]));
+  const h = titikDunia(c.x + b[1] + dx, c.z + b[2] + dz);
+  dalam.terpilih = h ? letakkan(tp, h) : tp;
+  bangunDalam();
 }
 $("#dalam-kiri").onclick = () => geserTerpilih(-.25, 0);
 $("#dalam-kanan").onclick = () => geserTerpilih(.25, 0);
@@ -658,10 +672,36 @@ function titikLantai(e) {
   ray.setFromCamera(nd, camera);
   const q = ray.ray.intersectPlane(bidang, new THREE.Vector3());
   if (!q) return null;
-  if (dalam.lantai > 1) return Math.abs(q.x) > UKURAN || Math.abs(q.z) > UKURAN ? null : { k: "atas", x: q.x, z: q.z };
-  const i = petakDi(q.x, q.z); if (i < 0) return null;
+  return titikDunia(q.x, q.z);
+}
+// koordinat interior -> { ruang (petak), posisi lokal di ruang itu }
+function titikDunia(x, z) {
+  if (dalam.lantai > 1) return Math.abs(x) > UKURAN || Math.abs(z) > UKURAN ? null : { k: "atas", x, z };
+  const i = petakDi(x, z); if (i < 0) return null;
   const c = pusatPetak(i);
-  return { k: dalam.draf.s[i], x: q.x - c.x, z: q.z - c.z };
+  return { k: dalam.draf.s[i], x: x - c.x, z: z - c.z };
+}
+// taruh barang terpilih di titik h; di ruang gabungan barang boleh pindah antara bagian tamu dan dapur
+// batas posisi di ruang k; di ruang gabungan sisi yang menghadap pasangannya terbuka sampai garis tengah
+function jepitRuang(k, x, z) {
+  if (k === "atas") return [jepit(x, BATAS_ATAS), jepit(z, BATAS_ATAS)];
+  const lim = (v, lo, hi) => Math.round(THREE.MathUtils.clamp(v, lo, hi) * 4) / 4;
+  let [x0, x1, z0, z1] = [-BATAS, BATAS, -BATAS, BATAS];
+  if (digabung(k)) {
+    const s = dalam.draf.s, a = s.indexOf(k), b = s.indexOf(k === "tamu" ? "dapur" : "tamu");
+    const pa = pusatPetak(a), pb = pusatPetak(b), H = UKURAN / 2;
+    if ((a ^ b) === 1) { if (pb.x > pa.x) x1 = H; else x0 = -H; } else { if (pb.z > pa.z) z1 = H; else z0 = -H; }
+  }
+  return [lim(x, x0, x1), lim(z, z0, z1)];
+}
+function letakkan(tp, h) {
+  if (h.k === tp[0]) { const b = ruangData(tp[0]).p[tp[1]]; [b[1], b[2]] = jepitRuang(tp[0], h.x, h.z); return tp; }
+  if (!digabung(h.k) || !digabung(tp[0])) return tp;                 // ruang lain: barang tetap di ruangnya
+  const tujuan = ruangData(h.k).p;
+  if (tujuan.length >= MAKS_PER_RUANG) { ui.pesan(`Bagian itu sudah penuh (maks ${MAKS_PER_RUANG} barang).`); return tp; }
+  const b = ruangData(tp[0]).p.splice(tp[1], 1)[0];
+  [b[1], b[2]] = jepitRuang(h.k, h.x, h.z); tujuan.push(b);
+  return [h.k, tujuan.length - 1];
 }
 let seret = null;                // { mulai: titik awal, geser: sudah bergerak? }
 renderer.domElement.addEventListener("pointerdown", e => {
@@ -676,9 +716,10 @@ renderer.domElement.addEventListener("pointermove", e => {
   if (!seret.geser && Math.hypot(e.clientX - seret.x, e.clientY - seret.y) < 6) return;
   seret.geser = true;
   const h = titikLantai(e), tp = dalam.terpilih;
-  if (!h || h.k !== tp[0]) return;                                  // barang tetap di ruangnya
-  const b = ruangData(tp[0]).p[tp[1]], bt = tp[0] === "atas" ? BATAS_ATAS : BATAS;
-  b[1] = jepit(h.x, bt); b[2] = jepit(h.z, bt);
+  if (!h) return;
+  const baru = letakkan(tp, h);
+  if (baru !== tp) { dalam.terpilih = baru; bangunDalam(); return; }   // pindah bagian tamu <-> dapur
+  const b = ruangData(tp[0]).p[tp[1]];
   // gerakkan modelnya langsung (scene dibangun ulang saat jari diangkat)
   dalam.scene.traverse(o => { const u = o.userData.barang; if (u && u[0] === tp[0] && u[1] === tp[1]) o.position.set(b[1], 0, b[2]); });
 });
@@ -691,11 +732,9 @@ renderer.domElement.addEventListener("pointerup", e => {
   if (dalam.tukar) { pilihRuang(k); return; }
   const p = ruangData(k).p, tp = dalam.terpilih;
   const j = p.findIndex((b, j) => !(tp && tp[0] === k && tp[1] === j) && Math.hypot(b[1] - lokal.x, b[2] - lokal.z) < .55);
-  if (j >= 0) { dalam.aktif = k; dalam.terpilih = [k, j]; }
-  else if (tp && tp[0] === k) {
-    const bt = k === "atas" ? BATAS_ATAS : BATAS;
-    p[tp[1]][1] = jepit(lokal.x, bt); p[tp[1]][2] = jepit(lokal.z, bt);
-  } else { dalam.aktif = k; dalam.terpilih = null; }
+  if (j >= 0) { dalam.aktif = satuRuang(k); dalam.terpilih = [k, j]; }
+  else if (tp && (tp[0] === k || (digabung(tp[0]) && digabung(k)))) dalam.terpilih = letakkan(tp, h);
+  else { dalam.aktif = satuRuang(k); dalam.terpilih = null; }
   isiPanelDalam(); bangunDalam();
 });
 

@@ -9,6 +9,11 @@
 import * as THREE from "three";
 
 export const RUANG = { tamu: "Ruang Tamu", kamar: "Kamar Tidur", dapur: "Dapur", mandi: "Kamar Mandi" };
+// Ruang Tamu + Dapur digabung jadi satu ruang (dua petak bersebelahan, tanpa dinding pemisah; keputusan user 2026-12-14).
+// Data tetap per petak (barang tercatat di "tamu" atau "dapur" sesuai letaknya), warna memakai milik "tamu".
+export const GABUNG = "Ruang Tamu & Dapur";
+export const digabung = k => k === "tamu" || k === "dapur";
+export const sebelahan = (a, b) => (a ^ b) === 1 || (a ^ b) === 2;
 export const UKURAN = 3.6;                   // sisi satu ruang (m)
 export const BATAS = 1.45;                   // perabot dibatasi di dalam ruang (m dari pusat ruang)
 export const BATAS_ATAS = 3.3;              // lantai atas: dari pusat rumah
@@ -122,8 +127,10 @@ function rapikanLantai1(d) {
   const r = {};
   for (const k of Object.keys(RUANG)) {
     const x = d.r?.[k] || awal.r[k];
-    r[k] = { w: warnaSah(x.w, awal.r[k].w), l: warnaSah(x.l, awal.r[k].l), p: bersihkanBarang(x.p, BATAS) };
+    // ruang gabungan: barang boleh sampai garis tengah (batas pasti per sisi diatur saat menata)
+    r[k] = { w: warnaSah(x.w, awal.r[k].w), l: warnaSah(x.l, awal.r[k].l), p: bersihkanBarang(x.p, digabung(k) ? UKURAN / 2 : BATAS) };
   }
+  if (!sebelahan(d.s.indexOf("tamu"), d.s.indexOf("dapur"))) return { ...awal, r };   // data lama: susunan bawaan
   return { s: [...d.s], r };
 }
 export const jepit = (v, batas = BATAS) => Math.round(THREE.MathUtils.clamp(v, -batas, batas) * 4) / 4;
@@ -145,15 +152,19 @@ export function petakDi(x, z) {
 // ---------------------------------------------------------------- label ruang (kanvas kecil)
 const labelCache = new Map();
 function label(teks) {
-  if (!labelCache.has(teks)) {
-    const c = document.createElement("canvas"); c.width = 256; c.height = 64;
+  if (!labelCache.has(teks)) {                    // lebar kanvas mengikuti panjang teks
+    const huruf = "800 28px system-ui, sans-serif";
+    const ukur = document.createElement("canvas").getContext("2d"); ukur.font = huruf;
+    const w = Math.max(256, Math.ceil(ukur.measureText(teks).width) + 56);
+    const c = document.createElement("canvas"); c.width = w; c.height = 64;
     const g = c.getContext("2d");
-    g.fillStyle = "rgba(29,42,107,.85)"; g.beginPath(); g.roundRect(4, 8, 248, 48, 24); g.fill();
-    g.fillStyle = "#fff"; g.font = "800 28px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText(teks, 128, 33);
-    labelCache.set(teks, new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+    g.fillStyle = "rgba(29,42,107,.85)"; g.beginPath(); g.roundRect(4, 8, w - 8, 48, 24); g.fill();
+    g.fillStyle = "#fff"; g.font = huruf; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(teks, w / 2, 33);
+    labelCache.set(teks, { m: new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }), w });
   }
-  const s = new THREE.Sprite(labelCache.get(teks)); s.scale.set(1.9, .48, 1); s.renderOrder = 10; return s;
+  const { m, w } = labelCache.get(teks);
+  const s = new THREE.Sprite(m); s.scale.set(1.9 * w / 256, .48, 1); s.renderOrder = 10; return s;
 }
 
 // ---------------------------------------------------------------- bangun scene interior
@@ -222,29 +233,36 @@ export function buatRumahDalam(d, opsi = {}) {
   // halaman rumput di sekitar rumah
   s.add(kotak(UKURAN * 2 + 6, .1, UKURAN * 2 + 6, 0x7cc46a, 0, -.08));
   if (d.t?.length) { const g = new THREE.Group(); tangga(g); s.add(g); }
+  const iT = d.s.indexOf("tamu"), iD = d.s.indexOf("dapur");
   d.s.forEach((ruang, i) => {
-    const r = d.r[ruang], p = pusatPetak(i), g = new THREE.Group();
+    const gab = digabung(ruang);
+    const r = d.r[ruang], rw = gab ? d.r.tamu : r, p = pusatPetak(i), g = new THREE.Group();
     g.position.set(p.x, 0, p.z); g.userData.ruang = ruang;
-    const lantai = kotak(UKURAN, .08, UKURAN, r.l, 0, -.02, 0,
-      opsi.aktif === ruang ? { emissive: new THREE.Color(0xffd23f), emissiveIntensity: .18 } : undefined);
+    const sorot = opsi.aktif === ruang || (gab && digabung(opsi.aktif));
+    const lantai = kotak(UKURAN, .08, UKURAN, rw.l, 0, -.02, 0,
+      sorot ? { emissive: new THREE.Color(0xffd23f), emissiveIntensity: .18 } : undefined);
     g.add(lantai);
     // 4 dinding ruang (sedikit ke dalam, jadi dinding antar ruang dua warna). Celah pintu: antar ruang selalu ada,
     // dinding luar hanya di ruang tamu (pintu depan/belakang rumah).
     const sisi = [["z", 1], ["z", -1], ["x", -1], ["x", 1]];
     for (const [sumbu, arah] of sisi) {
       const luar = sumbu === "x" ? Math.sign(p.x) === arah : Math.sign(p.z) === arah;
+      if (!luar && gab && (i ^ (sumbu === "x" ? 1 : 2)) === (ruang === "tamu" ? iD : iT)) continue;   // tamu-dapur: tanpa dinding
       const celah = !luar || (ruang === "tamu" && sumbu === "z");
       const pos = arah * (UKURAN / 2 - .05);
       const panjang = UKURAN - .1;
       const bagian = celah ? [[-(panjang + PINTU) / 4 - .0, (panjang - PINTU) / 2], [(panjang + PINTU) / 4, (panjang - PINTU) / 2]] : [[0, panjang]];
       for (const [off, len] of bagian) {
-        const w = sumbu === "z" ? kotak(len, TINGGI, .1, r.w, off, TINGGI / 2, pos) : kotak(.1, TINGGI, len, r.w, pos, TINGGI / 2, off);
+        const w = sumbu === "z" ? kotak(len, TINGGI, .1, rw.w, off, TINGGI / 2, pos) : kotak(.1, TINGGI, len, rw.w, pos, TINGGI / 2, off);
         w.userData.dinding = true;
         g.add(w);
       }
     }
     tambahPerabot(g, r.p, ruang, opsi);
-    const lb = label(RUANG[ruang]); lb.position.set(0, TINGGI + .55, 0); g.add(lb);
+    if (ruang === "tamu") {                       // satu label di tengah ruang gabungan
+      const q = pusatPetak(iD), lb = label(GABUNG);
+      lb.position.set((q.x - p.x) / 2, TINGGI + .55, (q.z - p.z) / 2); g.add(lb);
+    } else if (!gab) { const lb = label(RUANG[ruang]); lb.position.set(0, TINGGI + .55, 0); g.add(lb); }
     s.add(g);
   });
   return s;
