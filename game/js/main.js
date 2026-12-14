@@ -379,6 +379,7 @@ function isiPanel(barang, bagianWarna, kunciDaftar) {
   }
   const d = $("#tata-barang"); d.innerHTML = "";
   for (const [k, def] of Object.entries(barang)) {
+    if (def.sembunyi) continue;
     const b = tombolBarang(k, def.nama, def.buat, { kunciIkon: (mode === "rumah" ? "rumah:" : "unit:") + k });
     b.onclick = () => {
       if (draf[kunciDaftar].length >= 24) { ui.pesan("Maksimal 24 barang."); return; }

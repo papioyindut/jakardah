@@ -31,7 +31,8 @@ export const BARANG_RUMAH = {
             g.add(di(bulat(.07, 0xff8c42), .2, .15, .1)); return g; } },
   pagar:  { nama: "Pagar kayu", buat: () => { const g = new THREE.Group(); g.add(di(kotak(1.4, .08, .05, 0xf1e3c6), 0, .45, 0));
             g.add(di(kotak(1.4, .08, .05, 0xf1e3c6), 0, .25, 0)); for (let x = -.6; x <= .61; x += .3) g.add(di(kotak(.08, .6, .06, 0xf1e3c6), x, .3, 0)); return g; } },
-  sepeda: { nama: "Sepeda", buat: () => { const g = new THREE.Group(); for (const x of [-.38, .38]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.24, .035, 8, 18), mat(0x2f2f3a)); r.position.set(x, .26, 0); g.add(r); }
+  // sembunyi: tidak tampil di Tata Rumah (keputusan user 2026-12-14: sepeda nanti jadi kendaraan yang bisa dipakai)
+  sepeda: { nama: "Sepeda", sembunyi: true, buat: () => { const g = new THREE.Group(); for (const x of [-.38, .38]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.24, .035, 8, 18), mat(0x2f2f3a)); r.position.set(x, .26, 0); g.add(r); }
             g.add(di(kotak(.8, .05, .05, 0xe2704a), 0, .42, 0)); g.add(di(kotak(.05, .35, .05, 0xe2704a), .25, .55, 0)); return g; } },
 };
 
