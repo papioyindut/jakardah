@@ -118,6 +118,22 @@ export async function simpanDesain(username, desain) {
   if (error) gagal(error);
 }
 
+// ---- Interior rumah (tabel rumah_dalam): hanya pemilik yang bisa membaca dan menyimpan (RLS).
+// Diambil sekali saat masuk rumah, tidak ikut muat kota dan tidak ikut Realtime (hemat database).
+export async function muatDalam(username) {
+  const sb = await klien();
+  const { data, error } = await sb.from("rumah_dalam").select("data").eq("username", username).maybeSingle();
+  if (error) gagal(error);
+  return data?.data || null;
+}
+export async function simpanDalam(username, isi) {
+  const sb = await klien();
+  const { data } = await sb.auth.getSession();
+  if (!data.session) throw new Error("Sesi login berakhir. Masuk lagi untuk menyimpan.");
+  const { error } = await sb.from("rumah_dalam").upsert({ username, data: isi }, { onConflict: "username" });
+  if (error) gagal(error);
+}
+
 // ---- Wali Kota (Pak Parjo = @virtualworld.id): beri Receh + pengumuman. Hak dicek ulang di server.
 export async function sayaWali() {
   const sb = await klien();

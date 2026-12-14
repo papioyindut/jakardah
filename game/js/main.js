@@ -1,6 +1,6 @@
 // Game Jakardah: perekat semua modul.
 import * as THREE from "three";
-import { muatKota, titikBebas } from "./kota.js";
+import { muatKota, titikBebas, Tabrakan } from "./kota.js";
 import { muatDataKota, muatRumah, dengarRumah } from "./data.js";
 import { Waktu } from "./waktu.js";
 import { muatWarnaWarga, buatAvatar, animasiJalan } from "./avatar.js";
@@ -9,6 +9,8 @@ import { Kendali } from "./kendali.js";
 import { UI, receh } from "./ui.js";
 import * as akun from "./akun.js";
 import { terapkanRumah, buatRuangUnit, BARANG_RUMAH, BARANG_UNIT, WARNA, HALAMAN } from "./tatarumah.js";
+import { RUANG, PERABOT, UKURAN, BATAS, BATAS_ATAS, MAKS_PER_RUANG, TANGGA, rapikan, jepit, lantaiRumah, pusatPetak, petakDi,
+  buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan } from "./rumahdalam.js";
 
 const $ = s => document.querySelector(s);
 const HP = matchMedia("(pointer: coarse)").matches;
@@ -454,7 +456,211 @@ renderer.domElement.addEventListener("pointerup", e => {
   perbaruiDraf();
 });
 
-if (LOKAL) window.__jk = { camera, scene, kota, kendali, lagu, teman, get pemain() { return pemain; } };   // hanya untuk uji lokal
+// ---------------------------------------------------------------- Dalam rumah (hanya rumah sendiri)
+// Masuk lewat tombol saat dekat rumah sendiri; keluar hanya di dekat pintu lantai 1; naik/turun di dekat tangga.
+// Scene interior dibuat saat masuk dan dibuang saat keluar; data diambil sekali (rumah_dalam, hanya pemilik).
+let dalam = null;              // { d, draf, jumlah, lantai, node, scene, aktif, terpilih, tukar, simpan }
+const KUNCI_DALAM = u => "jakardah_dalam_" + u;
+const ruangData = k => (k === "atas" ? dalam.draf.t[dalam.lantai - 2] : dalam.draf.r[k]);
+
+function bangunDalam() {
+  const lama = dalam.scene;
+  const tata = mode === "dalamtata";
+  dalam.scene = buatRumahDalam(tata ? dalam.draf : dalam.d,
+    { lantai: dalam.lantai, aktif: tata ? dalam.aktif : null, terpilih: tata ? dalam.terpilih : null });
+  dalam.scene.add(pemain);
+  kendali.tabrakan = isiTabrakan(dalam.scene, new Tabrakan());
+  buangRumahDalam(lama);
+  $("#label-lantai").textContent = dalam.jumlah > 1 ? `Rumahku · Lantai ${dalam.lantai}` : "Rumahku";
+}
+
+async function masukRumah() {
+  const tt = tempatTinggal(saya);
+  if (!tt || tt.jenis !== "rumah" || mode !== "jalan") return;
+  const b = $("#tombol-masuk-rumah"); b.disabled = true;
+  let isi = null;
+  try {
+    isi = terlogin ? await akun.muatDalam(saya) : JSON.parse(localStorage.getItem(KUNCI_DALAM(saya)) || "null");
+  } catch (e) { ui.pesan("Gagal membuka rumah: " + e.message); return; } finally { b.disabled = false; }
+  const jumlah = lantaiRumah(tt.node);
+  dalam = { d: rapikan(isi, jumlah), jumlah, lantai: 1, node: tt.node,
+    simpan: { jarak: kendali.jarak, pitch: kendali.pitch, tabrakan: kendali.tabrakan } };
+  mode = "dalam";
+  kendali.jarak = 7; kendali.pitch = 0.95;
+  bangunDalam();
+  const p = pintuDepan(dalam.d);
+  pemain.position.set(p.x, 0, p.z - p.arah * 1.1);
+  pemain.rotation.y = p.arah > 0 ? Math.PI : 0;
+  kendali.yaw = p.arah > 0 ? 0 : Math.PI;
+  $("#hud").classList.add("didalam");
+  $("#dok-dalam").hidden = false; $("#label-lantai").hidden = false;
+  ui.kartu(null);
+  ui.pesan("Selamat datang di rumah 🏠");
+}
+
+function keluarRumah() {
+  if (!dalam || mode !== "dalam") return;
+  buangRumahDalam(dalam.scene);
+  scene.add(pemain);
+  const p = posisiDunia(dalam.node);
+  pemain.position.copy(titikBebas(dalam.simpan.tabrakan, p.x, p.z + 5));
+  Object.assign(kendali, dalam.simpan);
+  dalam = null; mode = "jalan";
+  $("#hud").classList.remove("didalam");
+  $("#dok-dalam").hidden = true; $("#label-lantai").hidden = true;
+}
+
+function gantiLantai(n) {
+  dalam.lantai = THREE.MathUtils.clamp(n, 1, dalam.jumlah);
+  bangunDalam();
+  pemain.position.set(TANGGA.x - 1.1, 0, TANGGA.z + .9);
+  ui.pesan(`Lantai ${dalam.lantai}`);
+}
+
+// ---- tata ruang
+function bukaTataDalam() {
+  if (!dalam || mode !== "dalam") return;
+  mode = "dalamtata";
+  dalam.draf = structuredClone(dalam.d);
+  const i = petakDi(pemain.position.x, pemain.position.z);
+  dalam.aktif = dalam.lantai > 1 ? "atas" : (i >= 0 ? dalam.draf.s[i] : "tamu");
+  dalam.terpilih = null; dalam.tukar = false;
+  kendali.aktif = false;
+  $("#hud").classList.add("menata");
+  $("#panel-dalam").hidden = false;
+  isiPanelDalam(); bangunDalam();
+}
+
+function isiPanelDalam() {
+  const atas = dalam.lantai > 1;
+  $("#judul-dalam").textContent = atas ? `Tata Lantai ${dalam.lantai}` : `Tata ${RUANG[dalam.aktif]}`;
+  // tab ruang (urut letak petak) + tukar letak
+  const tab = $("#dalam-ruang"); tab.innerHTML = ""; tab.hidden = atas; $("#dalam-tukar").hidden = atas;
+  for (const k of dalam.draf.s) {
+    const b = document.createElement("button");
+    b.textContent = RUANG[k]; b.classList.toggle("aktif", k === dalam.aktif);
+    b.onclick = () => pilihRuang(k);
+    tab.appendChild(b);
+  }
+  $("#dalam-tukar").classList.toggle("aktif", !!dalam.tukar);
+  $("#dalam-tukar").textContent = dalam.tukar ? `Pilih ruang untuk ditukar dengan ${RUANG[dalam.aktif]}…` : "⇄ Tukar letak ruang";
+  // warna dinding & lantai ruang aktif
+  const w = $("#dalam-warna"); w.innerHTML = "";
+  for (const [k, label] of [["w", "Dinding"], ["l", "Lantai"]]) {
+    const baris = document.createElement("div"); baris.className = "baris-warna";
+    baris.innerHTML = `<span>${label}</span>`;
+    for (const c of WARNA) {
+      const b = document.createElement("button");
+      b.className = "swatch"; b.style.background = c; b.title = c;
+      b.onclick = () => { ruangData(dalam.aktif)[k] = c; bangunDalam(); };
+      baris.appendChild(b);
+    }
+    w.appendChild(baris);
+  }
+  // perabot gratis (yang cocok dengan ruang aktif lebih dulu) dan barang toko (terkunci)
+  const daftar = Object.entries(PERABOT).sort(([, a], [, b]) => (b.ruang === dalam.aktif) - (a.ruang === dalam.aktif));
+  const d = $("#dalam-barang"); d.innerHTML = "";
+  const t = $("#dalam-toko"); t.innerHTML = "";
+  for (const [kode, def] of daftar) {
+    const b = document.createElement("button");
+    if (def.gratis) {
+      b.textContent = def.nama;
+      b.onclick = () => tambahPerabot(kode);
+      d.appendChild(b);
+    } else {
+      b.textContent = "🔒 " + def.nama;
+      b.onclick = () => ui.pesan("Toko Interior belum dibuka. Nantikan di video berikutnya!");
+      t.appendChild(b);
+    }
+  }
+  $("#dalam-aksi").hidden = !dalam.terpilih;
+}
+
+function pilihRuang(k) {
+  if (dalam.tukar && k !== dalam.aktif) {
+    const s = dalam.draf.s, a = s.indexOf(dalam.aktif), b = s.indexOf(k);
+    [s[a], s[b]] = [s[b], s[a]];
+    ui.pesan(`${RUANG[dalam.aktif]} ⇄ ${RUANG[k]}`);
+  } else dalam.aktif = k;
+  dalam.tukar = false; dalam.terpilih = null;
+  isiPanelDalam(); bangunDalam();
+}
+
+function tambahPerabot(kode) {
+  const p = ruangData(dalam.aktif).p;
+  if (p.length >= MAKS_PER_RUANG) { ui.pesan(`Maksimal ${MAKS_PER_RUANG} barang per ruang.`); return; }
+  const n = p.length, jarak = dalam.aktif === "atas" ? 2 : 1;          // petak kosong berikutnya, tidak menumpuk
+  p.push([kode, ((n % 3) - 1) * jarak, (Math.floor(n / 3) % 3 - 1) * jarak, 0]);
+  dalam.terpilih = [dalam.aktif, p.length - 1];
+  isiPanelDalam(); bangunDalam();
+  ui.pesan("Ketuk lantai untuk memindahkan barang.");
+}
+
+function tutupTataDalam(simpan) {
+  if (simpan) {
+    const isi = dalam.draf;
+    dalam.d = isi;
+    if (terlogin) {
+      akun.simpanDalam(saya, isi).then(() => ui.pesan("Rumah tersimpan ✅"))
+        .catch(e => ui.pesan("Gagal menyimpan: " + e.message));
+    } else {
+      localStorage.setItem(KUNCI_DALAM(saya), JSON.stringify(isi));
+      ui.pesan("Tersimpan di perangkat ini (mode uji) ✅");
+    }
+  }
+  mode = "dalam"; dalam.draf = null; dalam.terpilih = null; dalam.tukar = false;
+  camera.clearViewOffset();
+  kendali.aktif = true;
+  $("#hud").classList.remove("menata");
+  $("#panel-dalam").hidden = true;
+  bangunDalam();
+}
+
+$("#tombol-masuk-rumah").onclick = masukRumah;
+$("#dalam-keluar").onclick = keluarRumah;
+$("#dalam-naik").onclick = () => gantiLantai(dalam.lantai + 1);
+$("#dalam-turun").onclick = () => gantiLantai(dalam.lantai - 1);
+$("#dalam-tata").onclick = bukaTataDalam;
+$("#dalam-simpan").onclick = () => tutupTataDalam(true);
+$("#dalam-batal").onclick = () => tutupTataDalam(false);
+$("#dalam-tukar").onclick = () => { dalam.tukar = !dalam.tukar; dalam.terpilih = null; isiPanelDalam(); };
+$("#dalam-putar").onclick = () => {
+  if (!dalam.terpilih) return;
+  const b = ruangData(dalam.terpilih[0]).p[dalam.terpilih[1]]; b[3] = (b[3] + 1) % 4; bangunDalam();
+};
+$("#dalam-hapus").onclick = () => {
+  if (!dalam.terpilih) return;
+  ruangData(dalam.terpilih[0]).p.splice(dalam.terpilih[1], 1);
+  dalam.terpilih = null; isiPanelDalam(); bangunDalam();
+};
+
+// ketuk lantai: pilih ruang / pilih barang / pindahkan barang terpilih
+renderer.domElement.addEventListener("pointerup", e => {
+  if (mode !== "dalamtata" || e.target !== renderer.domElement) return;
+  const nd = new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(nd, camera);
+  const q = ray.ray.intersectPlane(bidang, new THREE.Vector3());
+  if (!q) return;
+  let k, lokal;
+  if (dalam.lantai > 1) {
+    if (Math.abs(q.x) > UKURAN || Math.abs(q.z) > UKURAN) return;
+    k = "atas"; lokal = { x: q.x, z: q.z };
+  } else {
+    const i = petakDi(q.x, q.z); if (i < 0) return;
+    k = dalam.draf.s[i]; const c = pusatPetak(i); lokal = { x: q.x - c.x, z: q.z - c.z };
+  }
+  if (dalam.tukar) { pilihRuang(k); return; }
+  const p = ruangData(k).p, tp = dalam.terpilih;
+  const j = p.findIndex((b, j) => !(tp && tp[0] === k && tp[1] === j) && Math.hypot(b[1] - lokal.x, b[2] - lokal.z) < .55);
+  if (j >= 0) { dalam.aktif = k; dalam.terpilih = [k, j]; }
+  else if (tp && tp[0] === k) {
+    const bt = k === "atas" ? BATAS_ATAS : BATAS;
+    p[tp[1]][1] = jepit(lokal.x, bt); p[tp[1]][2] = jepit(lokal.z, bt);
+  } else { dalam.aktif = k; dalam.terpilih = null; }
+  isiPanelDalam(); bangunDalam();
+});
+
+if (LOKAL) window.__jk = { camera, scene, kota, kendali, lagu, teman, get pemain() { return pemain; }, get dalam() { return dalam; } };   // hanya untuk uji lokal
 
 // ---------------------------------------------------------------- tembus pandang
 // benda di antara kamera dan karakter (tajuk pohon, dinding) dibuat transparan sementara
@@ -509,6 +715,31 @@ renderer.setAnimationLoop(() => {
     renderer.render(ruang.scene, ruang.kamera);
     return;
   }
+  if (dalam) {                         // di dalam rumah sendiri: kota tidak dirender, posisi tidak dikirim ke pemain lain
+    if (mode === "dalamtata") {          // kamera atas: seluruh rumah pas di area yang tidak tertutup panel
+      const W = innerWidth, H = innerHeight, lebar = W >= 900;
+      const fx = lebar ? 0.58 : 1, fy = lebar ? 1 : 0.4;          // bagian layar yang terlihat (panel kanan / bawah)
+      const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
+      const ukur = UKURAN * 2 + (dalam.lantai > 1 ? 1 : 2.5), miring = 0.95;
+      const d = 1.08 * Math.max((ukur / 2) / (Math.tan(vf) * (W / H) * fx), (ukur * Math.sin(miring) / 2) / (Math.tan(vf) * fy));
+      camera.position.lerp(new THREE.Vector3(0, Math.sin(miring) * d, Math.cos(miring) * d), 0.15);
+      camera.lookAt(0, 0, 0);
+      camera.setViewOffset(W, H, lebar ? W * 0.21 : 0, lebar ? 0 : H * 0.29, W, H);
+      animasiJalan(pemain, dt, 0);
+    } else {
+      kendali.perbarui(dt);
+      if (t - tPeta > 0.15) {
+        tPeta = t;
+        const pp = pemain.position, pt = pintuDepan(dalam.d);
+        $("#dalam-keluar").hidden = !(dalam.lantai === 1 && Math.hypot(pp.x - pt.x, pp.z - pt.z) < 1.7);
+        const tangga = dalam.jumlah > 1 && Math.hypot(pp.x - TANGGA.x, pp.z - TANGGA.z) < 1.9;
+        $("#dalam-naik").hidden = !(tangga && dalam.lantai < dalam.jumlah);
+        $("#dalam-turun").hidden = !(tangga && dalam.lantai > 1);
+      }
+    }
+    renderer.render(dalam.scene, camera);
+    return;
+  }
   let laju = 0;
   if (mode === "rumah") {              // kamera atas halaman rumah sendiri
     const p = posisiDunia(rumahDari(saya));
@@ -536,6 +767,7 @@ renderer.setAnimationLoop(() => {
     const diRumah = tt && Math.hypot(posisiDunia(tt.node).x - pemain.position.x, posisiDunia(tt.node).z - pemain.position.z) < (tt.jenis === "rumah" ? 8 : 18);
     $("#tombol-tata").hidden = !(diRumah && mode === "jalan");
     $("#tombol-tata").textContent = tt?.jenis === "unit" ? "🛋 Tata Unit" : "🎨 Tata Rumah";
+    $("#tombol-masuk-rumah").hidden = !(diRumah && mode === "jalan" && tt.jenis === "rumah");
     const tr = saya && tempatTinggal(saya);
     ui.peta(pemain, kendali.yaw, { "penanda-rumah": tr ? posisiDunia(tr.node) : null, "penanda-tujuan": tujuan ? posisiDunia(tujuan) : null });
   }

@@ -122,8 +122,31 @@
     <button id="tombol-rumahku" hidden>🏠<span>Rumahku</span></button>
     <button id="tombol-cari">🔎<span>Cari Warga</span></button>
     <button id="tombol-tata" class="sorot" hidden>🎨 Tata Rumah</button>
+    <button id="tombol-masuk-rumah" class="sorot" hidden>🚪 Masuk Rumah</button>
     <button id="tombol-wali" hidden>📣<span>Wali Kota</span></button>
   </nav>
+
+  <!-- di dalam rumah sendiri: keluar hanya dari pintu lantai 1, naik/turun dari tangga -->
+  <nav id="dok-dalam" class="dok" hidden>
+    <button id="dalam-keluar" class="sorot" hidden>🚪 Keluar Rumah</button>
+    <button id="dalam-naik" hidden>⬆️<span>Naik</span></button>
+    <button id="dalam-turun" hidden>⬇️<span>Turun</span></button>
+    <button id="dalam-tata">🛋<span>Tata Ruang</span></button>
+  </nav>
+  <div id="label-lantai" hidden></div>
+
+  <div id="panel-dalam" class="panel tata" hidden>
+    <div class="tata-kepala"><b id="judul-dalam">Tata Ruang</b>
+      <span><button id="dalam-batal" class="kedua">Batal</button><button id="dalam-simpan" class="utama">Simpan</button></span></div>
+    <div id="dalam-ruang" class="baris-tab"></div>
+    <button id="dalam-tukar" class="tombol-kecil">⇄ Tukar letak ruang</button>
+    <div id="dalam-warna"></div>
+    <div class="label-kecil">Perabot (ketuk untuk menaruh, lalu ketuk lantai untuk memindah)</div>
+    <div id="dalam-barang"></div>
+    <div id="dalam-aksi" hidden><button id="dalam-putar">↻ Putar</button><button id="dalam-hapus">🗑 Hapus</button></div>
+    <div class="label-kecil">🛒 Toko Interior &amp; Toko Bangunan: segera dibuka</div>
+    <div id="dalam-toko"></div>
+  </div>
 
   <div id="panel-cari" class="panel" hidden>
     <input id="cari-input" placeholder="Ketik username IG…" autocomplete="off" autocapitalize="off" spellcheck="false">

@@ -189,3 +189,19 @@ button { font: inherit; cursor: pointer; border: 0; touch-action: manipulation; 
   color: var(--navy); font-weight: 700; font-size: 14px; line-height: 1.4; text-align: left; }
 .kotak-calon .utama { margin-top: 10px; padding: 10px; font-size: 15px; }
 .kotak-calon .kecil { margin: 8px 0 0; }
+
+/* ---- interior rumah */
+#hud.didalam > .dok:not(#dok-dalam), #hud.didalam #peta, #hud.didalam .kartu, #hud.didalam #chip-online { display: none !important; }
+#hud.menata #dok-dalam, #hud.menata #label-lantai { display: none !important; }
+#label-lantai { position: absolute; left: 50%; top: calc(12px + var(--aman-a)); transform: translateX(-50%); background: var(--navy);
+  color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; pointer-events: none; }
+.baris-tab { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.baris-tab button, .tombol-kecil { background: #fff; border-radius: 999px; padding: 7px 12px; font-weight: 800; font-size: 13px;
+  color: var(--navy); box-shadow: 0 3px 0 #e8d5b5; }
+.baris-tab button.aktif { background: var(--navy); color: #fff; box-shadow: 0 3px 0 #0e1640; }
+.tombol-kecil.aktif { background: #ffd23f; }
+#dalam-barang, #dalam-toko { display: flex; flex-wrap: wrap; gap: 6px; }
+#dalam-barang button, #dalam-toko button, #dalam-aksi button { background: #fff; border-radius: 12px; padding: 8px 10px; font-weight: 800;
+  font-size: 13px; color: var(--navy); box-shadow: 0 3px 0 #e8d5b5; }
+#dalam-toko button { opacity: .55; }
+#dalam-aksi { display: flex; gap: 8px; margin-top: 10px; }
