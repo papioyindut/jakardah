@@ -1,5 +1,5 @@
 // HUD khas Jakardah: jam WIB, Kas Daerah, peta mini dari denah, kartu warga, cari warga.
-import { DENAH_PNG, UKURAN_PETAK, IG } from "./konfig.js";
+import { DENAH_PNG, RENCANA_JPG, RENCANA_BATAS, UKURAN_PETAK, IG } from "./konfig.js";
 
 const $ = s => document.querySelector(s);
 // mata uang game Jakardah: Receh (virtual), ditulis "Rc", contoh Rc 50.000
@@ -18,6 +18,12 @@ export class UI {
     const img = new Image();
     img.onload = () => { this.ukuranDenah = { w: img.naturalWidth, h: img.naturalHeight }; };
     img.src = DENAH_PNG;
+    // di luar Jakardah Pusat peta mini memakai peta rencana (kota baru, jalan raya, mall)
+    this.petaAktif = "denah";
+    this.ukuranRencana = { w: 1800, h: 1632 };
+    const img2 = new Image();
+    img2.onload = () => { this.ukuranRencana = { w: img2.naturalWidth, h: img2.naturalHeight }; };
+    img2.src = RENCANA_JPG;
     this.#cari();
   }
 
@@ -38,12 +44,30 @@ export class UI {
     return { u: p.x + ((x - t.x) / UKURAN_PETAK + 0.5) * p.w, v: p.y + ((z - t.z) / UKURAN_PETAK + 0.5) * p.h };
   }
 
+  // posisi dunia -> koordinat peta rencana (0..1); three z = -y Blender
+  keRencana(x, z) {
+    const b = RENCANA_BATAS;
+    return { u: (x - b.x0) / (b.x1 - b.x0), v: (b.y1 + z) / (b.y1 - b.y0) };
+  }
+
   peta(pemain, arahKamera, penanda) {
     const el = $("#peta-gambar"), box = $("#peta");
-    const d = this.keDenah(pemain.position.x, pemain.position.z);
+    // Jakardah Pusat: x -90..90, z -150..90 (petak tanah1..12)
+    const { x, z } = pemain.position;
+    const pusat = x > -90 && x < 90 && z > -150 && z < 90;
+    const mode = pusat ? "denah" : "rencana";
+    if (mode !== this.petaAktif) {
+      this.petaAktif = mode;
+      el.style.backgroundImage = `url(${pusat ? DENAH_PNG : RENCANA_JPG})`;
+    }
+    const ke = pusat ? (a, b) => this.keDenah(a, b) : (a, b) => this.keRencana(a, b);
+    const ukuran = pusat ? this.ukuranDenah : this.ukuranRencana;
+    const d = ke(x, z);
     if (!d) return;
-    const zoom = 2.2, W = box.clientWidth;
-    const lebar = W * zoom, tinggi = lebar * this.ukuranDenah.h / this.ukuranDenah.w;
+    const W = box.clientWidth;
+    // skala meter sama dengan denah Pusat (W*2.2 px per 180 m), sedikit diperkecil di kota baru
+    const lebar = pusat ? W * 2.2 : W * 2.2 * (RENCANA_BATAS.x1 - RENCANA_BATAS.x0) / 180 * 0.6;
+    const tinggi = lebar * ukuran.h / ukuran.w;
     el.style.backgroundSize = `${lebar}px ${tinggi}px`;
     el.style.backgroundPosition = `${W / 2 - d.u * lebar}px ${W / 2 - d.v * tinggi}px`;
     $("#peta-panah").style.transform = `translate(-50%,-50%) rotate(${-pemain.rotation.y + Math.PI}rad)`;
@@ -51,7 +75,8 @@ export class UI {
       const m = document.getElementById(id);
       if (!m) continue;
       if (!pos) { m.hidden = true; continue; }
-      const q = this.keDenah(pos.x, pos.z);
+      const q = ke(pos.x, pos.z);
+      if (!q) { m.hidden = true; continue; }
       let dx = (q.u - d.u) * lebar, dy = (q.v - d.v) * tinggi;
       const r = W / 2 - 10, l = Math.hypot(dx, dy);
       if (l > r) { dx *= r / l; dy *= r / l; }
