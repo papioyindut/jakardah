@@ -138,6 +138,12 @@ akun.saatKeluar(() => {
 
 // ---------------------------------------------------------------- panel akun: masuk / daftar / lupa password
 const TIKET = "jakardah_tiket";           // kode yang sedang menunggu komentar (tetap ada walau pindah ke app IG)
+// kode-kode sebelumnya yang diminta DARI PERANGKAT INI (warga sering minta kode lagi sebelum bot sempat cek).
+// Kalau salah satunya sudah terverifikasi, itu yang dipakai. Hanya tiket milik perangkat ini yang dihitung:
+// tiket orang lain tidak pernah dipakai, jadi verifikasi warga tidak bisa ditumpangi orang lain.
+const TIKET_LAMA = "jakardah_tiket_lama";
+const bacaJson = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+const hapusTiket = () => { localStorage.removeItem(TIKET); localStorage.removeItem(TIKET_LAMA); };
 let pantau = null;
 function tampil(bagian) {
   for (const b of ["masuk", "minta", "kode", "sandi"]) $(`#akun-${b}`).hidden = b !== bagian;
@@ -151,7 +157,7 @@ function bukaAkun(bagian) {
 $("#akun-tutup").onclick = () => { clearInterval(pantau); $("#panel-akun").hidden = true; $("#awal").hidden = false; };
 $("#ke-daftar").onclick = () => { $("#minta-judul").textContent = "Daftar warga"; $("#minta-kirim").dataset.tujuan = "daftar"; tampil("minta"); };
 $("#ke-lupa").onclick = () => { $("#minta-judul").textContent = "Lupa password"; $("#minta-kirim").dataset.tujuan = "reset"; tampil("minta"); };
-for (const b of document.querySelectorAll(".ke-masuk")) b.onclick = () => { localStorage.removeItem(TIKET); clearInterval(pantau); tampil("masuk"); };
+for (const b of document.querySelectorAll(".ke-masuk")) b.onclick = () => { hapusTiket(); clearInterval(pantau); tampil("masuk"); };
 
 $("#akun-masuk").onsubmit = async e => {
   e.preventDefault();
@@ -167,7 +173,14 @@ $("#akun-minta").onsubmit = async e => {
   try {
     const tujuan = $("#minta-kirim").dataset.tujuan || "daftar";
     const k = await akun.mintaKode($("#minta-user").value, tujuan);
-    localStorage.setItem(TIKET, JSON.stringify({ ...k, username: akun.rapikan($("#minta-user").value), tujuan }));
+    const baru = { ...k, username: akun.rapikan($("#minta-user").value), tujuan };
+    // kode sebelumnya untuk username + tujuan yang sama disimpan, maksimal 5, yang kedaluwarsa dibuang
+    const lama = bacaJson(TIKET);
+    const daftar = [...(bacaJson(TIKET_LAMA) || []), ...(lama ? [lama] : [])]
+      .filter(x => x?.tiket && x.username === baru.username && x.tujuan === tujuan && new Date(x.kadaluarsa) > new Date())
+      .slice(-5);
+    localStorage.setItem(TIKET_LAMA, JSON.stringify(daftar));
+    localStorage.setItem(TIKET, JSON.stringify(baru));
     tampilkanKode();
   } catch (err) {
     galat(err);
@@ -194,15 +207,36 @@ function tampilkanKode() {
   $("#kode-besar").textContent = t.kode;
   $("#kode-user").textContent = "@" + t.username;
   $("#kode-status").textContent = "Menunggu komentarmu… (dicek otomatis)";
+  const lanjutSandi = x => {
+    clearInterval(pantau);
+    localStorage.setItem(TIKET, JSON.stringify(x));   // tiket terverifikasi ini yang dipakai saat membuat password
+    tampil("sandi"); $("#sandi-user").textContent = "@" + x.username;
+  };
   const cek = async () => {
     try {
       const s = await akun.statusKode(t.tiket);
-      if (!s || new Date(s.kadaluarsa) < new Date() || s.dipakai) {
-        clearInterval(pantau); localStorage.removeItem(TIKET);
+      const masihBerlaku = s && new Date(s.kadaluarsa) > new Date() && !s.dipakai;
+      if (masihBerlaku && s.terverifikasi) return lanjutSandi(t);
+      // kode terbaru belum lolos: cek kode-kode sebelumnya dari perangkat ini
+      const sisa = [];
+      for (const x of bacaJson(TIKET_LAMA) || []) {
+        if (x.username !== t.username || x.tujuan !== t.tujuan) continue;
+        const sx = await akun.statusKode(x.tiket).catch(() => null);
+        if (!sx || sx.dipakai || new Date(sx.kadaluarsa) < new Date()) continue;
+        if (sx.terverifikasi) { localStorage.removeItem(TIKET_LAMA); return lanjutSandi(x); }
+        sisa.push(x);
+      }
+      localStorage.setItem(TIKET_LAMA, JSON.stringify(sisa));
+      if (!masihBerlaku) {
+        if (sisa.length) {                 // kode terbaru habis, tapi masih ada kode lain yang menunggu: tampilkan itu
+          localStorage.setItem(TIKET, JSON.stringify(sisa.pop()));
+          localStorage.setItem(TIKET_LAMA, JSON.stringify(sisa));
+          return tampilkanKode();
+        }
+        clearInterval(pantau); hapusTiket();
         galat(new Error("Kode sudah kedaluwarsa atau sudah dipakai. Minta kode baru ya."));
         tampil("masuk"); return;
       }
-      if (s.terverifikasi) { clearInterval(pantau); tampil("sandi"); $("#sandi-user").textContent = "@" + t.username; }
     } catch (err) { $("#kode-status").textContent = "Belum tersambung, mencoba lagi…"; }
   };
   clearInterval(pantau); pantau = setInterval(cek, 10000); cek();
@@ -220,7 +254,7 @@ $("#akun-sandi").onsubmit = async e => {
   const tombol = e.submitter; tombol.disabled = true;
   try {
     const r = await akun.aturPassword(t.tiket, a);
-    localStorage.removeItem(TIKET);
+    hapusTiket();
     const u = await akun.masuk(r.username, a);
     terlogin = true; $("#panel-akun").hidden = true; mulai(u);
   } catch (err) { galat(err); } finally { tombol.disabled = false; }
