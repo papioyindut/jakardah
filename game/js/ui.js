@@ -113,7 +113,12 @@ export class UI {
         b.onclick = () => { this.saatPilihWarga?.(u); $("#panel-cari").hidden = true; input.value = ""; hasil.innerHTML = ""; };
         hasil.appendChild(b);
       }
-      if (!cocok.length) hasil.innerHTML = `<p>Belum ada warga "@${q}". Follow @${IG} dan tunggu rumahmu dibangun!</p>`;
+      if (!cocok.length) {
+        // textContent: teks ketikan tidak pernah dibaca sebagai HTML
+        const p = document.createElement("p");
+        p.textContent = `Belum ada warga "@${q}". Follow @${IG} dan tunggu rumahmu dibangun!`;
+        hasil.appendChild(p);
+      }
     });
   }
 
