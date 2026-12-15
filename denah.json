@@ -167,8 +167,8 @@
    "nama": "Rumah febrioilyaspratama",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2569,
-   "y": 0.3625
+   "x": 0.2573,
+   "y": 0.3622
   },
   {
    "nama": "Rumah rheva_345",
@@ -265,8 +265,8 @@
    "nama": "Rumah ntahsiapaii",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.5208,
-   "y": 0.3292
+   "x": 0.5211,
+   "y": 0.3289
   },
   {
    "nama": "Rumah mariyogasaputra",
@@ -1415,8 +1415,8 @@
    "nama": "Rumah rikky_arjuna",
    "jenis": "rumah",
    "petak": "tanah10",
-   "x": 0.0255,
-   "y": 0.2008
+   "x": 0.0264,
+   "y": 0.2
   },
   {
    "nama": "Rumah g4_dutzz123",
@@ -1429,8 +1429,8 @@
    "nama": "Rumah nad_wa021",
    "jenis": "rumah",
    "petak": "tanah10",
-   "x": 0.2867,
-   "y": 0.23
+   "x": 0.2875,
+   "y": 0.2292
   },
   {
    "nama": "Lapangan Bola Jakardah",
@@ -1728,6 +1728,6 @@
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-13T16:20+07:00",
- "versi": "aa1b377195"
+ "diperbarui": "2026-12-15T22:13+07:00",
+ "versi": "4bd14e0b8c"
 }

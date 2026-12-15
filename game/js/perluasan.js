@@ -292,6 +292,15 @@ export async function muatPerluasan(scene, kota) {
     scene.add(wp); kota.akar.push(wp);
   } catch (e) { console.warn("Waterpark gagal dimuat", e); }
 
+  // Gedung Orkestra Jakardah (Day 17, Jakardah Timur): tapak padat, plaza bisa dijelajahi
+  if (d.orkestra?.file) try {
+    const go = (await loader.loadAsync(`model/${d.orkestra.file}`)).scene;   // koordinat dunia
+    go.name = "GedungOrkestra"; go.updateMatrixWorld(true);
+    pasangPenghalang(go, TANPA_TABRAKAN, kota.nyala);
+    penghalangRinci(go, kota.tabrakan, d.orkestra.lubang || []);
+    scene.add(go); kota.akar.push(go);
+  } catch (e) { console.warn("Gedung Orkestra gagal dimuat", e); }
+
   // rumah warga Jakardah Barat (Day 16): satu rumah per warga, kartu warga + "rumahku" seperti di Pusat
   if (d.rumah_file) try {
     const rb = (await loader.loadAsync(`model/${d.rumah_file}`)).scene;   // koordinat dunia
