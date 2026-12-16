@@ -301,6 +301,15 @@ export async function muatPerluasan(scene, kota) {
     scene.add(go); kota.akar.push(go);
   } catch (e) { console.warn("Gedung Orkestra gagal dimuat", e); }
 
+  // Tempat gym BAIM FIT (Day 18, Jakardah Barat K1, usulan rafa_akmalw): gedung padat, halaman latihan bisa dijelajahi
+  if (d.gym?.file) try {
+    const gy = (await loader.loadAsync(`model/${d.gym.file}`)).scene;   // koordinat dunia
+    gy.name = "GymJakardah"; gy.updateMatrixWorld(true);
+    pasangPenghalang(gy, TANPA_TABRAKAN, kota.nyala);
+    penghalangRinci(gy, kota.tabrakan, d.gym.lubang || []);
+    scene.add(gy); kota.akar.push(gy);
+  } catch (e) { console.warn("Gym BAIM FIT gagal dimuat", e); }
+
   // rumah warga Jakardah Barat (Day 16): satu rumah per warga, kartu warga + "rumahku" seperti di Pusat
   if (d.rumah_file) try {
     const rb = (await loader.loadAsync(`model/${d.rumah_file}`)).scene;   // koordinat dunia
