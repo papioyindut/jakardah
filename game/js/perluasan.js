@@ -310,6 +310,24 @@ export async function muatPerluasan(scene, kota) {
     scene.add(gy); kota.akar.push(gy);
   } catch (e) { console.warn("Gym BAIM FIT gagal dimuat", e); }
 
+  // SMPN 1 Jakardah (Day 19, Jakardah Timur K9, usulan muhammadfairusnizam): gedung padat, halaman bisa dijelajahi
+  if (d.smp?.file) try {
+    const sm = (await loader.loadAsync(`model/${d.smp.file}`)).scene;   // koordinat dunia
+    sm.name = "SMPN1Jakardah"; sm.updateMatrixWorld(true);
+    pasangPenghalang(sm, TANPA_TABRAKAN, kota.nyala);
+    penghalangRinci(sm, kota.tabrakan, d.smp.lubang || []);
+    scene.add(sm); kota.akar.push(sm);
+  } catch (e) { console.warn("SMPN 1 Jakardah gagal dimuat", e); }
+
+  // tujuh apartemen Jakardah Timur (Day 19): satu file untuk semua gedung, padat
+  const fileApt = d.apartemen_timur?.[0]?.file;
+  if (fileApt) try {
+    const ap = (await loader.loadAsync(`model/${fileApt}`)).scene;   // koordinat dunia
+    ap.name = "ApartemenTimur"; ap.updateMatrixWorld(true);
+    pasangPenghalang(ap, kota.tabrakan, kota.nyala);
+    scene.add(ap); kota.akar.push(ap);
+  } catch (e) { console.warn("Apartemen Jakardah Timur gagal dimuat", e); }
+
   // rumah warga Jakardah Barat (Day 16): satu rumah per warga, kartu warga + "rumahku" seperti di Pusat
   if (d.rumah_file) try {
     const rb = (await loader.loadAsync(`model/${d.rumah_file}`)).scene;   // koordinat dunia

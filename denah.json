@@ -167,8 +167,8 @@
    "nama": "Rumah febrioilyaspratama",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2574,
-   "y": 0.362
+   "x": 0.2575,
+   "y": 0.3619
   },
   {
    "nama": "Rumah rheva_345",
@@ -323,7 +323,7 @@
    "petak": "tanah2",
    "x": 0.4727,
    "y": 0.4609,
-   "unit": 15,
+   "unit": 30,
    "kapasitas": 30,
    "penghuni": [
     "ederwess5679",
@@ -340,7 +340,22 @@
     "arastiaquarium_2020",
     "secretnumbre.01",
     "rsdctr_",
-    "zakariayahyaluthfi"
+    "zakariayahyaluthfi",
+    "sfnrskxx_",
+    "zahira_1243",
+    "putri_hndyni0",
+    "regid2104_",
+    "danang_zrb",
+    "_its.me.jihano",
+    "luthzzz8888",
+    "nufflaa",
+    "kpn_yh150",
+    "zidan_abcd_1233",
+    "capabbels",
+    "cookiebluefire",
+    "gheasayangmieayam",
+    "amiramart14",
+    "aynii_mupp_"
    ]
   },
   {
@@ -1728,6 +1743,6 @@
  ],
  "lebar": 1600,
  "tinggi": 2133,
- "diperbarui": "2026-12-16T07:25+07:00",
- "versi": "9f082f0c57"
+ "diperbarui": "2026-12-19T11:27+07:00",
+ "versi": "c6a89ca069"
 }
