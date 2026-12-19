@@ -1,4 +1,4 @@
-// HUD khas Jakardah: jam WIB, Kas Daerah, peta mini dari denah, kartu warga, cari warga.
+// HUD khas Jakardah: jam WIB, peta mini dari denah, kartu warga, cari warga.
 import { DENAH_PNG, RENCANA_JPG, RENCANA_BATAS, UKURAN_PETAK, IG } from "./konfig.js";
 
 const $ = s => document.querySelector(s);
@@ -11,7 +11,6 @@ const IKON_FASE = { pagi: "🌤", siang: "☀️", sore: "🌇", malam: "🌙" }
 export class UI {
   constructor({ data, kota }) {
     this.data = data; this.kota = kota;
-    $("#kas").textContent = receh(data.kas.saldo || 0);
     $("#jumlah-warga").textContent = Object.keys(data.warga).length;
     $("#peta-gambar").style.backgroundImage = `url(${DENAH_PNG})`;
     this.ukuranDenah = { w: 1600, h: 2133 };
