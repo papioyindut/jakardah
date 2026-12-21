@@ -319,6 +319,14 @@ export async function muatPerluasan(scene, kota) {
     scene.add(sm); kota.akar.push(sm);
   } catch (e) { console.warn("SMPN 1 Jakardah gagal dimuat", e); }
 
+  if (d.sma?.file) try {   // SMAN 1 Jakardah (Day 20, Jakardah Timur)
+    const sa = (await loader.loadAsync(`model/${d.sma.file}`)).scene;   // koordinat dunia
+    sa.name = "SMAN1Jakardah"; sa.updateMatrixWorld(true);
+    pasangPenghalang(sa, TANPA_TABRAKAN, kota.nyala);
+    penghalangRinci(sa, kota.tabrakan, d.sma.lubang || []);
+    scene.add(sa); kota.akar.push(sa);
+  } catch (e) { console.warn("SMAN 1 Jakardah gagal dimuat", e); }
+
   // tujuh apartemen Jakardah Timur (Day 19): satu file untuk semua gedung, padat
   const fileApt = d.apartemen_timur?.[0]?.file;
   if (fileApt) try {
