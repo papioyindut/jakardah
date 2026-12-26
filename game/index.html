@@ -120,6 +120,7 @@
   <nav class="dok">
     <button id="tombol-rumahku" hidden>🏠<span>Rumahku</span></button>
     <button id="tombol-cari">🔎<span>Cari Warga</span></button>
+    <button id="tombol-chat">💬<span>Chat</span><i id="chat-baru" hidden>0</i></button>
     <button id="tombol-tata" class="sorot" hidden>🎨 Tata Rumah</button>
     <button id="tombol-masuk-rumah" class="sorot" hidden>🚪 Masuk Rumah</button>
     <button id="tombol-wali" hidden>📣<span>Wali Kota</span></button>
@@ -187,6 +188,13 @@
 </section>
 
 <div id="pesan" hidden></div>
+<section id="chat" hidden aria-label="Chat warga">
+  <header><b>💬 Chat Warga</b><button id="chat-tutup" class="tutup" aria-label="Tutup">✕</button></header>
+  <p class="aturan">Ngobrol yang sopan: tanpa kata kasar, SARA, ejekan, tautan, atau nomor telepon. Melanggar 5 kali, chat dikunci 1 hari.</p>
+  <ol id="chat-daftar"></ol>
+  <p id="chat-info" hidden></p>
+  <form id="chat-form" autocomplete="off"><input id="chat-isi" type="text" maxlength="120" enterkeyhint="send"><button type="submit" class="utama">Kirim</button></form>
+</section>
 <div id="pengumuman" class="pengumuman" hidden><b>📣 Pengumuman Wali Kota</b><span id="pengumuman-teks"></span><button id="pengumuman-tutup" aria-label="Tutup">✕</button></div>
 <noscript>Game Jakardah butuh JavaScript.</noscript>
 <script type="module" src="js/main.js"></script>

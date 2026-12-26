@@ -6,6 +6,7 @@ import { muatDataKota, muatRumah, dengarRumah } from "./data.js";
 import { Waktu } from "./waktu.js";
 import { muatWarnaWarga, buatAvatar, animasiJalan } from "./avatar.js";
 import { Teman } from "./teman.js";
+import { Chat } from "./chat.js";
 import { Kendali } from "./kendali.js";
 import { UI, receh } from "./ui.js";
 import * as akun from "./akun.js";
@@ -69,6 +70,8 @@ const objekDari = u => (data.warga[u]?.objek || u).toLowerCase();
 const rumahDari = u => kota.rumah[objekDari(u)] || kota.rumah[u];
 // pemain lain yang sedang online (avatar + nama), Pak Parjo tetap model Parjo
 const teman = new Teman(scene, u => (u === "virtualworld.id" ? u : objekDari(u)));
+// chat dalam game: gelembung muncul di atas avatar pengirim
+const chat = new Chat(u => (u === saya ? pemain : teman.lain.get(u)?.av) || null);
 teman.saatJumlah = n => {
   $("#jumlah-online").textContent = n;
   $("#chip-online").hidden = n < 1;
@@ -286,6 +289,7 @@ async function mulai(username) {
   scene.add(pemain);
   kendali.pasangPemain(pemain);
   teman.mulai(saya, terlogin);
+  chat.mulai(saya, terlogin);
   $("#nama-saya").textContent = saya ? "@" + saya : "Tamu";
   $("#tombol-rumahku").hidden = !saya;
   ui.pesan(saya ? `Selamat datang di rumah, @${saya}!` : "Selamat datang di Jakardah! Jalan-jalan yuk.");
@@ -876,6 +880,7 @@ renderer.setAnimationLoop(() => {
     animasiJalan(pemain, dt, 0);
   } else laju = kendali.perbarui(dt);
   teman.perbarui(dt, pemain, laju);
+  chat.perbarui();
   waktu.ikuti(pemain.position);
   for (const av of pejalan) animasiJalan(av, dt, 1);
   // rumah terdekat -> kartu warga & tombol tata

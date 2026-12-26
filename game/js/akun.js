@@ -19,7 +19,7 @@ export const emailWarga = u => `${u}@warga.jakardah.invalid`;
 export const rapikan = u => String(u || "").trim().replace(/^@+/, "").toLowerCase();
 
 // pesan galat dari database -> kalimat untuk warga
-function pesan(e) {
+export function pesan(e) {
   const m = String(e?.message || e || "");
   const peta = {
     "belum terdaftar sebagai warga": "Username ini belum jadi warga Jakardah.",

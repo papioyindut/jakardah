@@ -3,13 +3,21 @@ import { SUPABASE_URL, SUPABASE_KEY } from "./konfig.js";
 import { klien } from "./akun.js";
 
 const H = { apikey: SUPABASE_KEY };
-const CACHE = "jakardah_cache_v2";
+const CACHE = "jakardah_cache_v3";   // v3: warga > 1000 (paging)
 const UMUR_CACHE = 10 * 60 * 1000;    // 10 menit
 
+// Supabase membatasi 1000 baris per permintaan (warga sudah > 1000 sejak 2026-12-26): ambil per halaman.
+const HALAMAN = 1000;
 async function ambil(tabel, query) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${tabel}?${query}`, { headers: H });
-  if (!r.ok) throw new Error(`${tabel}: ${r.status}`);
-  return r.json();
+  const semua = [];
+  for (let dari = 0; ; dari += HALAMAN) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${tabel}?${query}`,
+      { headers: { ...H, "Range-Unit": "items", Range: `${dari}-${dari + HALAMAN - 1}` } });
+    if (!r.ok) throw new Error(`${tabel}: ${r.status}`);
+    const baris = await r.json();
+    semua.push(...baris);
+    if (baris.length < HALAMAN) return semua;
+  }
 }
 
 // Tata rumah selalu diambil segar (tidak di-cache), lalu diperbarui langsung lewat Supabase Realtime.
@@ -40,7 +48,7 @@ export async function muatDataKota(segar = false) {
   } catch { /* cache rusak: ambil ulang */ }
   try {
     const [warga, kas, petak] = await Promise.all([
-      ambil("warga", "select=username,nama,peran,lokasi,hunian,objek,tanggal,video"),
+      ambil("warga", "select=username,nama,peran,lokasi,hunian,objek,tanggal,video&order=username"),
       ambil("kas", "select=saldo,diperbarui"),
       ambil("petak", "select=nama,x,y,w,h"),
     ]);
