@@ -336,6 +336,21 @@ export async function muatPerluasan(scene, kota) {
     scene.add(ap); kota.akar.push(ap);
   } catch (e) { console.warn("Apartemen Jakardah Timur gagal dimuat", e); }
 
+  // 2026-12-26: apartemen Jakardah Selatan (follower baru) + fasilitas umum & pemerintah, satu file per kelompok, padat
+  for (const [daftar, nama] of [[d.apartemen_selatan, "ApartemenSelatan"], [d.fasilitas, "FasilitasUmum"]]) {
+    const file = daftar?.[0]?.file;
+    if (!file) continue;
+    try {
+      const g = (await loader.loadAsync(`model/${file}`)).scene;   // koordinat dunia
+      g.name = nama; g.updateMatrixWorld(true);
+      if (nama === "FasilitasUmum") {            // tabrakan rinci: halaman, taman, dan pulau pompa bisa dijelajahi
+        pasangPenghalang(g, TANPA_TABRAKAN, kota.nyala);
+        penghalangRinci(g, kota.tabrakan);
+      } else pasangPenghalang(g, kota.tabrakan, kota.nyala);
+      scene.add(g); kota.akar.push(g);
+    } catch (e) { console.warn(nama + " gagal dimuat", e); }
+  }
+
   // rumah warga Jakardah Barat (Day 16): satu rumah per warga, kartu warga + "rumahku" seperti di Pusat
   if (d.rumah_file) try {
     const rb = (await loader.loadAsync(`model/${d.rumah_file}`)).scene;   // koordinat dunia

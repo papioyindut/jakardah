@@ -12,6 +12,7 @@
     --sekolah: #d9822b; --toko: #d63c3c; --polisi: #2f5fb3; --tani: #6b8e23; --walikota: #8e44ad;
     --energi: #1a9bb0; --ibadah: #b8860b; --alam: #3c8d5a; --olahraga: #e05a9c; --rumah: #ffffff;
     --bandara: #3b82c4; --stasiun: #d64545; --hunian: #c0602a;
+    --pemerintah: #1d2a6b; --darurat: #e8461e; --kesehatan: #18a058; --pustaka: #7a4a2a; --pasar: #c7a21a; --rekreasi: #14a3c7;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1b1a17; --kartu: #24221e; --teks: #ece8df; --redup: #a39e92; --garis: #38352e; }
@@ -58,6 +59,10 @@
   .kuadran { position: absolute; transform: translate(5px, calc(-100% - 5px)) scale(var(--inv, 1)); transform-origin: 0 100%; pointer-events: none;
              background: rgba(255,255,255,.85); color: #23211c; border-radius: 5px; padding: 2px 7px; box-shadow: 0 1px 2px rgba(0,0,0,.25);
              font: 600 11px/1.25 system-ui, -apple-system, sans-serif; white-space: nowrap; z-index: 1; }
+  .jauh .kuadran, .jauh .pin.r:not(.cocok):not(.aktif) { display: none; }
+  .kota-nama { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); pointer-events: none; z-index: 2;
+               font: 900 15px/1 system-ui, sans-serif; letter-spacing: .08em; color: #fff; text-transform: uppercase; white-space: nowrap;
+               text-shadow: 0 0 3px #1d2a6b, 0 0 6px #1d2a6b, 0 2px 4px rgba(0,0,0,.5); }
   .kuadran b { display: block; font-weight: 800; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; color: #5b574d; }
               background: var(--aksen); color: #fff; border: 2px solid var(--emas); border-radius: 8px; padding: 3px 8px;
               box-shadow: 0 2px 6px rgba(0,0,0,.35); white-space: nowrap; font: 800 13px/1.2 system-ui, sans-serif; }
@@ -181,7 +186,7 @@
       <button role="tab" aria-selected="true" data-tab="warga">Warga</button>
       <button role="tab" aria-selected="false" data-tab="fasilitas">Fasilitas</button>
       <button role="tab" aria-selected="false" data-tab="kota">Kota</button>
-      <button role="tab" aria-selected="false" data-tab="rencana">Rencana</button>
+      <button role="tab" aria-selected="false" data-tab="rencana">Peta kuadran</button>
       <button role="tab" aria-selected="false" data-tab="drama">Drama</button>
     </div>
     <div class="isi">
@@ -206,11 +211,11 @@
         <ul id="daftar-kuadran"></ul>
       </div>
       <div data-isi="rencana" hidden>
-        <h2 id="r-judul">Rencana perluasan Jakardah</h2>
-        <p class="kosong" style="margin-top:0">Jakardah tumbuh mengikuti bentuk Jakarta. Kota-kota baru di sekitar Jakardah Pusat masih lahan alami
-          (rumput, pohon, danau, sungai), sudah tersambung jalan raya lengkap dengan marka, tiang listrik, dan jembatan.
-          Bangunan pertamanya: <b>Jakardah Mall</b> di Jakardah Barat (kuadran 11, 12, 15, 16). Sisanya dibangun dari usulan di komentar.
-          Tiap kota punya nomor kuadran sendiri. Jelajahi langsung di <a href="game/">game</a>.</p>
+        <h2 id="r-judul">Peta kota Jakardah</h2>
+        <p class="kosong" style="margin-top:0">Jakardah tumbuh mengikuti bentuk Jakarta: Jakardah Pusat dikelilingi Pesisir Utara, Jakardah Barat,
+          Jakardah Timur, Jakardah Selatan, dan Kepulauan Kecil, tersambung jalan raya, jembatan, dan tiang listrik.
+          Sekarang sudah ada Jakardah Mall, Waterpark, sekolah, apartemen warga, Balai Kota, rumah sakit, pemadam kebakaran, dan fasilitas umum lain.
+          Semuanya tampil di peta utama. Peta di bawah menunjukkan nomor kuadran tiap kota. Jelajahi langsung di <a href="game/">game</a>.</p>
         <div class="kota-baru" id="rencana-kota"></div>
         <img src="rencana.jpg" alt="Peta rencana perluasan Jakardah dengan kota dan nomor kuadran" loading="lazy">
       </div>
@@ -227,18 +232,29 @@
 <script>
 const WARNA = { sekolah: "--sekolah", toko: "--toko", polisi: "--polisi", tani: "--tani", walikota: "--walikota",
                 energi: "--energi", ibadah: "--ibadah", alam: "--alam", olahraga: "--olahraga", rumah: "--redup",
-                rusun: "--hunian", apartemen: "--hunian", unit: "--hunian", bandara: "--bandara", stasiun: "--stasiun", alunalun: "--bandara", hotel: "--toko", bioskop: "--toko", kafe: "--toko" };
+                rusun: "--hunian", apartemen: "--hunian", unit: "--hunian", bandara: "--bandara", stasiun: "--stasiun", alunalun: "--bandara", hotel: "--toko", bioskop: "--toko", kafe: "--toko",
+                pemerintah: "--pemerintah", darurat: "--darurat", kesehatan: "--kesehatan", perpustakaan: "--pustaka", pasar: "--pasar",
+                taman: "--alam", spbu: "--energi", mall: "--toko", rekreasi: "--rekreasi", seni: "--walikota",
+                sains: "--walikota", utilitas: "--energi", bengkel: "--polisi", pangan: "--sekolah" };
 const JENIS = { sekolah: "Sekolah", toko: "Toko", polisi: "Keamanan", tani: "Pertanian", walikota: "Wali Kota",
                 energi: "Energi", ibadah: "Kerukunan", alam: "Alam", olahraga: "Olahraga", rumah: "Rumah warga",
-                rusun: "Rumah Susun", apartemen: "Apartemen", unit: "Unit hunian warga", bandara: "Bandara", stasiun: "Stasiun & Terminal", alunalun: "Alun-alun", hotel: "Hotel", bioskop: "Bioskop", kafe: "Kafe" };
+                rusun: "Rumah Susun", apartemen: "Apartemen", unit: "Unit hunian warga", bandara: "Bandara", stasiun: "Stasiun & Terminal", alunalun: "Alun-alun", hotel: "Hotel", bioskop: "Bioskop", kafe: "Kafe",
+                pemerintah: "Pemerintahan", darurat: "Pemadam Kebakaran", kesehatan: "Kesehatan", perpustakaan: "Perpustakaan", pasar: "Pasar",
+                taman: "Taman", spbu: "SPBU", mall: "Mall", rekreasi: "Rekreasi", seni: "Seni & Budaya",
+                sains: "Sains", utilitas: "Utilitas kota", bengkel: "Bengkel", pangan: "Olahan pangan" };
 const warna = j => `var(${WARNA[j] || "--alam"})`;
 // Nama kuadran: Kuadran N = petak tanahN. Ganti di sini kalau tema kuadran berubah.
 const KUADRAN = { tanah1: "Pusat Kota", tanah2: "Permukiman", tanah3: "Sawah & Ternak",
                   tanah4: "Lingkar Kerukunan", tanah5: "Tengah Kota", tanah6: "Permukiman Timur",
                   tanah7: "Bandara & Hunian", tanah8: "Stasiun & Permukiman Selatan", tanah9: "Permukiman Tenggara",
                   tanah10: "Danau & Hotel", tanah11: "Olahraga & Hiburan", tanah12: "Alun-alun Jakardah" };
-const namaPetak = p => p.replace(/^tanah/, "Kuadran ");
-const noPetak = p => parseInt(p.replace(/\D/g, "")) || 0;
+// Sejak 2026-12-26 denah = seluruh kota. Petak Pusat "tanahN"; kota baru "baratN", "timurN", "selatanN", "utaraN", "pulauN".
+const PETAK_INFO = {};
+const URUT_KOTA = ["Jakardah Pusat", "Pesisir Utara", "Jakardah Barat", "Jakardah Timur", "Jakardah Selatan", "Kepulauan Kecil"];
+const namaPetak = p => { const i = PETAK_INFO[p];
+  if (!i) return p.replace(/^tanah/, "Kuadran ");
+  return i.kota === "Kepulauan Kecil" ? `Pulau ${i.kuadran}` : `Kuadran ${i.kuadran} ${i.kota === "Jakardah Pusat" ? "Pusat" : i.kota}`; };
+const noPetak = p => { const i = PETAK_INFO[p]; return i ? URUT_KOTA.indexOf(i.kota) * 100 + i.kuadran : parseInt(p.replace(/\D/g, "")) || 0; };
 const TILE_M = 60;   // satu petak tanah = 60 m
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const $ = id => document.getElementById(id);
@@ -254,11 +270,12 @@ function bukaTab(nama) {
 
 // ---------- Pan / zoom ----------
 const layar = $("layar"), dunia = $("dunia");
-let W = 1600, H = 2133, s = 1, tx = 0, ty = 0, sMin = .2, sMax = 3, disentuh = false;
+let W = 1600, H = 2133, s = 1, tx = 0, ty = 0, sMin = .2, sMax = 3, disentuh = false, BATAS = null;
 function terapkan(animasi) {
   dunia.classList.toggle("terbang", !!animasi);
   dunia.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
   dunia.style.setProperty("--inv", 1 / s);
+  dunia.classList.toggle("jauh", s < .42);
 }
 function batasi() {
   const lw = layar.clientWidth, lh = layar.clientHeight, dw = W * s, dh = H * s, m = 80;
@@ -322,9 +339,9 @@ setTimeout(() => $("petunjuk").style.opacity = 0, 5000);
 const pinDari = new Map(), liDari = new Map(), bySlug = new Map();
 let fas = [], rumah = [], semua = [], aktif = null;
 
-function jarakM(a, b) {   // meters, from normalized coordinates (3 tiles wide, 4 tiles tall)
-  const kolom = W / (W / 3), baris = Math.round(H / (W / 3));
-  return Math.hypot((a.x - b.x) * kolom * TILE_M, (a.y - b.y) * baris * TILE_M);
+function jarakM(a, b) {   // meter, dari koordinat 0..1 dan batas peta (denah.json "batas")
+  if (BATAS) return Math.hypot((a.x - b.x) * (BATAS.x1 - BATAS.x0), (a.y - b.y) * (BATAS.y1 - BATAS.y0));
+  return Math.hypot((a.x - b.x) * 3 * TILE_M, (a.y - b.y) * Math.round(H / (W / 3)) * TILE_M);
 }
 
 function isiKartuDrama(b) {
@@ -401,9 +418,12 @@ function pilihDariDaftar(b) {
 }
 
 fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
-  W = d.lebar || W; H = d.tinggi || H;
+  W = d.lebar || W; H = d.tinggi || H; BATAS = d.batas || null;
+  (d.petak || []).forEach(p => PETAK_INFO[p.nama] = p);
   dunia.style.width = W + "px"; dunia.style.height = H + "px";
-  $("gambar").src = "denah.png?v=" + encodeURIComponent(d.versi || d.diperbarui || Date.now());
+  $("gambar").src = (d.gambar || "denah.png") + "?v=" + encodeURIComponent(d.versi || d.diperbarui || Date.now());
+  (d.kota || []).forEach(k => { const el = document.createElement("div"); el.className = "kota-nama";
+    el.style.left = k.x * 100 + "%"; el.style.top = k.y * 100 + "%"; el.textContent = k.nama; dunia.appendChild(el); });
   pas();
   if (d.diperbarui) $("update").textContent = "update " +
     new Date(d.diperbarui).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
@@ -423,14 +443,17 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   $("n-fas").textContent = $("s-fas").textContent = fas.length;
   const petak = d.petak || [];
   $("s-kuadran").textContent = petak.length;
-  $("s-luas").textContent = (petak.length * TILE_M * TILE_M / 10000).toLocaleString("id-ID") + " ha";
+  const darat = petak.filter(p => (p.kota || "") !== "Kepulauan Kecil").length;
+  $("s-luas").textContent = (darat * TILE_M * TILE_M / 10000).toLocaleString("id-ID") + " ha";
 
   // Pins and quadrant labels
   petak.forEach(pt => {
     const l = document.createElement("div"); l.className = "kuadran";
     l.style.left = (pt.x - pt.w / 2) * 100 + "%"; l.style.top = (pt.y + pt.h / 2) * 100 + "%";
     l.innerHTML = "<b></b><span></span>";
-    l.children[0].textContent = namaPetak(pt.nama); l.children[1].textContent = KUADRAN[pt.nama] || "";
+    const info = PETAK_INFO[pt.nama];
+    l.children[0].textContent = info && info.kota !== "Jakardah Pusat" ? (info.kota === "Kepulauan Kecil" ? "Pulau " + info.kuadran : "Kuadran " + info.kuadran) : namaPetak(pt.nama);
+    l.children[1].textContent = KUADRAN[pt.nama] || (info ? info.kota : "");
     dunia.appendChild(l);
   });
   const tambahPin = (b, kelas, isi) => {
@@ -461,11 +484,15 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
 
   // Quadrant list (Kota tab)
   const ulK = $("daftar-kuadran");
+  let kotaSebelum = null;
   [...petak].sort((a, b) => noPetak(a.nama) - noPetak(b.nama)).forEach(pt => {
     const nR = rumah.filter(b => b.petak === pt.nama).length, nF = fas.filter(b => b.petak === pt.nama).length;
+    if (pt.kota && pt.kota !== "Jakardah Pusat" && !nR && !nF) return;      // kuadran kota baru yang masih lahan alami
+    if (pt.kota && pt.kota !== kotaSebelum) { kotaSebelum = pt.kota;
+      const h = document.createElement("div"); h.className = "grup"; h.textContent = pt.kota; ulK.appendChild(h); }
     const li = document.createElement("li"); li.className = "item";
     li.innerHTML = '<span></span><span class="petak"></span>';
-    li.children[0].textContent = `${namaPetak(pt.nama)} · ${KUADRAN[pt.nama] || ""}`;
+    li.children[0].textContent = KUADRAN[pt.nama] ? `${namaPetak(pt.nama)} · ${KUADRAN[pt.nama]}` : namaPetak(pt.nama);
     li.children[1].textContent = `${nR} rumah · ${nF} fasilitas`;
     li.addEventListener("click", () => { lepasPilihan(); terbangKe(pt.x, pt.y, Math.min(layar.clientWidth / (pt.w * W), layar.clientHeight / (pt.h * H)) * .95);
       if (window.innerWidth < 900) layar.scrollIntoView({ behavior: "smooth" }); });
@@ -481,7 +508,7 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
     document.querySelectorAll(".pin.cocok").forEach(p => p.classList.remove("cocok"));
     if (q) cocok.forEach(b => (pinDari.get(b) || pinDari.get(b.gedung))?.classList.add("cocok"));
     if (!cocok.length) {
-      wadah.innerHTML = '<p class="kosong">Belum ada rumah dengan nama itu. Sudah follow @virtualworld.id? Warga baru dibuatkan rumah di video berikutnya.</p>';
+      wadah.innerHTML = '<p class="kosong">Belum ada rumah dengan nama itu. Sudah follow @virtualworld.id? Warga baru dibuatkan hunian di update berikutnya.</p>';
       return;
     }
     if (q && cocok.length === 1 && aktif !== cocok[0]) pilih(cocok[0], true);

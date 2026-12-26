@@ -13,7 +13,7 @@ export class UI {
     this.data = data; this.kota = kota;
     $("#jumlah-warga").textContent = Object.keys(data.warga).length;
     $("#peta-gambar").style.backgroundImage = `url(${DENAH_PNG})`;
-    this.ukuranDenah = { w: 1600, h: 2133 };
+    this.ukuranDenah = { w: 4500, h: 4080 };
     const img = new Image();
     img.onload = () => { this.ukuranDenah = { w: img.naturalWidth, h: img.naturalHeight }; };
     img.src = DENAH_PNG;
@@ -51,21 +51,18 @@ export class UI {
 
   peta(pemain, arahKamera, penanda) {
     const el = $("#peta-gambar"), box = $("#peta");
-    // Jakardah Pusat: x -90..90, z -150..90 (petak tanah1..12)
+    // 2026-12-26: satu peta seluruh kota (denah.jpg, batas RENCANA_BATAS); di Pusat lebih diperbesar
     const { x, z } = pemain.position;
     const pusat = x > -90 && x < 90 && z > -150 && z < 90;
-    const mode = pusat ? "denah" : "rencana";
-    if (mode !== this.petaAktif) {
-      this.petaAktif = mode;
-      el.style.backgroundImage = `url(${pusat ? DENAH_PNG : RENCANA_JPG})`;
-    }
-    const ke = pusat ? (a, b) => this.keDenah(a, b) : (a, b) => this.keRencana(a, b);
-    const ukuran = pusat ? this.ukuranDenah : this.ukuranRencana;
+    if (this.petaAktif !== "kota") { this.petaAktif = "kota"; el.style.backgroundImage = `url(${DENAH_PNG})`; }
+    const ke = (a, b) => this.keRencana(a, b);
+    const ukuran = this.ukuranDenah;
+    const lebarM = RENCANA_BATAS.x1 - RENCANA_BATAS.x0;
     const d = ke(x, z);
     if (!d) return;
     const W = box.clientWidth;
     // skala meter sama dengan denah Pusat (W*2.2 px per 180 m), sedikit diperkecil di kota baru
-    const lebar = pusat ? W * 2.2 : W * 2.2 * (RENCANA_BATAS.x1 - RENCANA_BATAS.x0) / 180 * 0.6;
+    const lebar = W * 2.2 * lebarM / 180 * (pusat ? 1 : 0.6);   // Pusat: skala meter sama dengan denah lama
     const tinggi = lebar * ukuran.h / ukuran.w;
     el.style.backgroundSize = `${lebar}px ${tinggi}px`;
     el.style.backgroundPosition = `${W / 2 - d.u * lebar}px ${W / 2 - d.v * tinggi}px`;

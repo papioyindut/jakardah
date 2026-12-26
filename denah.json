@@ -1,88 +1,769 @@
 {
  "petak": [
   {
-   "nama": "tanah1",
-   "x": 0.16666666666666666,
-   "y": 0.375,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah2",
-   "x": 0.5,
-   "y": 0.375,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah3",
-   "x": 0.8333333333333334,
-   "y": 0.375,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah4",
-   "x": 0.16666666666666666,
-   "y": 0.625,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah5",
-   "x": 0.5,
-   "y": 0.625,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah6",
-   "x": 0.8333333333333334,
-   "y": 0.625,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah7",
-   "x": 0.16666666666666666,
-   "y": 0.875,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah8",
-   "x": 0.5,
-   "y": 0.875,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
-   "nama": "tanah9",
-   "x": 0.8333333333333334,
-   "y": 0.875,
-   "w": 0.3333333333333333,
-   "h": 0.25
-  },
-  {
    "nama": "tanah10",
-   "x": 0.16666666666666666,
-   "y": 0.125,
-   "w": 0.3333333333333333,
-   "h": 0.25
+   "x": 0.4,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 10
   },
   {
    "nama": "tanah11",
-   "x": 0.5,
-   "y": 0.125,
-   "w": 0.3333333333333333,
-   "h": 0.25
+   "x": 0.48,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 11
   },
   {
    "nama": "tanah12",
-   "x": 0.8333333333333334,
-   "y": 0.125,
-   "w": 0.3333333333333333,
-   "h": 0.25
+   "x": 0.56,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 12
+  },
+  {
+   "nama": "tanah1",
+   "x": 0.4,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 1
+  },
+  {
+   "nama": "tanah2",
+   "x": 0.48,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 2
+  },
+  {
+   "nama": "tanah3",
+   "x": 0.56,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 3
+  },
+  {
+   "nama": "tanah4",
+   "x": 0.4,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 4
+  },
+  {
+   "nama": "tanah5",
+   "x": 0.48,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 5
+  },
+  {
+   "nama": "tanah6",
+   "x": 0.56,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 6
+  },
+  {
+   "nama": "tanah7",
+   "x": 0.4,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 7
+  },
+  {
+   "nama": "tanah8",
+   "x": 0.48,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 8
+  },
+  {
+   "nama": "tanah9",
+   "x": 0.56,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Pusat",
+   "kuadran": 9
+  },
+  {
+   "nama": "barat1",
+   "x": 0.08,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 1
+  },
+  {
+   "nama": "barat2",
+   "x": 0.16,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 2
+  },
+  {
+   "nama": "barat3",
+   "x": 0.24,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 3
+  },
+  {
+   "nama": "barat4",
+   "x": 0.32,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 4
+  },
+  {
+   "nama": "barat5",
+   "x": 0.08,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 5
+  },
+  {
+   "nama": "barat6",
+   "x": 0.16,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 6
+  },
+  {
+   "nama": "barat7",
+   "x": 0.24,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 7
+  },
+  {
+   "nama": "barat8",
+   "x": 0.32,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 8
+  },
+  {
+   "nama": "barat9",
+   "x": 0.08,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 9
+  },
+  {
+   "nama": "barat10",
+   "x": 0.16,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 10
+  },
+  {
+   "nama": "barat11",
+   "x": 0.24,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 11
+  },
+  {
+   "nama": "barat12",
+   "x": 0.32,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 12
+  },
+  {
+   "nama": "barat13",
+   "x": 0.08,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 13
+  },
+  {
+   "nama": "barat14",
+   "x": 0.16,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 14
+  },
+  {
+   "nama": "barat15",
+   "x": 0.24,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 15
+  },
+  {
+   "nama": "barat16",
+   "x": 0.32,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 16
+  },
+  {
+   "nama": "barat17",
+   "x": 0.16,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 17
+  },
+  {
+   "nama": "barat18",
+   "x": 0.24,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Barat",
+   "kuadran": 18
+  },
+  {
+   "nama": "selatan1",
+   "x": 0.32,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 1
+  },
+  {
+   "nama": "selatan2",
+   "x": 0.4,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 2
+  },
+  {
+   "nama": "selatan3",
+   "x": 0.48,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 3
+  },
+  {
+   "nama": "selatan4",
+   "x": 0.56,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 4
+  },
+  {
+   "nama": "selatan5",
+   "x": 0.24,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 5
+  },
+  {
+   "nama": "selatan6",
+   "x": 0.32,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 6
+  },
+  {
+   "nama": "selatan7",
+   "x": 0.4,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 7
+  },
+  {
+   "nama": "selatan8",
+   "x": 0.48,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 8
+  },
+  {
+   "nama": "selatan9",
+   "x": 0.56,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 9
+  },
+  {
+   "nama": "selatan10",
+   "x": 0.32,
+   "y": 0.92647,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 10
+  },
+  {
+   "nama": "selatan11",
+   "x": 0.4,
+   "y": 0.92647,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 11
+  },
+  {
+   "nama": "selatan12",
+   "x": 0.48,
+   "y": 0.92647,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 12
+  },
+  {
+   "nama": "selatan13",
+   "x": 0.56,
+   "y": 0.92647,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Selatan",
+   "kuadran": 13
+  },
+  {
+   "nama": "timur1",
+   "x": 0.64,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 1
+  },
+  {
+   "nama": "timur2",
+   "x": 0.72,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 2
+  },
+  {
+   "nama": "timur3",
+   "x": 0.8,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 3
+  },
+  {
+   "nama": "timur4",
+   "x": 0.88,
+   "y": 0.39706,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 4
+  },
+  {
+   "nama": "timur5",
+   "x": 0.64,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 5
+  },
+  {
+   "nama": "timur6",
+   "x": 0.72,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 6
+  },
+  {
+   "nama": "timur7",
+   "x": 0.8,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 7
+  },
+  {
+   "nama": "timur8",
+   "x": 0.88,
+   "y": 0.48529,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 8
+  },
+  {
+   "nama": "timur9",
+   "x": 0.64,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 9
+  },
+  {
+   "nama": "timur10",
+   "x": 0.72,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 10
+  },
+  {
+   "nama": "timur11",
+   "x": 0.8,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 11
+  },
+  {
+   "nama": "timur12",
+   "x": 0.88,
+   "y": 0.57353,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 12
+  },
+  {
+   "nama": "timur13",
+   "x": 0.64,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 13
+  },
+  {
+   "nama": "timur14",
+   "x": 0.72,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 14
+  },
+  {
+   "nama": "timur15",
+   "x": 0.8,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 15
+  },
+  {
+   "nama": "timur16",
+   "x": 0.88,
+   "y": 0.66176,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 16
+  },
+  {
+   "nama": "timur17",
+   "x": 0.64,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 17
+  },
+  {
+   "nama": "timur18",
+   "x": 0.72,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 18
+  },
+  {
+   "nama": "timur19",
+   "x": 0.8,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 19
+  },
+  {
+   "nama": "timur20",
+   "x": 0.88,
+   "y": 0.75,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 20
+  },
+  {
+   "nama": "timur21",
+   "x": 0.64,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 21
+  },
+  {
+   "nama": "timur22",
+   "x": 0.72,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 22
+  },
+  {
+   "nama": "timur23",
+   "x": 0.8,
+   "y": 0.83824,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Jakardah Timur",
+   "kuadran": 23
+  },
+  {
+   "nama": "utara1",
+   "x": 0.24,
+   "y": 0.22059,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 1
+  },
+  {
+   "nama": "utara2",
+   "x": 0.32,
+   "y": 0.22059,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 2
+  },
+  {
+   "nama": "utara3",
+   "x": 0.56,
+   "y": 0.22059,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 3
+  },
+  {
+   "nama": "utara4",
+   "x": 0.64,
+   "y": 0.22059,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 4
+  },
+  {
+   "nama": "utara5",
+   "x": 0.8,
+   "y": 0.22059,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 5
+  },
+  {
+   "nama": "utara6",
+   "x": 0.16,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 6
+  },
+  {
+   "nama": "utara7",
+   "x": 0.24,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 7
+  },
+  {
+   "nama": "utara8",
+   "x": 0.32,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 8
+  },
+  {
+   "nama": "utara9",
+   "x": 0.4,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 9
+  },
+  {
+   "nama": "utara10",
+   "x": 0.48,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 10
+  },
+  {
+   "nama": "utara11",
+   "x": 0.56,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 11
+  },
+  {
+   "nama": "utara12",
+   "x": 0.64,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 12
+  },
+  {
+   "nama": "utara13",
+   "x": 0.72,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 13
+  },
+  {
+   "nama": "utara14",
+   "x": 0.8,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 14
+  },
+  {
+   "nama": "utara15",
+   "x": 0.88,
+   "y": 0.30882,
+   "w": 0.08,
+   "h": 0.08823529411764706,
+   "kota": "Pesisir Utara",
+   "kuadran": 15
+  },
+  {
+   "nama": "pulau1",
+   "x": 0.14,
+   "y": 0.08824,
+   "w": 0.05333333333333334,
+   "h": 0.058823529411764705,
+   "kota": "Kepulauan Kecil",
+   "kuadran": 1
+  },
+  {
+   "nama": "pulau2",
+   "x": 0.34,
+   "y": 0.06618,
+   "w": 0.05333333333333334,
+   "h": 0.058823529411764705,
+   "kota": "Kepulauan Kecil",
+   "kuadran": 2
+  },
+  {
+   "nama": "pulau3",
+   "x": 0.78,
+   "y": 0.08088,
+   "w": 0.05333333333333334,
+   "h": 0.058823529411764705,
+   "kota": "Kepulauan Kecil",
+   "kuadran": 3
+  },
+  {
+   "nama": "pulau4",
+   "x": 0.94,
+   "y": 0.10294,
+   "w": 0.05333333333333334,
+   "h": 0.058823529411764705,
+   "kota": "Kepulauan Kecil",
+   "kuadran": 4
   }
  ],
  "bangunan": [
@@ -90,239 +771,239 @@
    "nama": "Pegunungan & mata air",
    "jenis": "alam",
    "petak": "tanah1",
-   "x": 0.0496,
-   "y": 0.2878
+   "x": 0.3719,
+   "y": 0.45452
   },
   {
    "nama": "Jembatan",
    "jenis": "alam",
    "petak": "tanah1",
-   "x": 0.0544,
-   "y": 0.3333
+   "x": 0.37306,
+   "y": 0.47058
   },
   {
    "nama": "Danau",
    "jenis": "alam",
    "petak": "tanah1",
-   "x": 0.05,
-   "y": 0.3792
+   "x": 0.372,
+   "y": 0.48678
   },
   {
    "nama": "SDN 1 Jakardah",
    "jenis": "sekolah",
    "petak": "tanah1",
-   "x": 0.1667,
-   "y": 0.279
+   "x": 0.40001,
+   "y": 0.45141
   },
   {
    "nama": "Rumah Gita",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2561,
-   "y": 0.3133
+   "x": 0.42146,
+   "y": 0.46352
   },
   {
    "nama": "Rumah Pak Guru Ceri",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.3061,
-   "y": 0.3133
+   "x": 0.43346,
+   "y": 0.46352
   },
   {
    "nama": "Rumah Azmi",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2561,
-   "y": 0.2758
+   "x": 0.42146,
+   "y": 0.45028
   },
   {
    "nama": "Rumah Yasnah",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.3061,
-   "y": 0.2758
+   "x": 0.43346,
+   "y": 0.45028
   },
   {
    "nama": "Rumah Pak Parjo (Wali Kota)",
    "jenis": "walikota",
    "petak": "tanah1",
-   "x": 0.13,
-   "y": 0.4037
+   "x": 0.3912,
+   "y": 0.49542
   },
   {
    "nama": "Rumah Jhojhopkmkj87",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2561,
-   "y": 0.3962
+   "x": 0.42146,
+   "y": 0.49278
   },
   {
    "nama": "Rumah bidadaliiii_",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.3061,
-   "y": 0.3962
+   "x": 0.43346,
+   "y": 0.49278
   },
   {
    "nama": "Rumah febrioilyaspratama",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2575,
-   "y": 0.3619
+   "x": 0.4218,
+   "y": 0.48067
   },
   {
    "nama": "Rumah rheva_345",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.3061,
-   "y": 0.3633
+   "x": 0.43346,
+   "y": 0.48116
   },
   {
    "nama": "Rumah mikoandlio58",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.2561,
-   "y": 0.4529
+   "x": 0.42146,
+   "y": 0.51279
   },
   {
    "nama": "Rumah nzyhaah__",
    "jenis": "rumah",
    "petak": "tanah1",
-   "x": 0.3069,
-   "y": 0.4521
+   "x": 0.43366,
+   "y": 0.51251
   },
   {
    "nama": "JakarMart (buka 24 jam)",
    "jenis": "toko",
    "petak": "tanah1",
-   "x": 0.1934,
-   "y": 0.3569
+   "x": 0.40642,
+   "y": 0.47891
   },
   {
    "nama": "PLTA Air Terjun",
    "jenis": "energi",
    "petak": "tanah1",
-   "x": 0.1288,
-   "y": 0.3151
+   "x": 0.39091,
+   "y": 0.46415
   },
   {
    "nama": "Rumah naufallll49",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.3867,
-   "y": 0.2925
+   "x": 0.45281,
+   "y": 0.45618
   },
   {
    "nama": "Rumah lyna_syaw_n",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.4533,
-   "y": 0.2925
+   "x": 0.46879,
+   "y": 0.45618
   },
   {
    "nama": "Rumah sekarrumm._",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.52,
-   "y": 0.2925
+   "x": 0.4848,
+   "y": 0.45618
   },
   {
    "nama": "Rumah alan_hafidz",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.5875,
-   "y": 0.2917
+   "x": 0.501,
+   "y": 0.45589
   },
   {
    "nama": "Rumah rafliseptiannn_",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.6089,
-   "y": 0.4633
+   "x": 0.50614,
+   "y": 0.51646
   },
   {
    "nama": "Rumah adzkia_jasmine12",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.3986,
-   "y": 0.4667
+   "x": 0.45566,
+   "y": 0.51766
   },
   {
    "nama": "Rumah hfizatulrhma22",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.3644,
-   "y": 0.3675
+   "x": 0.44746,
+   "y": 0.48265
   },
   {
    "nama": "Rumah elrumi609",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.4255,
-   "y": 0.3675
+   "x": 0.46212,
+   "y": 0.48265
   },
   {
    "nama": "Rumah ntahsiapaii",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.5213,
-   "y": 0.3287
+   "x": 0.48511,
+   "y": 0.46895
   },
   {
    "nama": "Rumah mariyogasaputra",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.5644,
-   "y": 0.3425
+   "x": 0.49546,
+   "y": 0.47382
   },
   {
    "nama": "Rumah habibie_azmi5",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.6319,
-   "y": 0.3292
+   "x": 0.51166,
+   "y": 0.46913
   },
   {
    "nama": "Rumah eno_itu",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.3589,
-   "y": 0.4508
+   "x": 0.44614,
+   "y": 0.51205
   },
   {
    "nama": "Rumah jelly.piy0y",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.4589,
-   "y": 0.3966
+   "x": 0.47014,
+   "y": 0.49292
   },
   {
    "nama": "Rumah _.xirky",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.5533,
-   "y": 0.4133
+   "x": 0.49279,
+   "y": 0.49881
   },
   {
    "nama": "Rumah jeje_syamil",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.5978,
-   "y": 0.4133
+   "x": 0.50347,
+   "y": 0.49881
   },
   {
    "nama": "Rumah ahmdghozwann",
    "jenis": "rumah",
    "petak": "tanah2",
-   "x": 0.6367,
-   "y": 0.43
+   "x": 0.51281,
+   "y": 0.50471
   },
   {
    "nama": "Apartemen Seruni",
    "jenis": "apartemen",
    "petak": "tanah2",
-   "x": 0.4727,
-   "y": 0.4609,
+   "x": 0.47345,
+   "y": 0.51561,
    "unit": 30,
    "kapasitas": 30,
    "penghuni": [
@@ -362,50 +1043,50 @@
    "nama": "Rumah raf_taken",
    "jenis": "rumah",
    "petak": "tanah3",
-   "x": 0.6978,
-   "y": 0.4133
+   "x": 0.52747,
+   "y": 0.49881
   },
   {
    "nama": "Rumah daniloooo18_",
    "jenis": "rumah",
    "petak": "tanah3",
-   "x": 0.7458,
-   "y": 0.4125
+   "x": 0.53899,
+   "y": 0.49853
   },
   {
    "nama": "Rumah yayaa_835",
    "jenis": "rumah",
    "petak": "tanah3",
-   "x": 0.6986,
-   "y": 0.4625
+   "x": 0.52766,
+   "y": 0.51618
   },
   {
    "nama": "Rumah onliy_zka12",
    "jenis": "rumah",
    "petak": "tanah3",
-   "x": 0.745,
-   "y": 0.4633
+   "x": 0.5388,
+   "y": 0.51646
   },
   {
    "nama": "Sawah",
    "jenis": "tani",
    "petak": "tanah3",
-   "x": 0.8037,
-   "y": 0.3607
+   "x": 0.55289,
+   "y": 0.48025
   },
   {
    "nama": "Peternakan",
    "jenis": "tani",
    "petak": "tanah3",
-   "x": 0.8986,
-   "y": 0.4663
+   "x": 0.57566,
+   "y": 0.51752
   },
   {
    "nama": "Apartemen Dahlia",
    "jenis": "apartemen",
    "petak": "tanah3",
-   "x": 0.9523,
-   "y": 0.2891,
+   "x": 0.58855,
+   "y": 0.45498,
    "unit": 30,
    "kapasitas": 30,
    "penghuni": [
@@ -445,8 +1126,8 @@
    "nama": "Apartemen Mawar",
    "jenis": "apartemen",
    "petak": "tanah3",
-   "x": 0.7162,
-   "y": 0.2933,
+   "x": 0.53189,
+   "y": 0.45646,
    "unit": 30,
    "kapasitas": 30,
    "penghuni": [
@@ -486,379 +1167,379 @@
    "nama": "Rumah anggizerlina.dr",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.0319,
-   "y": 0.7167
+   "x": 0.36766,
+   "y": 0.60589
   },
   {
    "nama": "Rumah eehhhh_choky",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.0811,
-   "y": 0.7341
+   "x": 0.37946,
+   "y": 0.61204
   },
   {
    "nama": "Rumah ryzen.2014",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.0311,
-   "y": 0.5383
+   "x": 0.36746,
+   "y": 0.54293
   },
   {
    "nama": "Rumah sasa_ajalah59",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.0264,
-   "y": 0.5729
+   "x": 0.36634,
+   "y": 0.55514
   },
   {
    "nama": "Rumah edulam__",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.2755,
-   "y": 0.53
+   "x": 0.42612,
+   "y": 0.54
   },
   {
    "nama": "Rumah kimm_asn",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.2978,
-   "y": 0.7175
+   "x": 0.43147,
+   "y": 0.60618
   },
   {
    "nama": "Rumah noefalabqorialriadi",
    "jenis": "rumah",
    "petak": "tanah4",
-   "x": 0.2486,
-   "y": 0.7333
+   "x": 0.41966,
+   "y": 0.61175
   },
   {
    "nama": "Lingkar Kerukunan (rumah ibadah)",
    "jenis": "ibadah",
    "petak": "tanah4",
-   "x": 0.1633,
-   "y": 0.6423
+   "x": 0.39919,
+   "y": 0.57964
   },
   {
    "nama": "Polsek Jakardah",
    "jenis": "polisi",
    "petak": "tanah5",
-   "x": 0.5604,
-   "y": 0.678
+   "x": 0.4945,
+   "y": 0.59224
   },
   {
    "nama": "Rumah win_dyya05",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.3589,
-   "y": 0.5258
+   "x": 0.44614,
+   "y": 0.53852
   },
   {
    "nama": "Rumah dindadinduls",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.4033,
-   "y": 0.5258
+   "x": 0.45679,
+   "y": 0.53852
   },
   {
    "nama": "Rumah komangnova636",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.4478,
-   "y": 0.5258
+   "x": 0.46747,
+   "y": 0.53852
   },
   {
    "nama": "Rumah arayperdana77",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.4922,
-   "y": 0.5258
+   "x": 0.47813,
+   "y": 0.53852
   },
   {
    "nama": "Rumah yuliana.hnf_",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.5867,
-   "y": 0.5258
+   "x": 0.50081,
+   "y": 0.53852
   },
   {
    "nama": "Rumah piiianoooooo",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.6311,
-   "y": 0.5258
+   "x": 0.51146,
+   "y": 0.53852
   },
   {
    "nama": "Rumah rafii23736",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.3811,
-   "y": 0.555
+   "x": 0.45146,
+   "y": 0.54882
   },
   {
    "nama": "Rumah raffa.aditya.r",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.4255,
-   "y": 0.555
+   "x": 0.46212,
+   "y": 0.54882
   },
   {
    "nama": "Rumah ssyi_289",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.3589,
-   "y": 0.5841
+   "x": 0.44614,
+   "y": 0.55909
   },
   {
    "nama": "Rumah vanzzzz189",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.4033,
-   "y": 0.5841
+   "x": 0.45679,
+   "y": 0.55909
   },
   {
    "nama": "Rumah ruang__sepi__139",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.3811,
-   "y": 0.6133
+   "x": 0.45146,
+   "y": 0.5694
   },
   {
    "nama": "Rumah rumbarak__09",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.4033,
-   "y": 0.68
+   "x": 0.45679,
+   "y": 0.59294
   },
   {
    "nama": "Rumah hisy.am3659",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.3589,
-   "y": 0.6841
+   "x": 0.44614,
+   "y": 0.59439
   },
   {
    "nama": "Rumah fadhil.hadaya",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.3811,
-   "y": 0.7133
+   "x": 0.45146,
+   "y": 0.60469
   },
   {
    "nama": "Rumah jorrr90",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.4867,
-   "y": 0.7341
+   "x": 0.47681,
+   "y": 0.61204
   },
   {
    "nama": "Rumah nuhaano_kiraa",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.6144,
-   "y": 0.6716
+   "x": 0.50746,
+   "y": 0.58998
   },
   {
    "nama": "Rumah user__301_m",
    "jenis": "rumah",
    "petak": "tanah5",
-   "x": 0.6311,
-   "y": 0.705
+   "x": 0.51146,
+   "y": 0.60176
   },
   {
    "nama": "Kafe Jakardah",
    "jenis": "kafe",
    "petak": "tanah5",
-   "x": 0.6225,
-   "y": 0.6156
+   "x": 0.5094,
+   "y": 0.57021
   },
   {
    "nama": "Rumah f3b_017",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.6922,
-   "y": 0.5258
+   "x": 0.52613,
+   "y": 0.53852
   },
   {
    "nama": "Rumah hjiimiun_2",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.7422,
-   "y": 0.5258
+   "x": 0.53813,
+   "y": 0.53852
   },
   {
    "nama": "Rumah ra_him.jp",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8311,
-   "y": 0.5258
+   "x": 0.55946,
+   "y": 0.53852
   },
   {
    "nama": "Rumah miwa_ror",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8811,
-   "y": 0.5258
+   "x": 0.57146,
+   "y": 0.53852
   },
   {
    "nama": "Rumah m.rafli_king",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.9311,
-   "y": 0.5258
+   "x": 0.58346,
+   "y": 0.53852
   },
   {
    "nama": "Rumah mhmmd.fabrizio",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.97,
-   "y": 0.5466
+   "x": 0.5928,
+   "y": 0.54586
   },
   {
    "nama": "Rumah rixhaka__",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8478,
-   "y": 0.5591
+   "x": 0.56347,
+   "y": 0.55027
   },
   {
    "nama": "Rumah dadidudedoed",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8978,
-   "y": 0.5591
+   "x": 0.57547,
+   "y": 0.55027
   },
   {
    "nama": "Rumah patriahananditoadhiwibowo7",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8644,
-   "y": 0.5925
+   "x": 0.56746,
+   "y": 0.56206
   },
   {
    "nama": "Rumah arnestanugraha",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.6922,
-   "y": 0.6133
+   "x": 0.52613,
+   "y": 0.5694
   },
   {
    "nama": "Rumah digoajsi",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.7367,
-   "y": 0.6258
+   "x": 0.53681,
+   "y": 0.57381
   },
   {
    "nama": "Rumah fabiaannsskkii",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.7811,
-   "y": 0.6383
+   "x": 0.54746,
+   "y": 0.57822
   },
   {
    "nama": "Rumah muh_4mmar12",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.97,
-   "y": 0.6425
+   "x": 0.5928,
+   "y": 0.57971
   },
   {
    "nama": "Rumah yukkiiii969",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.6922,
-   "y": 0.6508
+   "x": 0.52613,
+   "y": 0.58264
   },
   {
    "nama": "Rumah callmedadybando",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.7367,
-   "y": 0.6633
+   "x": 0.53681,
+   "y": 0.58705
   },
   {
    "nama": "Rumah rehan_dermawan999",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8089,
-   "y": 0.6675
+   "x": 0.55414,
+   "y": 0.58853
   },
   {
    "nama": "Rumah rfaash_",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.9422,
-   "y": 0.6716
+   "x": 0.58613,
+   "y": 0.58998
   },
   {
    "nama": "Rumah svenzay",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.6922,
-   "y": 0.6883
+   "x": 0.52613,
+   "y": 0.59587
   },
   {
    "nama": "Rumah hasby.7565127",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.7644,
-   "y": 0.6925
+   "x": 0.54346,
+   "y": 0.59735
   },
   {
    "nama": "Rumah _idontcarebray",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8367,
-   "y": 0.6966
+   "x": 0.56081,
+   "y": 0.5988
   },
   {
    "nama": "Rumah ima_khansa",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.97,
-   "y": 0.7008
+   "x": 0.5928,
+   "y": 0.60028
   },
   {
    "nama": "Rumah k29_pratama",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.72,
-   "y": 0.7175
+   "x": 0.5328,
+   "y": 0.60618
   },
   {
    "nama": "Rumah raja_aja_cess",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.7922,
-   "y": 0.7216
+   "x": 0.55013,
+   "y": 0.60762
   },
   {
    "nama": "Rumah andrs_kcl",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.9311,
-   "y": 0.7216
+   "x": 0.58346,
+   "y": 0.60762
   },
   {
    "nama": "Rumah ira.chantix",
    "jenis": "rumah",
    "petak": "tanah6",
-   "x": 0.8367,
-   "y": 0.7341
+   "x": 0.56081,
+   "y": 0.61204
   },
   {
    "nama": "Bandara Jakardah",
    "jenis": "bandara",
    "petak": "tanah7",
-   "x": 0.0477,
-   "y": 0.924
+   "x": 0.37145,
+   "y": 0.67906
   },
   {
    "nama": "Rusun Melati A",
    "jenis": "rusun",
    "petak": "tanah7",
-   "x": 0.2136,
-   "y": 0.8302,
+   "x": 0.41126,
+   "y": 0.64595,
    "unit": 15,
    "kapasitas": 15,
    "penghuni": [
@@ -883,8 +1564,8 @@
    "nama": "Rusun Melati B",
    "jenis": "rusun",
    "petak": "tanah7",
-   "x": 0.2903,
-   "y": 0.8302,
+   "x": 0.42967,
+   "y": 0.64595,
    "unit": 15,
    "kapasitas": 15,
    "penghuni": [
@@ -909,8 +1590,8 @@
    "nama": "Rusun Melati C",
    "jenis": "rusun",
    "petak": "tanah7",
-   "x": 0.2136,
-   "y": 0.7852,
+   "x": 0.41126,
+   "y": 0.63007,
    "unit": 15,
    "kapasitas": 15,
    "penghuni": [
@@ -935,8 +1616,8 @@
    "nama": "Rusun Melati D",
    "jenis": "rusun",
    "petak": "tanah7",
-   "x": 0.2903,
-   "y": 0.7852,
+   "x": 0.42967,
+   "y": 0.63007,
    "unit": 15,
    "kapasitas": 15,
    "penghuni": [
@@ -961,8 +1642,8 @@
    "nama": "Apartemen Cempaka",
    "jenis": "apartemen",
    "petak": "tanah7",
-   "x": 0.169,
-   "y": 0.8999,
+   "x": 0.40056,
+   "y": 0.67055,
    "unit": 30,
    "kapasitas": 30,
    "penghuni": [
@@ -1002,8 +1683,8 @@
    "nama": "Apartemen Kenanga",
    "jenis": "apartemen",
    "petak": "tanah7",
-   "x": 0.2912,
-   "y": 0.9466,
+   "x": 0.42989,
+   "y": 0.68704,
    "unit": 30,
    "kapasitas": 30,
    "penghuni": [
@@ -1043,8 +1724,8 @@
    "nama": "Apartemen Teratai",
    "jenis": "apartemen",
    "petak": "tanah7",
-   "x": 0.0688,
-   "y": 0.7795,
+   "x": 0.37651,
+   "y": 0.62806,
    "unit": 30,
    "kapasitas": 30,
    "penghuni": [
@@ -1084,120 +1765,120 @@
    "nama": "Rumah whoiskyrna",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.3589,
-   "y": 0.7758
+   "x": 0.44614,
+   "y": 0.62675
   },
   {
    "nama": "Rumah dikarmdannnn",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.4867,
-   "y": 0.7758
+   "x": 0.47681,
+   "y": 0.62675
   },
   {
    "nama": "Rumah andrcksy",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.5367,
-   "y": 0.7758
+   "x": 0.48881,
+   "y": 0.62675
   },
   {
    "nama": "Rumah hilmi.4321",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.5867,
-   "y": 0.7758
+   "x": 0.50081,
+   "y": 0.62675
   },
   {
    "nama": "Rumah risnaeninabila",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.6367,
-   "y": 0.7758
+   "x": 0.51281,
+   "y": 0.62675
   },
   {
    "nama": "Rumah vintage_pjka_1977",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.3978,
-   "y": 0.7966
+   "x": 0.45547,
+   "y": 0.63409
   },
   {
    "nama": "Rumah dandendonn01",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.5033,
-   "y": 0.8091
+   "x": 0.48079,
+   "y": 0.63851
   },
   {
    "nama": "Rumah sih_palingjango_21",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.5533,
-   "y": 0.8091
+   "x": 0.49279,
+   "y": 0.63851
   },
   {
    "nama": "Rumah adalahpokoknya123427",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.6033,
-   "y": 0.8091
+   "x": 0.50479,
+   "y": 0.63851
   },
   {
    "nama": "Rumah putradwi9553",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.3589,
-   "y": 0.8175
+   "x": 0.44614,
+   "y": 0.64147
   },
   {
    "nama": "Rumah pilitusiu_1215",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.4033,
-   "y": 0.8341
+   "x": 0.45679,
+   "y": 0.64733
   },
   {
    "nama": "Rumah keysi_ara_",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.6311,
-   "y": 0.8383
+   "x": 0.51146,
+   "y": 0.64881
   },
   {
    "nama": "Rumah 11muhammad_tri_putra",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.5755,
-   "y": 0.8425
+   "x": 0.49812,
+   "y": 0.65029
   },
   {
    "nama": "Rumah matthewyauri",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.6033,
-   "y": 0.8716
+   "x": 0.50479,
+   "y": 0.66056
   },
   {
    "nama": "Rumah sayyid_salman_redondo",
    "jenis": "rumah",
    "petak": "tanah8",
-   "x": 0.4589,
-   "y": 0.9008
+   "x": 0.47014,
+   "y": 0.67087
   },
   {
    "nama": "Stasiun & Terminal Jakardah",
    "jenis": "stasiun",
    "petak": "tanah8",
-   "x": 0.5,
-   "y": 0.9537
+   "x": 0.48,
+   "y": 0.68954
   },
   {
    "nama": "Rusun Melati E",
    "jenis": "rusun",
    "petak": "tanah8",
-   "x": 0.3725,
-   "y": 0.9061,
+   "x": 0.4494,
+   "y": 0.67274,
    "unit": 15,
    "kapasitas": 15,
    "penghuni": [
@@ -1222,8 +1903,8 @@
    "nama": "Rusun Melati F",
    "jenis": "rusun",
    "petak": "tanah8",
-   "x": 0.3719,
-   "y": 0.9652,
+   "x": 0.44926,
+   "y": 0.6936,
    "unit": 15,
    "kapasitas": 15,
    "penghuni": [
@@ -1248,463 +1929,463 @@
    "nama": "Rumah ikhsan.p.utomo",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.6922,
-   "y": 0.7758
+   "x": 0.52613,
+   "y": 0.62675
   },
   {
    "nama": "Rumah melll_0710",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7422,
-   "y": 0.7758
+   "x": 0.53813,
+   "y": 0.62675
   },
   {
    "nama": "Rumah agungkurniawansixseven",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7922,
-   "y": 0.7758
+   "x": 0.55013,
+   "y": 0.62675
   },
   {
    "nama": "Rumah sokwigje_29",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.8422,
-   "y": 0.7758
+   "x": 0.56213,
+   "y": 0.62675
   },
   {
    "nama": "Rumah kinanti_hibatillah.wiloverd",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.9367,
-   "y": 0.7758
+   "x": 0.58481,
+   "y": 0.62675
   },
   {
    "nama": "Rumah abcdefgerhab",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.9644,
-   "y": 0.805
+   "x": 0.59146,
+   "y": 0.63706
   },
   {
    "nama": "Rumah tenz_nonchalant",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7089,
-   "y": 0.8091
+   "x": 0.53014,
+   "y": 0.63851
   },
   {
    "nama": "Rumah _ioseel",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7589,
-   "y": 0.8091
+   "x": 0.54214,
+   "y": 0.63851
   },
   {
    "nama": "Rumah nurlailaryusuf_25",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.8089,
-   "y": 0.8091
+   "x": 0.55414,
+   "y": 0.63851
   },
   {
    "nama": "Rumah rasyidhadi_24",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.8533,
-   "y": 0.8216
+   "x": 0.56479,
+   "y": 0.64292
   },
   {
    "nama": "Rumah hanzzwe13",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.6922,
-   "y": 0.8425
+   "x": 0.52613,
+   "y": 0.65029
   },
   {
    "nama": "Rumah m.rizqullah.21",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7422,
-   "y": 0.8425
+   "x": 0.53813,
+   "y": 0.65029
   },
   {
    "nama": "Rumah ini_guamanusia._",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7922,
-   "y": 0.8425
+   "x": 0.55013,
+   "y": 0.65029
   },
   {
    "nama": "Rumah ____irfan15",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.8811,
-   "y": 0.8508
+   "x": 0.57146,
+   "y": 0.65322
   },
   {
    "nama": "Rumah sabitfariez",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7089,
-   "y": 0.8758
+   "x": 0.53014,
+   "y": 0.66205
   },
   {
    "nama": "Rumah just_sep2",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.8311,
-   "y": 0.9258
+   "x": 0.55946,
+   "y": 0.67969
   },
   {
    "nama": "Rumah banu877826",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.8811,
-   "y": 0.9341
+   "x": 0.57146,
+   "y": 0.68262
   },
   {
    "nama": "Rumah nada_singel_era",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7922,
-   "y": 0.955
+   "x": 0.55013,
+   "y": 0.69
   },
   {
    "nama": "Rumah tukess__2",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.6922,
-   "y": 0.9591
+   "x": 0.52613,
+   "y": 0.69145
   },
   {
    "nama": "Rumah hanu.m959",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7422,
-   "y": 0.9633
+   "x": 0.53813,
+   "y": 0.69293
   },
   {
    "nama": "Rumah lntgydi",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.8422,
-   "y": 0.9633
+   "x": 0.56213,
+   "y": 0.69293
   },
   {
    "nama": "Rumah zaryk31",
    "jenis": "rumah",
    "petak": "tanah9",
-   "x": 0.7533,
-   "y": 0.8758
+   "x": 0.54079,
+   "y": 0.66205
   },
   {
    "nama": "Danau Besar",
    "jenis": "alam",
    "petak": "tanah10",
-   "x": 0.1755,
-   "y": 0.1139
+   "x": 0.40212,
+   "y": 0.39314
   },
   {
    "nama": "Hotel Lentera Telaga",
    "jenis": "hotel",
    "petak": "tanah10",
-   "x": 0.2896,
-   "y": 0.1521
+   "x": 0.4295,
+   "y": 0.40662
   },
   {
    "nama": "Rumah lizawaluyo",
    "jenis": "rumah",
    "petak": "tanah10",
-   "x": 0.0255,
-   "y": 0.0258
+   "x": 0.36612,
+   "y": 0.36205
   },
   {
    "nama": "Rumah biome_bawg123",
    "jenis": "rumah",
    "petak": "tanah10",
-   "x": 0.0755,
-   "y": 0.0258
+   "x": 0.37812,
+   "y": 0.36205
   },
   {
    "nama": "Rumah rikky_arjuna",
    "jenis": "rumah",
    "petak": "tanah10",
-   "x": 0.0267,
-   "y": 0.1997
+   "x": 0.36641,
+   "y": 0.42342
   },
   {
    "nama": "Rumah g4_dutzz123",
    "jenis": "rumah",
    "petak": "tanah10",
-   "x": 0.0533,
-   "y": 0.23
+   "x": 0.37279,
+   "y": 0.43412
   },
   {
    "nama": "Rumah nad_wa021",
    "jenis": "rumah",
    "petak": "tanah10",
-   "x": 0.2878,
-   "y": 0.2289
+   "x": 0.42907,
+   "y": 0.43373
   },
   {
    "nama": "Lapangan Bola Jakardah",
    "jenis": "olahraga",
    "petak": "tanah10",
-   "x": 0.2295,
-   "y": 0.0298
+   "x": 0.41508,
+   "y": 0.36346
   },
   {
    "nama": "Rumah dhamara111010",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.5644,
-   "y": 0.0258
+   "x": 0.49546,
+   "y": 0.36205
   },
   {
    "nama": "Rumah mhmmdazswar_",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.6097,
-   "y": 0.025
+   "x": 0.50633,
+   "y": 0.36176
   },
   {
    "nama": "Rumah 3benk_1",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.5867,
-   "y": 0.055
+   "x": 0.50081,
+   "y": 0.37235
   },
   {
    "nama": "Rumah 4li_foryouuuuuuuu",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.6311,
-   "y": 0.055
+   "x": 0.51146,
+   "y": 0.37235
   },
   {
    "nama": "Rumah zan.adly",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.6089,
-   "y": 0.0841
+   "x": 0.50614,
+   "y": 0.38262
   },
   {
    "nama": "Rumah nufflal",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.5755,
-   "y": 0.155
+   "x": 0.49812,
+   "y": 0.40765
   },
   {
    "nama": "Rumah whoscarisa_",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.62,
-   "y": 0.1675
+   "x": 0.5088,
+   "y": 0.41206
   },
   {
    "nama": "Rumah ravvvboii_",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.5311,
-   "y": 0.1716
+   "x": 0.48746,
+   "y": 0.41351
   },
   {
    "nama": "Rumah ariel_fennando",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.4922,
-   "y": 0.1883
+   "x": 0.47813,
+   "y": 0.4194
   },
   {
    "nama": "Rumah otter.49127601",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.57,
-   "y": 0.1883
+   "x": 0.4968,
+   "y": 0.4194
   },
   {
    "nama": "Rumah ellzahri",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.6144,
-   "y": 0.2008
+   "x": 0.50746,
+   "y": 0.42381
   },
   {
    "nama": "Rumah m.alfin.auliyansyah",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.5311,
-   "y": 0.205
+   "x": 0.48746,
+   "y": 0.42529
   },
   {
    "nama": "Rumah si_cantik_ross",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.3589,
-   "y": 0.1425
+   "x": 0.44614,
+   "y": 0.40324
   },
   {
    "nama": "Rumah swtkljktyt",
    "jenis": "rumah",
    "petak": "tanah11",
-   "x": 0.3589,
-   "y": 0.23
+   "x": 0.44614,
+   "y": 0.43412
   },
   {
    "nama": "XIX Cinema",
    "jenis": "bioskop",
    "petak": "tanah11",
-   "x": 0.4407,
-   "y": 0.209
+   "x": 0.46577,
+   "y": 0.42671
   },
   {
    "nama": "Lapangan Futsal Jakardah",
    "jenis": "olahraga",
    "petak": "tanah11",
-   "x": 0.4054,
-   "y": 0.0778
+   "x": 0.4573,
+   "y": 0.3804
   },
   {
    "nama": "Lapangan Voli Jakardah",
    "jenis": "olahraga",
    "petak": "tanah11",
-   "x": 0.5733,
-   "y": 0.2291
+   "x": 0.49759,
+   "y": 0.4338
   },
   {
    "nama": "Rumah yuanferdiansyh19",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.6922,
-   "y": 0.0258
+   "x": 0.52613,
+   "y": 0.36205
   },
   {
    "nama": "Rumah _niaaaaluvv",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.7367,
-   "y": 0.0258
+   "x": 0.53681,
+   "y": 0.36205
   },
   {
    "nama": "Rumah xgrassenaa",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.7811,
-   "y": 0.0258
+   "x": 0.54746,
+   "y": 0.36205
   },
   {
    "nama": "Rumah bieesykes",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.8255,
-   "y": 0.0258
+   "x": 0.55812,
+   "y": 0.36205
   },
   {
    "nama": "Rumah z.aenly",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.7144,
-   "y": 0.055
+   "x": 0.53146,
+   "y": 0.37235
   },
   {
    "nama": "Rumah bum_ilang",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.7589,
-   "y": 0.055
+   "x": 0.54214,
+   "y": 0.37235
   },
   {
    "nama": "Rumah faris_niic",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.6922,
-   "y": 0.0841
+   "x": 0.52613,
+   "y": 0.38262
   },
   {
    "nama": "Rumah seandzfy",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.7367,
-   "y": 0.0841
+   "x": 0.53681,
+   "y": 0.38262
   },
   {
    "nama": "Rumah rednl_iksan",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.8867,
-   "y": 0.0966
+   "x": 0.57281,
+   "y": 0.38704
   },
   {
    "nama": "Rumah lsalfairus",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.8644,
-   "y": 0.1258
+   "x": 0.56746,
+   "y": 0.39734
   },
   {
    "nama": "Rumah melepinnn",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.92,
-   "y": 0.1216
+   "x": 0.5808,
+   "y": 0.39586
   },
   {
    "nama": "Rumah mungkin__bagas",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.9644,
-   "y": 0.1216
+   "x": 0.59146,
+   "y": 0.39586
   },
   {
    "nama": "Rumah satria_rizkiie",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.9597,
-   "y": 0.025
+   "x": 0.59033,
+   "y": 0.36176
   },
   {
    "nama": "Rumah kingcupu6",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.9644,
-   "y": 0.0591
+   "x": 0.59146,
+   "y": 0.3738
   },
   {
    "nama": "Rumah valen_ggerni",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.7478,
-   "y": 0.155
+   "x": 0.53947,
+   "y": 0.40765
   },
   {
    "nama": "Rumah cuppz_12",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.9144,
-   "y": 0.155
+   "x": 0.57946,
+   "y": 0.40765
   },
   {
    "nama": "Rumah dee_aja7",
    "jenis": "rumah",
    "petak": "tanah12",
-   "x": 0.9589,
-   "y": 0.155
+   "x": 0.59014,
+   "y": 0.40765
   },
   {
    "nama": "Alun-alun & Monumen Jakardah",
    "jenis": "alunalun",
    "petak": "tanah12",
-   "x": 0.7484,
-   "y": 0.209
+   "x": 0.53962,
+   "y": 0.42671
   },
   {
    "nama": "Apartemen Anggrek",
    "jenis": "apartemen",
    "petak": "tanah12",
-   "x": 0.9384,
-   "y": 0.2224,
+   "x": 0.58522,
+   "y": 0.43144,
    "unit": 30,
    "kapasitas": 30,
    "penghuni": [
@@ -1739,10 +2420,2388 @@
     "elisabethnatali_",
     "eliza_zahra_amelia"
    ]
+  },
+  {
+   "nama": "Jakardah Mall",
+   "jenis": "mall",
+   "petak": "barat16",
+   "x": 0.28,
+   "y": 0.61765
+  },
+  {
+   "nama": "Waterpark Jakardah",
+   "jenis": "rekreasi",
+   "petak": "utara10",
+   "x": 0.48,
+   "y": 0.31324
+  },
+  {
+   "nama": "Gedung Orkestra Jakardah",
+   "jenis": "seni",
+   "petak": "timur5",
+   "x": 0.64667,
+   "y": 0.48529
+  },
+  {
+   "nama": "Baim Fit",
+   "jenis": "olahraga",
+   "petak": "barat1",
+   "x": 0.08,
+   "y": 0.375
+  },
+  {
+   "nama": "SMPN 1 Jakardah",
+   "jenis": "sekolah",
+   "petak": "timur9",
+   "x": 0.66667,
+   "y": 0.55147
+  },
+  {
+   "nama": "SMAN 1 Jakardah",
+   "jenis": "sekolah",
+   "petak": "timur1",
+   "x": 0.664,
+   "y": 0.39412
+  },
+  {
+   "nama": "Puskesmas Jakardah Selatan",
+   "jenis": "kesehatan",
+   "petak": "selatan2",
+   "x": 0.4,
+   "y": 0.75
+  },
+  {
+   "nama": "RSUD Jakardah Timur",
+   "jenis": "kesehatan",
+   "petak": "timur14",
+   "x": 0.72,
+   "y": 0.66176
+  },
+  {
+   "nama": "Pemadam Kebakaran Jakardah Timur",
+   "jenis": "darurat",
+   "petak": "timur13",
+   "x": 0.64,
+   "y": 0.66176
+  },
+  {
+   "nama": "Stasiun Cuaca Jakardah Selatan",
+   "jenis": "sains",
+   "petak": "selatan13",
+   "x": 0.56412,
+   "y": 0.91837
+  },
+  {
+   "nama": "Instalasi Air Bersih Jakardah Barat",
+   "jenis": "utilitas",
+   "petak": "barat9",
+   "x": 0.09172,
+   "y": 0.56613
+  },
+  {
+   "nama": "Instalasi Pengolahan Air Limbah Jakardah Barat",
+   "jenis": "utilitas",
+   "petak": "barat13",
+   "x": 0.08267,
+   "y": 0.66176
+  },
+  {
+   "nama": "TPS 3R & Bank Sampah Jakardah Selatan",
+   "jenis": "utilitas",
+   "petak": "selatan10",
+   "x": 0.32,
+   "y": 0.92353
+  },
+  {
+   "nama": "Gardu Induk & Panel Surya Jakardah Timur",
+   "jenis": "energi",
+   "petak": "timur15",
+   "x": 0.804,
+   "y": 0.66
+  },
+  {
+   "nama": "Laboratorium Sains Jakardah Selatan",
+   "jenis": "sains",
+   "petak": "selatan3",
+   "x": 0.48,
+   "y": 0.75294
+  },
+  {
+   "nama": "Observatorium Jakardah Selatan",
+   "jenis": "sains",
+   "petak": "selatan12",
+   "x": 0.48408,
+   "y": 0.92149
+  },
+  {
+   "nama": "Rumah Kaca & Kebun Hidroponik Jakardah Selatan",
+   "jenis": "tani",
+   "petak": "selatan4",
+   "x": 0.56,
+   "y": 0.75294
+  },
+  {
+   "nama": "Pasar Jakardah Selatan",
+   "jenis": "pasar",
+   "petak": "selatan11",
+   "x": 0.37737,
+   "y": 0.9195
+  },
+  {
+   "nama": "Bengkel Jakardah Timur",
+   "jenis": "bengkel",
+   "petak": "timur17",
+   "x": 0.644,
+   "y": 0.74824
+  },
+  {
+   "nama": "Balai Uji Pangan Jakardah Pesisir",
+   "jenis": "pemerintah",
+   "petak": "utara12",
+   "x": 0.63733,
+   "y": 0.30882
+  },
+  {
+   "nama": "Sentra Olahan Pangan Jakardah Pesisir",
+   "jenis": "pangan",
+   "petak": "utara8",
+   "x": 0.32,
+   "y": 0.30882
+  },
+  {
+   "nama": "Apartemen Kamboja",
+   "jenis": "apartemen",
+   "petak": "timur9",
+   "x": 0.62267,
+   "y": 0.58235,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "siiii_brengsekkk",
+    "pratama.h_",
+    "niell_0427",
+    "mjxie_fam",
+    "kiaampul",
+    "zkirrakir",
+    "zkyyyyy_18",
+    "gw_sukamancing231",
+    "dianmuhammad75",
+    "vnila_skyyy",
+    "naya_1234096",
+    "nalia_lia_cihuyy",
+    "scrvvk_",
+    "rf.daop_1jkt",
+    "mrtzaathyasdrman0312",
+    "zidanalthafco0l",
+    "nisaaaa_ajaaaa_",
+    "haphap2316",
+    "lovene._.awa",
+    "rasha123_lets_goo",
+    "dekkaprasetya",
+    "pattianakotta___",
+    "mikhayla6511",
+    "akufizz201462",
+    "thisisaqilaimup",
+    "wilzzapambuapa",
+    "arziki_33",
+    "_blableyou",
+    "m.yusufalfata",
+    "asyifamartha"
+   ]
+  },
+  {
+   "nama": "Apartemen Flamboyan",
+   "jenis": "apartemen",
+   "petak": "timur10",
+   "x": 0.71867,
+   "y": 0.54706,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "liem_keziaa",
+    "langit_biru2408",
+    "yasmine95483",
+    "ghzia_ja",
+    "iky180611",
+    "anjelitha_1erw9",
+    "michaellouis_10",
+    "ok__taaaaaaa_5656565",
+    "jejenew14",
+    "rizkiya7782",
+    "asfw2014",
+    "nurilvickyy",
+    "___julioo67",
+    "always_nggik",
+    "thisistrex_real",
+    "rinzanisahar_14",
+    "zahira20193",
+    "nurul92615",
+    "flwrspn._",
+    "kaleanoliver_",
+    "hermanzfect_87.v2",
+    "aizhell_lumi",
+    "viewieesrn_",
+    "ipaaaa.291411",
+    "najwa21706",
+    "its_mghfr4",
+    "jennaalxn",
+    "rama_an3011",
+    "dendi.1923",
+    "reagan.budiman.wongso"
+   ]
+  },
+  {
+   "nama": "Apartemen Kemuning",
+   "jenis": "apartemen",
+   "petak": "timur6",
+   "x": 0.69467,
+   "y": 0.50294,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "akila_ajahh3",
+    "rara428486163",
+    "irufanny_",
+    "____.mengetik",
+    "januarista86",
+    "de_zaki_el52",
+    "flynn050714",
+    "aisy.hmraaa",
+    "nazeera_maharani",
+    "samxhjh63",
+    "radityaarjunap",
+    "bismillahindopildun2030",
+    "bilqiiis7",
+    "zefanyaprincespapuas",
+    "elok_wulandari5459",
+    "nailon_6767",
+    "plengebaru_02",
+    "iyaiyainiara7",
+    "rere.cantik3425",
+    "dayyy_aja25",
+    "lucky.batuah03",
+    "z6r2161x",
+    "fadlikallll",
+    "risdymurwanto10",
+    "alya.syahida.79",
+    "zwaaa6649",
+    "muhammadzidanalakbar",
+    "beaaaaalhr",
+    "putra.herin",
+    "afrf_ara_fatih_rania_faiz"
+   ]
+  },
+  {
+   "nama": "Apartemen Asoka",
+   "jenis": "apartemen",
+   "petak": "timur10",
+   "x": 0.71067,
+   "y": 0.58529,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "muhammadrofulmuiz",
+    "sriayudaily",
+    "theyasmin25",
+    "mikaylablezinsky",
+    "bor154678",
+    "12tanzxy",
+    "putu_destu_",
+    "4rchive_cikk",
+    "mie_ayammmmmuujuuulll",
+    "__bg5sad3tya",
+    "pojokdunia88",
+    "m_i_l_k_y_y_17",
+    "tedymaulanaazah",
+    "zayyan5617",
+    "2005ads",
+    "nurfadil275",
+    "bidd824",
+    "ctrinthasgr_",
+    "sarisari5159",
+    "fatahillah_12",
+    "sugiartohandoko",
+    "aldy68026",
+    "bang_danz109",
+    "marianiajja497",
+    "malik.baim10",
+    "samantha.oliviak",
+    "abel_cantik08976",
+    "ncaaaa0514",
+    "yahya633972",
+    "grace_757548"
+   ]
+  },
+  {
+   "nama": "Apartemen Bougenvil",
+   "jenis": "apartemen",
+   "petak": "timur13",
+   "x": 0.65733,
+   "y": 0.63529,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "ahmadarfani_22",
+    "ananda.yusufhariyanto",
+    "pretty.littlehing",
+    "sheimeldathania",
+    "spidey8580",
+    "zyrox_stecu",
+    "yani060411",
+    "prilyani731",
+    "kartikaa.7",
+    "fatimmss__",
+    "ceotidurrr_14",
+    "mharryshamlan",
+    "rabbani_ry",
+    "ptrialunassca_",
+    "coret___13",
+    "ramdan_08_34",
+    "nnis4aa_123",
+    "saka.2157",
+    "yunisandriana",
+    "nafriwel",
+    "sachiejiiuu_",
+    "3sz_dinabrina",
+    "firlikhairunnisa9",
+    "ilikehiling_86",
+    "tenggirixcakson",
+    "komang_aneska_razenaaa_imup",
+    "kesi2th",
+    "sayabagus__",
+    "zrrakaulitz_",
+    "jeee1114"
+   ]
+  },
+  {
+   "nama": "Apartemen Lavender",
+   "jenis": "apartemen",
+   "petak": "timur14",
+   "x": 0.692,
+   "y": 0.63529,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "liyanaazraa1",
+    "kymora_27",
+    "princes_qlaa",
+    "astri211187",
+    "nadiarsiyla",
+    "ke.nzie2213",
+    "decc.gurll",
+    "cup_knjt",
+    "iqbal.revaldo22",
+    "arsylvchn",
+    "by4nss_",
+    "adrianafredellaaline",
+    "andaratania_putri",
+    "sifaaa_238",
+    "moh_arsil_kiromi",
+    "jeynabarahama",
+    "serdy_br.s.k",
+    "akmalputra362",
+    "chafitra",
+    "alghifra987",
+    "mola_molaw",
+    "aulia_7.5",
+    "fdiaaa_urpookiee",
+    "kongkong123491",
+    "abiz.ar7796",
+    "tannsukaanasgorr_",
+    "secretwooow",
+    "tebe_997",
+    "zio4narki_",
+    "venyx_cosu"
+   ]
+  },
+  {
+   "nama": "Apartemen Edelweis",
+   "jenis": "apartemen",
+   "petak": "timur10",
+   "x": 0.74533,
+   "y": 0.57353,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "leena_wahyuni",
+    "zalananima",
+    "leni_______03",
+    "varaline_aurora",
+    "fachrizon_",
+    "jungwonniee45",
+    "lopppbilllph",
+    "4z4m6767",
+    "dilla_apa",
+    "noviaarin.d",
+    "arkananta32z",
+    "syakira030316",
+    "kadika.asc",
+    "ha1kallllllllllllllll",
+    "aqilla_cantii34",
+    "taa1226062014",
+    "delia_wahada",
+    "gioo53s",
+    "muh_ilham1701",
+    "delta_pramudya",
+    "amirsyakifarslan",
+    "sramanera_erwin",
+    "irmanurmasari_",
+    "extuwoh",
+    "love_peaceeeee",
+    "adityabowo15",
+    "ymul1619",
+    "hengky5176",
+    "herry_alphonse30",
+    "wahbh_anwar"
+   ]
+  },
+  {
+   "nama": "Apartemen Melur",
+   "jenis": "apartemen",
+   "petak": "selatan1",
+   "x": 0.32408,
+   "y": 0.73913,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "engsiongdaria",
+    "astnn_adityaa",
+    "dani_kkw",
+    "risma69855",
+    "a_kece15",
+    "khunaguero74",
+    "rechel.caroline",
+    "imapermatagustiyawan",
+    "rizmayanti375",
+    "tartika432",
+    "kk_alen_hii",
+    "saktipratama12",
+    "mukhlisina_dian",
+    "d351_theshe",
+    "nellykurniawan.999",
+    "pratamaalfianda",
+    "goose.4226638",
+    "di_aster77",
+    "rahma.1995_",
+    "srianjarwahyuni",
+    "pranata0701",
+    "duck.4875963",
+    "adzkiya_una",
+    "khongguanstick",
+    "ennopratamaputra",
+    "jonicuang06",
+    "secretlyup",
+    "dio.alf",
+    "dedii_ranii",
+    "claireengeraldine"
+   ]
+  },
+  {
+   "nama": "Apartemen Tanjung",
+   "jenis": "apartemen",
+   "petak": "selatan6",
+   "x": 0.30512,
+   "y": 0.84474,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "linanuraini1990abc",
+    "syafinanur.r",
+    "azkahidayat2020",
+    "larry_alvorazca",
+    "melik.maria",
+    "rosul.rosul.10485546",
+    "ade.haryana",
+    "kidung.rima",
+    "mazcokro74",
+    "bimakurnia11",
+    "imamirusli",
+    "khairunisarohadatul",
+    "lalaogi14",
+    "revomuharman",
+    "yungzz.ajaa",
+    "jamie_boyan",
+    "windabundadiva",
+    "kurniawan011_",
+    "deniromadoni",
+    "fatfatim337",
+    "thegoehkoerniawan",
+    "saktibp1",
+    "herditowibowo",
+    "kang_jayach",
+    "teteh_sunda_231201",
+    "hafeezagoessmp",
+    "beelone_miss",
+    "naqi.nita",
+    "kha54__",
+    "youvensius_pandiangan"
+   ]
+  },
+  {
+   "nama": "Apartemen Cendana",
+   "jenis": "apartemen",
+   "petak": "selatan9",
+   "x": 0.57208,
+   "y": 0.82254,
+   "unit": 30,
+   "kapasitas": 30,
+   "penghuni": [
+    "mrs00__",
+    "miftah_ljnh",
+    "asrn266",
+    "vitamardhia",
+    "bro_zoul",
+    "nasigaib",
+    "mak_fi_fi",
+    "kusuma.andywijaya",
+    "fauzi.novianto8",
+    "eka_wahdjoe_hidajat",
+    "mohammad.a.noor.5",
+    "herindia07",
+    "setya_band",
+    "akhmadchu",
+    "farisofmine2",
+    "noberpetra77",
+    "kawirisang_bhre_shankara_weka",
+    "teguhtriwidodo2024",
+    "f__amos",
+    "slstynt31",
+    "s_karuniawan_injetz",
+    "thawaftaw",
+    "seffsatriiantoni",
+    "bukansiapa330",
+    "zuruldabaranus",
+    "redipratomo",
+    "mas_._al",
+    "teramatlahsenangbilabersama",
+    "cintailmu12",
+    "riadi7218"
+   ]
+  },
+  {
+   "nama": "Apartemen Gardenia",
+   "jenis": "apartemen",
+   "petak": "selatan11",
+   "x": 0.416,
+   "y": 0.92647,
+   "unit": 21,
+   "kapasitas": 30,
+   "penghuni": [
+    "davidaditya",
+    "wknddhejwkpynr._ehdbbxjsbxjx",
+    "echamakassar",
+    "v_card91",
+    "sumaryompd",
+    "matt_hassan.d",
+    "gustiranggaramadhan",
+    "yogabelgi_",
+    "rezqian0",
+    "achsupriyanto",
+    "renrobert16",
+    "_ayu.kh_",
+    "faaaiihh_06",
+    "f_jhar",
+    "danny_wihardja_halim",
+    "shinobi_bayu_aji",
+    "gunawanpurnama123",
+    "piah116",
+    "rudi_peguseda",
+    "ikabudiyanti85",
+    "manggosquashh"
+   ]
+  },
+  {
+   "nama": "Rumah kirana_imuytt",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.28947,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah joshuaalvian7",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2684,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah moont.wice",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.2684,
+   "y": 0.71765
+  },
+  {
+   "nama": "Rumah tnriptrii_",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.29987,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah bubbl_etimex",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.258,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah kepoyaa4bsen",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.258,
+   "y": 0.71765
+  },
+  {
+   "nama": "Rumah pemuja.detklon",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.31027,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah asrona.09",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2476,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah xah__wiww",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.2476,
+   "y": 0.71765
+  },
+  {
+   "nama": "Rumah superrein100",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.32067,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah gtwgraftonmyday",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2372,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah agnesmariany20",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.2372,
+   "y": 0.71765
+  },
+  {
+   "nama": "Rumah pengendaramotortua",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.33107,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah jorgi_daman",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2268,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah flo_lyoreenzachann",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.2268,
+   "y": 0.71765
+  },
+  {
+   "nama": "Rumah abhimanyu.satria",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.34147,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah chocolate_95854",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.28947,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah cantika_jakkk",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.26973,
+   "y": 0.73824
+  },
+  {
+   "nama": "Rumah zulfa_jt",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2684,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah bangdevilll3",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2164,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah lyn_jr67",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.2164,
+   "y": 0.71765
+  },
+  {
+   "nama": "Rumah setyonoraharjo94",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.29987,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah nyonk_aheng",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.25933,
+   "y": 0.73824
+  },
+  {
+   "nama": "Rumah mnrhuda_",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.258,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah syariifhdy",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.31027,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah orlandosetiadi",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.24893,
+   "y": 0.73824
+  },
+  {
+   "nama": "Rumah langithoji_",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2476,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah adifsaputrafernando",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.32067,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah kayla_xxy30",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.23853,
+   "y": 0.73824
+  },
+  {
+   "nama": "Rumah prenky_diong",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.206,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah maktalbharaduta",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.206,
+   "y": 0.71765
+  },
+  {
+   "nama": "Rumah azizifitrizulmi",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2372,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah putranyalagingaji",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.33107,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah syakina_hidayatus_syifa",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.22813,
+   "y": 0.73824
+  },
+  {
+   "nama": "Rumah rehanboyzzzz123",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2268,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah luioponat",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.34147,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah oap_b4nten",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.21773,
+   "y": 0.73824
+  },
+  {
+   "nama": "Rumah josealdridgeorlando",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2164,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah slafajav",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.28947,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah tata.kelana_",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2684,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah yudiyukihira",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.20733,
+   "y": 0.73824
+  },
+  {
+   "nama": "Rumah ezaa_qa7",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.26493,
+   "y": 0.76176
+  },
+  {
+   "nama": "Rumah yurika_art225",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.206,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah stressuree",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.29987,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah thalzzaa",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.258,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah mylittle__ponii",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.25453,
+   "y": 0.76176
+  },
+  {
+   "nama": "Rumah dickyykeycee",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.31027,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah salimzxfx",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2476,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah hanyamanusi_666885",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.24413,
+   "y": 0.76176
+  },
+  {
+   "nama": "Rumah shakamasi.vid",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.32067,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah xyroo.zoldyck",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2372,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah fatma_kahdiza_slamat",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.23373,
+   "y": 0.76176
+  },
+  {
+   "nama": "Rumah rizkyamrulloh__",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.33107,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah apr.byu7",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2268,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah frxlucky",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.22333,
+   "y": 0.76176
+  },
+  {
+   "nama": "Rumah aiolos_11",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.34147,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah hasanaskari117",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.2164,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah nofiansyaharif",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.28973,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah rois.02897",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.26947,
+   "y": 0.78235
+  },
+  {
+   "nama": "Rumah _jayy.012",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.26467,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah willyaftur",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.206,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah ossaka03",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.30013,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah naurasalsabilafaras",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.25907,
+   "y": 0.78235
+  },
+  {
+   "nama": "Rumah user17234609",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.25427,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah n_dniee",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.31053,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah heyy.numb",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.24867,
+   "y": 0.78235
+  },
+  {
+   "nama": "Rumah navsya_wel",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.24387,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah samlasauma",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.32093,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah nioodisini",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.23347,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah axepakaila",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.33133,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah swan.127594",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.22307,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah milooxvrn",
+   "jenis": "rumah",
+   "petak": "barat8",
+   "x": 0.34173,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah saputrahendrayana",
+   "jenis": "rumah",
+   "petak": "barat7",
+   "x": 0.21267,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah risky_.hasan",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.28893,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah fikri_fasha.id",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.2652,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah jvn050713",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.29933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah oktigame_15",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.2548,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah gheasayangmieayamxd",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.30973,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah giornizofya",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.2444,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah muhamadnurrahman848",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.32013,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah m_almusyafaaa",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.234,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah nayla18676",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.33053,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah edisantoso3087",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.34093,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah fianaa_881",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.2892,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah aprilia.pahlisa",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.2628,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah vaa_hereee",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.2996,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah luherwi",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.2524,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah hil_punya.mput",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.31,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah tungtung_sahurr_2016",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.3204,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah the_star_0407",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.3308,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah naaaaufaallll",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.3412,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah lalalunaia",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.206,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah subnetmask_255.255.255.128",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.28893,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah hy_aynni",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.26787,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah lowkyash_",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.29933,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah bilqis_cute4",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.30973,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah maudlyra",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.32013,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah it.is_lenchan",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.19507,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah emperorrrsudo",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.18467,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah satria.hermansyah.96",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.18973,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah alvi_no1950",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.15027,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah hann_y2227",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.16067,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah ray_yanuar31",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.13987,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah rezky_syam29",
+   "jenis": "rumah",
+   "petak": "barat18",
+   "x": 0.20067,
+   "y": 0.78235
+  },
+  {
+   "nama": "Rumah talita737556",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.15027,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah inimanusiaapayah",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.12947,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah ryy_xxos",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.16067,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah haikallll369",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.13987,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah silpi_nyipi",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.15027,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah keyzjahat",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.17107,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah dimasriyana_",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.12947,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah fitrifitriani6590",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.16067,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah novia80562",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.13987,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah airaa.ndita",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.19187,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah akubeno53",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.1084,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah kaimup57",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.18147,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah kasih346012",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.15027,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah nitaadel177",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.12947,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah rafa_akmalw",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.17107,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah alvin28006",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.098,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah rifqiydama22",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.1084,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah muhammadraffaazkapratama",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.13987,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah lyn___0_0",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.16067,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah shev4476",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.19187,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah asoyblabla",
+   "jenis": "rumah",
+   "petak": "barat6",
+   "x": 0.12947,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah qilazz52",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.098,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah h0tpe0k",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0876,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah mandaaja133",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.18147,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah ronaldoamiya9",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.15027,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah chwynnaa",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.1084,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah aini.8467",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.23347,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah issac_kitnya",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.33053,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah pan_paniee",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.22307,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah jihansetiawan8070",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.17107,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah fishmutwle",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.34093,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah whenn__yaaaa",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.13987,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah maktabah_al_akhfasy",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.21267,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah keichiroaidzin",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0876,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah chalista_144",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0772,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah shyraasi",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.16067,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah audrey_jas.mine",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.098,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah arash.ganteng",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.20227,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah raaa14496",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.1084,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah ay.svr_",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.12947,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah nafisha_ryntrstn",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.19187,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah gentar.123",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.28893,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah sakha.aiden14",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.15027,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah cloudddpie",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.29933,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah priarasaarabica",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0772,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah ibil_22",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.30973,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah mika_reiiji",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0668,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah drummer_cwr",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.24387,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah anakimut2110",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.18147,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah bonnaaurora",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0876,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah rullzz_2gd",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.32013,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah razz_jr45",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.23347,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah ajil.aja10",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.33053,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah mevyyy_y",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.098,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah goyyskyyyz_2",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.13987,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah qanita_qcia",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.22307,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah ryzz_yoi",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.17107,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah gracesyaviollafrederica",
+   "jenis": "rumah",
+   "petak": "barat4",
+   "x": 0.34093,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah homospienzz",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.21267,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah roslia928",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0668,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah bapa.ezzah",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0772,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah milaurenayumi",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0564,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah arsal.2nd",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.12947,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah _likkn_",
+   "jenis": "rumah",
+   "petak": "barat1",
+   "x": 0.1084,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah ayaafluff_",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.16067,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah mistercrizzid",
+   "jenis": "rumah",
+   "petak": "barat3",
+   "x": 0.20227,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah roycapalera",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0876,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah bismilah8636",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.19187,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah athaa0085",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.15027,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah notmejovankahellstar",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0564,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah adeliaatnjg",
+   "jenis": "rumah",
+   "petak": "barat1",
+   "x": 0.098,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah gracellynaaaaa_roees",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.18147,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah mylovekuaca",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0668,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah fvm_phr05",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.046,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah jhotorey26",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0772,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah lat_nih_girl",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.14013,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah nowelakause",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.17133,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah siallagan.rizkydwisanto",
+   "jenis": "rumah",
+   "petak": "barat1",
+   "x": 0.1084,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah _irsf4lanaa_",
+   "jenis": "rumah",
+   "petak": "barat1",
+   "x": 0.0876,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah diandragitasyahira",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.046,
+   "y": 0.49706
+  },
+  {
+   "nama": "Rumah yehezkielstarlet",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.16093,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah winkya4m",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.12973,
+   "y": 0.38529
+  },
+  {
+   "nama": "Rumah ehsanrailfans115",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0564,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah _azila.1",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0668,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah cathreen_canti",
+   "jenis": "rumah",
+   "petak": "barat1",
+   "x": 0.098,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah h.rangga_p",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.15053,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah mr.k471m",
+   "jenis": "rumah",
+   "petak": "barat1",
+   "x": 0.0772,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah bocah_brasil_01",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.046,
+   "y": 0.47353
+  },
+  {
+   "nama": "Rumah wolf.9564932",
+   "jenis": "rumah",
+   "petak": "barat2",
+   "x": 0.14013,
+   "y": 0.36471
+  },
+  {
+   "nama": "Rumah matchaaaaaa_enakkbangett",
+   "jenis": "rumah",
+   "petak": "barat5",
+   "x": 0.0564,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah mhmmd_fhrii34",
+   "jenis": "rumah",
+   "petak": "barat1",
+   "x": 0.0876,
+   "y": 0.40882
+  },
+  {
+   "nama": "Rumah azeela_qairin",
+   "jenis": "rumah",
+   "petak": "timur1",
+   "x": 0.61933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah nindy_lovelyy.334",
+   "jenis": "rumah",
+   "petak": "timur2",
+   "x": 0.70933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah paksaufi",
+   "jenis": "rumah",
+   "petak": "timur2",
+   "x": 0.71933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah ecep_opan",
+   "jenis": "rumah",
+   "petak": "timur2",
+   "x": 0.72933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah enhan_ngaku_pacar__gea",
+   "jenis": "rumah",
+   "petak": "timur2",
+   "x": 0.73933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah pebri1901",
+   "jenis": "rumah",
+   "petak": "timur2",
+   "x": 0.74933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah eyyiwaa_yisolmwayoo",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.76933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah nazz121511",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.77933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah adel_iaramadani1234",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.78933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah shanika_z_1229",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.79933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah yuni_wijaya01",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.80933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah handunzt",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.81933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah cintaaa_cutt",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.82933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah riss_lop_you",
+   "jenis": "rumah",
+   "petak": "timur3",
+   "x": 0.83933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah asa_h.s",
+   "jenis": "rumah",
+   "petak": "timur4",
+   "x": 0.84933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah saputrapiandayani",
+   "jenis": "rumah",
+   "petak": "timur4",
+   "x": 0.85933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah hazivatarigan",
+   "jenis": "rumah",
+   "petak": "timur4",
+   "x": 0.86933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah andycong80",
+   "jenis": "rumah",
+   "petak": "timur4",
+   "x": 0.87933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah zagxz_xd762",
+   "jenis": "rumah",
+   "petak": "timur4",
+   "x": 0.88933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah atifa_zahra23",
+   "jenis": "rumah",
+   "petak": "timur4",
+   "x": 0.89933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah navela962",
+   "jenis": "rumah",
+   "petak": "timur4",
+   "x": 0.90933,
+   "y": 0.42941
+  },
+  {
+   "nama": "Rumah heswaarrriiii",
+   "jenis": "rumah",
+   "petak": "timur5",
+   "x": 0.61933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah pemain_bxi",
+   "jenis": "rumah",
+   "petak": "timur5",
+   "x": 0.67933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah wijayaningtasv",
+   "jenis": "rumah",
+   "petak": "timur6",
+   "x": 0.68933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah azamkhairullah24",
+   "jenis": "rumah",
+   "petak": "timur6",
+   "x": 0.69933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah aletha.sean_",
+   "jenis": "rumah",
+   "petak": "timur6",
+   "x": 0.70933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah pika_auwu",
+   "jenis": "rumah",
+   "petak": "timur6",
+   "x": 0.71933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah ricanurulummah",
+   "jenis": "rumah",
+   "petak": "timur6",
+   "x": 0.72933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah nians_28",
+   "jenis": "rumah",
+   "petak": "timur6",
+   "x": 0.73933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah juli_anne_oliv_ia",
+   "jenis": "rumah",
+   "petak": "timur6",
+   "x": 0.74933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah rull4youstr27",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.76933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah atikahwahidatikahwahid",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.77933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah jelitawa_waw",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.78933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah akangraka_official",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.79933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah 4elhaq_rid",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.80933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah princesssss_unicron",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.81933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah arjunbimantara",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.82933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah muhammadizudin_",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.83933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah sarimauliafirda",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.84933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah zareenada.r",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.85933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah bombambuum_123",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.86933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah heyyow2008",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.87933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah desvianaputridwinur",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.88933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah radityosh75",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.89933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah iyainikayel",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.90933,
+   "y": 0.45294
+  },
+  {
+   "nama": "Rumah dewiaja8478",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.77867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah djohantjokro",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.78867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah ranzzxyc",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.79867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah rakallgo",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.80867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah not_knowwhy",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.81867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah homo_sapienzz28",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.82867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah pre.yb_grull",
+   "jenis": "rumah",
+   "petak": "timur7",
+   "x": 0.83867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah mhmdfthnalzhfr",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.84867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah rixhaka___",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.85867,
+   "y": 0.51765
+  },
+  {
+   "nama": "Rumah pokoknya_hanyut_23",
+   "jenis": "rumah",
+   "petak": "timur8",
+   "x": 0.86867,
+   "y": 0.51765
   }
  ],
- "lebar": 1600,
- "tinggi": 2133,
- "diperbarui": "2026-12-19T11:27+07:00",
- "versi": "5c22d8d232"
+ "lebar": 4500,
+ "tinggi": 4080,
+ "gambar": "denah.jpg",
+ "batas": {
+  "x0": -360.0,
+  "x1": 390.0,
+  "y0": -290.0,
+  "y1": 390.0
+ },
+ "kota": [
+  {
+   "nama": "Pesisir Utara",
+   "x": 0.56,
+   "y": 0.24265
+  },
+  {
+   "nama": "Jakardah Barat",
+   "x": 0.16,
+   "y": 0.35294
+  },
+  {
+   "nama": "Jakardah Timur",
+   "x": 0.76,
+   "y": 0.35294
+  },
+  {
+   "nama": "Jakardah Selatan",
+   "x": 0.48,
+   "y": 0.79412
+  },
+  {
+   "nama": "Kepulauan Kecil",
+   "x": 0.53333,
+   "y": 0.04412
+  },
+  {
+   "nama": "Jakardah Pusat",
+   "x": 0.48,
+   "y": 0.52941
+  }
+ ],
+ "diperbarui": "2026-12-26T11:26+07:00",
+ "versi": "34bf045197"
 }
