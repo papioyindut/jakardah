@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kota Jakardah · Peta Warga</title>
 <meta name="description" content="Peta interaktif kota virtual Jakardah: cari rumah warga, lihat fasilitas, dan rencana perluasan kota.">
@@ -423,7 +424,7 @@ fetch("denah.json?v=" + Date.now()).then(r => r.json()).then(d => {
   dunia.style.width = W + "px"; dunia.style.height = H + "px";
   $("gambar").src = (d.gambar || "denah.png") + "?v=" + encodeURIComponent(d.versi || d.diperbarui || Date.now());
   (d.kota || []).forEach(k => { const el = document.createElement("div"); el.className = "kota-nama";
-    el.style.left = k.x * 100 + "%"; el.style.top = k.y * 100 + "%"; el.textContent = k.nama; dunia.appendChild(el); });
+    el.style.left = Math.min(0.9, Math.max(0.1, k.x)) * 100 + "%"; el.style.top = k.y * 100 + "%"; el.textContent = k.nama; dunia.appendChild(el); });
   pas();
   if (d.diperbarui) $("update").textContent = "update " +
     new Date(d.diperbarui).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
