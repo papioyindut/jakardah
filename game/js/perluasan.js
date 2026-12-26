@@ -230,12 +230,13 @@ export async function muatPerluasan(scene, kota) {
     kota.tabrakan.tambah(x - 9 * s, -y - 9 * s, x + 9 * s, -y + 9 * s, true, 4);
   }
 
-  // pohon Pusat yang terkena jalan sambungan ke jalan lingkar: disembunyikan
+  // pohon Pusat yang terkena jalan sambungan / jalan lingkar: disembunyikan (pad 4,5 m: daun ikut, bukan hanya batang)
   const jalanDi = (x, y, pad) => d.aspal.some(a => jarakRuas(x, y, a.slice(0, 2), a.slice(2, 4)) < JH + pad);
-  for (const r of kota.akar) for (const anak of r.children) {
-    if (!/^pohon/i.test(anak.name)) continue;
+  const pohonPusat = [];
+  for (const r of kota.akar) { r.updateMatrixWorld(true); r.traverse(o => { if (o !== r && /pohon/i.test(o.name) && !/_PK/.test(o.name)) pohonPusat.push(o); }); }
+  for (const anak of pohonPusat) {
     const w = new THREE.Vector3().setFromMatrixPosition(anak.matrixWorld);
-    if (jalanDi(w.x, -w.z, 1.5)) {
+    if (jalanDi(w.x, -w.z, 4.5)) {
       anak.visible = false;
       for (const kt2 of kota.tabrakan.kotak)
         if (kt2.bulat && Math.hypot((kt2.minX + kt2.maxX) / 2 - w.x, (kt2.minZ + kt2.maxZ) / 2 - w.z) < 1) kt2.mati = true;
