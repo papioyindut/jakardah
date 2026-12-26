@@ -352,6 +352,43 @@ export async function muatPerluasan(scene, kota) {
     } catch (e) { console.warn(nama + " gagal dimuat", e); }
   }
 
+  // banner iklan bertiang (2026-12-26): model dari banner_iklan.glb, gambar iklan terbaru dari game/iklan/
+  // (PY/iklan.py), jadi mengganti iklan tidak perlu ekspor ulang model. Tabrakan hanya di kedua tiang.
+  if (d.banner?.file) {
+    try {
+      const g = (await loader.loadAsync(`model/${d.banner.file}`)).scene;
+      g.name = "BannerIklan";
+      const info = await fetch("iklan/iklan.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({}));
+      const v = encodeURIComponent(info.versi || "0");
+      const tl = new THREE.TextureLoader();
+      const tekstur = new Map();
+      const ambilTekstur = nama => {
+        if (!tekstur.has(nama)) {
+          const t = tl.load(`iklan/${nama}.png?v=${v}`);
+          t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+          tekstur.set(nama, t);
+        }
+        return tekstur.get(nama);
+      };
+      g.traverse(o => {
+        const m = o.material, cocok = m?.name?.match(/^Iklan_(Banner|Spanduk)_(\d+)/);
+        if (!cocok) return;
+        const t = ambilTekstur(`${cocok[1].toLowerCase()}_${cocok[2]}`);
+        m.map = t;
+        if (m.emissiveMap !== undefined) { m.emissiveMap = t; m.emissive?.setScalar(0.35); }
+        m.needsUpdate = true;
+      });
+      for (const b of d.banner.titik || []) {
+        for (const lx of [-2.75, 2.75]) {
+          const x = b.x + Math.cos(b.rot) * lx, y = b.y + Math.sin(b.rot) * lx;
+          const [px, pz] = KE(x, y);
+          kota.tabrakan.tambah(px - 0.3, pz - 0.3, px + 0.3, pz + 0.3, true, 0);
+        }
+      }
+      scene.add(g); kota.akar.push(g);
+    } catch (e) { console.warn("Banner iklan gagal dimuat", e); }
+  }
+
   // rumah warga Jakardah Barat (Day 16): satu rumah per warga, kartu warga + "rumahku" seperti di Pusat
   if (d.rumah_file) try {
     const rb = (await loader.loadAsync(`model/${d.rumah_file}`)).scene;   // koordinat dunia
