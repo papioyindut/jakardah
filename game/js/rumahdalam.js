@@ -91,8 +91,42 @@ const WARNA_AWAL = {
   dapur: { w: "#f6d36b", l: "#ffffff" }, mandi: { w: "#7fb3e6", l: "#ffffff" },
 };
 
-// rumah baru: 4 ruang kosong; semua perabot ada di inventori dulu (keputusan user 2026-12-14)
-export function desainAwal() {
+// Rumah khusus permintaan warga (2026-12-31). Format data rumah_dalam tidak berubah (validasi server cek_rumah_dalam sama);
+// yang berbeda: susunan + warna + perabot awal, perabot diwarnai sesuai palet, dan suite = kamar tidur luas dengan
+// kamar mandi di dalam kamar (dinding kamar-kamar mandi jadi sekat setengah, kamar mandi hanya bisa dimasuki dari kamar).
+export const RUMAH_KHUSUS = {
+  // @p.2299945: rumah panggung, isi serba coklat & cream, kamar luas + kamar mandi di kamar (dapur kotor di kolong = model luar)
+  "p.2299945": {
+    suite: true,
+    palet: [0x4a2e1a, 0x7a4e2d, 0xa8794f, 0xd9bf98, 0xf3e7cf],
+    s: ["tamu", "dapur", "kamar", "mandi"],
+    r: {
+      tamu:  { w: "#f1e4c8", l: "#8a5a34", p: [["sofa", -0.5, -1.25, 0], ["mejatamu", -0.5, 0, 0], ["karpet", -0.5, 0, 0]] },
+      dapur: { w: "#f1e4c8", l: "#8a5a34", p: [["kompor", 1, -1.25, 0], ["kulkas", 0, -1.25, 0], ["mejamakan", 0.5, 0.5, 0]] },
+      kamar: { w: "#c49a6c", l: "#8a5a34", p: [["kasur", -0.5, -0.5, 0], ["lemari", 0.75, -1.25, 0], ["meja", -1, 1.25, 2],
+                                               ["kursi", -1, 0.75, 2], ["lampu", 1.25, 1.25, 0]] },
+      mandi: { w: "#f1e4c8", l: "#d9c3a0", p: [["kloset", 1, -1.25, 0], ["bakmandi", 1, 1, 0], ["wastafel", 0, -1.5, 0], ["cermin", 0, -1.5, 0]] },
+    },
+  },
+};
+export const rumahKhusus = u => (u && RUMAH_KHUSUS[String(u).toLowerCase()]) || null;
+// warna perabot rumah khusus: tiap warna diganti warna palet dengan kecerahan terdekat (air & kaca tidak diubah)
+const TETAP_WARNA = new Set(["bakmandi", "cermin"]);
+function warnaiPalet(m, kode, palet) {
+  if (!palet || TETAP_WARNA.has(kode)) return;
+  const urut = [...palet].sort((a, b) => terang(a) - terang(b));
+  m.traverse(o => {
+    if (!o.isMesh || o.material.emissiveIntensity > 0 && o.material.emissive?.getHex()) return;   // lampu tetap menyala
+    const t = terang(o.material.color.getHex());
+    o.material = mat(urut[Math.min(urut.length - 1, Math.floor(t * urut.length))]);
+  });
+}
+function terang(h) { return (0.299 * ((h >> 16) & 255) + 0.587 * ((h >> 8) & 255) + 0.114 * (h & 255)) / 255; }
+
+// rumah baru: 4 ruang kosong; semua perabot ada di inventori dulu (keputusan user 2026-12-14). Rumah khusus: isi awal sendiri.
+export function desainAwal(u) {
+  const k = rumahKhusus(u);
+  if (k) return JSON.parse(JSON.stringify({ s: k.s, r: k.r }));
   return { s: ["tamu", "kamar", "dapur", "mandi"],
     r: Object.fromEntries(Object.keys(RUANG).map(k => [k, { ...WARNA_AWAL[k], p: [] }])) };
 }
@@ -111,18 +145,18 @@ const bersihkanBarang = (p, batas) => (Array.isArray(p) ? p : []).filter(b => Ar
   .map(([k, px, pz, pr]) => [k, jepit(+px || 0, batas), jepit(+pz || 0, batas), ((+pr || 0) % 4 + 4) % 4]);
 const warnaSah = (c, cad) => (/^#[0-9a-f]{6}$/i.test(c) ? c : cad);
 // jumlahLantai: dari tinggi model rumah di kota (lantaiRumah); lantai atas yang belum pernah ditata dibuat kosong
-export function rapikan(d, jumlahLantai = 1) {
+export function rapikan(d, jumlahLantai = 1, u = null) {
   const n = THREE.MathUtils.clamp(jumlahLantai, 1, MAKS_LANTAI) - 1;
   const t = Array.from({ length: n }, (_, i) => {
     const x = d?.t?.[i] || {};
     return { w: warnaSah(x.w, "#f4e3c8"), l: warnaSah(x.l, "#d9b48a"), p: bersihkanBarang(x.p, BATAS_ATAS) };
   });
-  const hasil = rapikanLantai1(d);
+  const hasil = rapikanLantai1(d, u);
   if (n) hasil.t = t;
   return hasil;
 }
-function rapikanLantai1(d) {
-  const awal = desainAwal();
+function rapikanLantai1(d, u) {
+  const awal = desainAwal(u);
   if (!d || !Array.isArray(d.s) || [...d.s].sort().join() !== "dapur,kamar,mandi,tamu") return awal;
   const r = {};
   for (const k of Object.keys(RUANG)) {
@@ -173,6 +207,7 @@ function label(teks) {
 function tambahPerabot(g, daftar, ruang, opsi) {
   daftar.forEach(([kode, x, z, putar], j) => {
     const m = PERABOT[kode].buat();
+    warnaiPalet(m, kode, opsi.khusus?.palet);
     m.position.set(x, 0, z); m.rotation.y = putar * Math.PI / 2;
     m.userData.barang = [ruang, j]; m.userData.kode = kode;
     if (opsi.terpilih && opsi.terpilih[0] === ruang && opsi.terpilih[1] === j) {
@@ -248,10 +283,17 @@ export function buatRumahDalam(d, opsi = {}) {
     for (const [sumbu, arah] of sisi) {
       const luar = sumbu === "x" ? Math.sign(p.x) === arah : Math.sign(p.z) === arah;
       if (!luar && gab && (i ^ (sumbu === "x" ? 1 : 2)) === (ruang === "tamu" ? iD : iT)) continue;   // tamu-dapur: tanpa dinding
-      const celah = !luar || (ruang === "tamu" && sumbu === "z");
+      // rumah khusus suite: kamar-kamar mandi = sekat setengah (kamar luas, kamar mandi di dalam kamar);
+      // kamar mandi tertutup dari ruang lain (hanya dimasuki dari kamar)
+      const tetangga = luar ? null : d.s[i ^ (sumbu === "x" ? 1 : 2)];
+      const suite = !!opsi.khusus?.suite && sebelahan(d.s.indexOf("kamar"), d.s.indexOf("mandi"));
+      const sekat = suite && ((ruang === "kamar" && tetangga === "mandi") || (ruang === "mandi" && tetangga === "kamar"));
+      const tutup = suite && !luar && !sekat && (ruang === "mandi" || tetangga === "mandi");
+      const celah = (!luar && !tutup) || (luar && ruang === "tamu" && sumbu === "z");
       const pos = arah * (UKURAN / 2 - .05);
       const panjang = UKURAN - .1;
-      const bagian = celah ? [[-(panjang + PINTU) / 4 - .0, (panjang - PINTU) / 2], [(panjang + PINTU) / 4, (panjang - PINTU) / 2]] : [[0, panjang]];
+      let bagian = celah ? [[-(panjang + PINTU) / 4 - .0, (panjang - PINTU) / 2], [(panjang + PINTU) / 4, (panjang - PINTU) / 2]] : [[0, panjang]];
+      if (sekat) { const luarSisi = Math.sign(sumbu === "x" ? p.z : p.x); bagian = bagian.filter(([off]) => Math.sign(off) === luarSisi); }
       for (const [off, len] of bagian) {
         const w = sumbu === "z" ? kotak(len, TINGGI, .1, rw.w, off, TINGGI / 2, pos) : kotak(.1, TINGGI, len, rw.w, pos, TINGGI / 2, off);
         w.userData.dinding = true;
@@ -262,7 +304,10 @@ export function buatRumahDalam(d, opsi = {}) {
     if (ruang === "tamu") {                       // satu label di tengah ruang gabungan
       const q = pusatPetak(iD), lb = label(GABUNG);
       lb.position.set((q.x - p.x) / 2, TINGGI + .55, (q.z - p.z) / 2); g.add(lb);
-    } else if (!gab) { const lb = label(RUANG[ruang]); lb.position.set(0, TINGGI + .55, 0); g.add(lb); }
+    } else if (!gab) {
+      const nama = opsi.khusus?.suite && ruang === "mandi" ? "Kamar Mandi Dalam" : opsi.khusus?.suite && ruang === "kamar" ? "Kamar Tidur Utama" : RUANG[ruang];
+      const lb = label(nama); lb.position.set(0, TINGGI + .55, 0); g.add(lb);
+    }
     s.add(g);
   });
   return s;

@@ -13,7 +13,7 @@ import * as akun from "./akun.js";
 import { terapkanRumah, buatRuangUnit, BARANG_RUMAH, BARANG_UNIT, WARNA, HALAMAN } from "./tatarumah.js";
 import { tombolBarang } from "./ikon.js";
 import { RUANG, PERABOT, UKURAN, BATAS, BATAS_ATAS, MAKS_PER_RUANG, TANGGA, rapikan, jepit, lantaiRumah, pusatPetak, petakDi,
-  buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan, inventori, GABUNG, digabung } from "./rumahdalam.js";
+  buatRumahDalam, buangRumahDalam, pintuDepan, isiTabrakan, inventori, GABUNG, digabung, rumahKhusus } from "./rumahdalam.js";
 
 const $ = s => document.querySelector(s);
 const HP = matchMedia("(pointer: coarse)").matches;
@@ -511,7 +511,7 @@ function bangunDalam() {
   const lama = dalam.scene;
   const tata = mode === "dalamtata";
   dalam.scene = buatRumahDalam(tata ? dalam.draf : dalam.d,
-    { lantai: dalam.lantai, aktif: tata ? dalam.aktif : null, terpilih: tata ? dalam.terpilih : null });
+    { lantai: dalam.lantai, aktif: tata ? dalam.aktif : null, terpilih: tata ? dalam.terpilih : null, khusus: rumahKhusus(saya) });
   dalam.scene.add(pemain);
   pemain.visible = !tata;                    // saat menata, avatar tidak menutupi barang
   kendali.tabrakan = isiTabrakan(dalam.scene, new Tabrakan());
@@ -529,7 +529,7 @@ async function masukRumah() {
   } catch (e) { ui.pesan("Gagal membuka rumah: " + e.message); return; } finally { b.disabled = false; }
   const milik = terlogin ? await akun.milikSaya() : {};          // barang toko yang sudah dibeli (stok tambahan)
   const jumlah = lantaiRumah(tt.node);
-  dalam = { d: rapikan(isi, jumlah), jumlah, lantai: 1, node: tt.node, milik,
+  dalam = { d: rapikan(isi, jumlah, saya), jumlah, lantai: 1, node: tt.node, milik,
     simpan: { jarak: kendali.jarak, pitch: kendali.pitch, tabrakan: kendali.tabrakan } };
   mode = "dalam";
   kendali.jarak = 7; kendali.pitch = 0.95;
